@@ -2,7 +2,7 @@
 
 **325 of 498 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
 
-[Shared decision conjecture](SharedDecision.md) · [Lean statement](../../lean/Ste/Operational/SharedDecision.lean) · [Remaining work by topic](Queue.md#remaining-cards-by-topic)
+[Shared decision conjecture](SharedDecision.md) · [R52 and shared thresholds](SharedReading.md) · [Lean statement](../../lean/Ste/Operational/SharedDecision.lean) · [Remaining work by topic](Queue.md#remaining-cards-by-topic)
 
 [Decision sufficiency](DecisionSufficiency.md) · Local thresholds, entropy bounds, the exact cohomology test and a limit for general channels. [Quantitative sources](QuantitativeReading.md) · R49–51.
 
@@ -20,7 +20,7 @@
 
 [Conditional expectation and common information](OperatorReading.md) · R47–48, the checked finite prediction criterion and open norm questions.
 
-This is the working plan for STE, the information lattice and cohomology. The 359 original IDs, 32 Shannon tasks, 65 operator and data tasks and 42 Vigneaux tasks share one dependency graph. The 54 literature work orders track reading and translation separately. The current evidence covers finite models, examples and selected comparisons. Independent review and the process model remain open. Manuscript drafting is blocked.
+This is the working plan for STE, the information lattice and cohomology. The 359 original IDs, 32 Shannon tasks, 65 operator and data tasks and 42 Vigneaux tasks share one dependency graph. The 55 literature work orders track reading and translation separately. The current evidence covers finite models, examples and selected comparisons. Independent review and the process model remain open. Manuscript drafting is blocked.
 
 **What is the cohomology of information?** Start with a feasible set of worlds, restrict them to two observable scopes and form their information partitions. Can we recover the common information, the defect of the lattice inequality and an obstruction to conditional independence from one explicit complex? How do they change as we relax noisy evidence? A separate operational test asks when a local answer or fooling certificate remains valid even though no global choice works.
 
@@ -48,7 +48,7 @@ The finite answer to the organizing question has two parts. In the incidence com
 | [Terra](Terra.md) | 113 original cards | R02.24 | Incidence, observation maps, conditioning, conflicts, Dowker complexes |
 | [Luna](Luna.md) | 126 original cards | V.14 and OD.62 | Cohomology, functoriality, weighted class and action sheaf |
 | [Shannon comparison](R02.md) | 32 added cards | R02.24–32 | Process assumptions, independence, timing and separation |
-| [Primary sources](Sources.md) | R01–51 | Acquire originals and annotate | [54 work orders](source-proofs.tsv) with independent review |
+| [Primary sources](Sources.md) | R01–52 | Acquire originals and annotate | [55 work orders](source-proofs.tsv) with independent review |
 | [Source mechanization](Mechanization.md) | Expands by edition | Inventory before claiming coverage | [Per-statement ledger](source-claims.tsv) and proof packets up to full papers |
 
 The [original dispatch table](obligations.tsv) preserves 334 proof cards, four seed checks and 21 extensions. For new work use the [merged queue](proof-queue.tsv). The two extension modules, Comparison and Persistence, are required for their stronger Dowker, reconstruction and comparison claims. Stop at an audited library and bibliography.

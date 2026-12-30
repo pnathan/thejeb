@@ -77,7 +77,7 @@ The [quadrature proof](../../lean/Ste/Operational/SharedDecision/Quadrature.lean
 
 **Qualitative detection.** If $D>0$, some single name $b$ and some single threshold $t$ give positive gain for the task “bet on $b$ or take $t$”. Each name singles out one outcome within a component. Other copies contribute zero mass there. If every such indicator had zero prediction change, the joint and conditional product tables would agree. Thus [shared binary sufficiency](../../lean/Ste/Operational/SharedDecision/Detection.lean) is equivalent to $D=0$, equivalently full compatible support and vanishing log-mass class. No balance hypothesis is needed. The size of this witness relative to $D/\sqrt r$ remains open.
 
-[Checked statements and axioms](declarations-Thresholds.txt) · [Transpose and row span](../../lean/Ste/Operational/SharedDecision/Transpose.lean) · [Optimal gain](../../lean/Ste/Operational/SharedDecision/Binary.lean)
+[R52 comparison](SharedReading.md) · [Checked statements and axioms](declarations-Thresholds.txt) · [Transpose and row span](../../lean/Ste/Operational/SharedDecision/Transpose.lean) · [Optimal gain](../../lean/Ste/Operational/SharedDecision/Binary.lean)
 
 ## Lean proof packets outside the 498-card queue
 

@@ -524,3 +524,36 @@ that the general order can lack meets and joins above two input states.
 Those geometric results remain separate mechanization targets.
 Shannon's partition lattice concerns deterministic observations of one
 fixed world set.
+
+\paragraph{R52. \citet{gushchin2017integrated}, version of record,
+pp.~288--289 and 301--304 (PDF 4--5 and 17--20).}
+The authors define $J_X(t)=\int_0^t F_X(s)\,ds$ and show in Theorem~1,
+equation~(8), that it equals
+$\mathbb E[(t-X)_+-X_-]=\mathbb E[(X-t)_+-X_+ +t]$.
+These differences are integrable even without integrability of $X$.
+Corollary~1 assumes $X$ integrable and relates $J_X$ to the
+stop-loss transform $\mathbb E(X-t)_+$ and the potential
+$-\mathbb E|X-t|$. For a pair of probability measures, their
+\S4 defines randomized tests and the associated error region;
+Proposition~1 represents the testing-risk curve by an integrated
+quantile function of the negative likelihood ratio. The likelihood
+ratio refers to the absolutely continuous part, so singular mass is
+not silently discarded. Proposition~2 identifies inclusion of the
+binary experiment's test region with comparison of risk curves and
+minimum Bayes-risk curves (and a decreasing-convex likelihood-ratio
+order). Here ``binary'' means two hypotheses, unlike R51's binary
+action set with an arbitrary finite state space.
+
+For our finite shared-test problem, an elementary extra calculation
+connects this source to SD2--SD3: the two-action value is the average
+of the two conditional payoffs plus half the absolute conditional
+payoff difference. For a score in $[0,1]$, comparing it with the
+same sure payoff $t\in[0,1]$ in every context gives the positive-part
+transform. If $U$ is its fine conditional mean and
+$V=\mathbb E[U\mid C]$, integration over $t$ gives exactly
+$\frac12\mathbb E[(U-V)^2]$. The local Lean development proves
+the absolute-value identity and proves the threshold identity by exact
+finite quadrature on the required hinges; it does not construct a
+general measure-theoretic integral. These are finite specializations,
+not source theorems or proofs of the shared-test rank bound.
+Independent source review remains open.
