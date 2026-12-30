@@ -1,0 +1,28 @@
+{
+  "work": "R19",
+  "bibkey": "gacs1973common",
+  "title": "Common Information is Far Less than Mutual Information",
+  "authors": "P. Gács, J. Körner",
+  "venue": "Problems of Control and Information Theory 2(2), 149–162",
+  "year": 1973,
+  "version": "author-hosted journal scan",
+  "doi": null,
+  "landing_url": "https://www.cs.bu.edu/fac/gacs/recent-publ.html",
+  "full_text_url": "https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "gacs1973common/original.pdf",
+  "sha256": "072e141dec08eabaee184b2289628480e99688e57c1e02216271d4849e3db861",
+  "pages": 14,
+  "format": "PDF",
+  "reuse": "Private working copy only. Redistribution not assessed.",
+  "status": "copy checked at listed locations",
+  "checked_location": "p.151, definition 5 and equation 4",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "T64",
+    "L83"
+  ],
+  "independent_review": null
+}

@@ -1,10 +1,12 @@
 /-
 Shannon's lattice-theoretic reading of STE coreference.
 
-Shannon, "The Lattice Theory of Information" (IRE Transactions on Information
-Theory, 1953), views an information source as a partition of a fixed sample
-space, ordered by refinement, and shows that entropy is a rank function on
-that lattice: `H(A ∨ B) + H(A ∧ B) ≤ H(A) + H(B)`.  The dynamic-frame STE
+Shannon, "The Lattice Theory of Information", §3 (R02 reprint pp. 181–183),
+defines a sum and product of information elements and relates the resulting
+lattices to finite partition lattices. We work with the deterministic
+partition model. For the entropy inequality see Delsol et al. (2024),
+Proposition 14. The uploaded Shannon text does not state that inequality.
+The dynamic-frame STE
 development (`Ste.DynamicFrame`) already lives in this lattice implicitly.
 Each feasible normalization hypothesis `h` induces an exact coreference
 partition of `Claim` (`sameFrame h`), and `mustSetoid D`, the must-coreference
@@ -273,8 +275,8 @@ theorem blockCount_supermodular (A B : Setoid α) :
       omega
 
 /-- Submodularity of the partition-lattice rank `r(P) = |α| - #blocks(P)`:
-`r(A ⊔ B) + r(A ⊓ B) ≤ r(A) + r(B)`.  This has the shape of Shannon's
-information-lattice inequality with the counting co-entropy `rank` in place
+`r(A ⊔ B) + r(A ⊓ B) ≤ r(A) + r(B)`.  This has the shape of the entropy inequality
+in Delsol et al., Proposition 14 with the counting co-entropy `rank` in place
 of entropy; the operator roles are order-dual to Shannon's (`⊓` is the joint
 `∨`, `⊔` the common information `∧`), so the sum is the same but the
 monotonicity reading is reversed. -/
@@ -317,7 +319,7 @@ theorem rank_mustSetoid_mono {D E : Set Document} (hDE : D ⊆ E) :
     PartitionRank.rank (M.mustSetoid D) ≤ PartitionRank.rank (M.mustSetoid E) :=
   PartitionRank.rank_le_rank (M.mustSetoid_mono hDE)
 
-/-- Shannon submodularity, instantiated on the must-partitions of two
+/-- Counting-rank submodularity, instantiated on the must-partitions of two
 corpora. -/
 theorem rank_mustSetoid_submodular (D E : Set Document) :
     PartitionRank.rank (M.mustSetoid D ⊔ M.mustSetoid E)

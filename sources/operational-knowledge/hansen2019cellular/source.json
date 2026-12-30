@@ -1,0 +1,29 @@
+{
+  "work": "R09",
+  "bibkey": "hansen2019cellular",
+  "title": "Toward a Spectral Theory of Cellular Sheaves",
+  "authors": "Jakob Hansen, Robert Ghrist",
+  "venue": "arXiv:1808.01513",
+  "year": 2019,
+  "version": "v2",
+  "doi": null,
+  "landing_url": "https://arxiv.org/abs/1808.01513v2",
+  "full_text_url": "https://arxiv.org/pdf/1808.01513v2",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "hansen2019cellular/preprint-v2.pdf",
+  "sha256": "4185dec93ca1eba5317376a8c8f7743bd79601ab1652f523fd83ced08d79ee05",
+  "pages": 46,
+  "format": "PDF",
+  "reuse": "Private working copy only. Redistribution not assessed.",
+  "status": "copy checked at listed locations",
+  "checked_location": "p.7, signed incidence and coboundary",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "L04",
+    "L78",
+    "L79"
+  ],
+  "independent_review": null
+}

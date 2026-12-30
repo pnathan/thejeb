@@ -1,0 +1,28 @@
+{
+  "work": "R08",
+  "bibkey": "robinson2022cosheaf",
+  "title": "Cosheaf representations of relations and Dowker complexes",
+  "authors": "Michael Robinson",
+  "venue": "Journal of Applied and Computational Topology 6, 27–63",
+  "year": 2022,
+  "version": "publisher",
+  "doi": "10.1007/s41468-021-00078-y",
+  "landing_url": "https://doi.org/10.1007/s41468-021-00078-y",
+  "full_text_url": "https://link.springer.com/content/pdf/10.1007/s41468-021-00078-y.pdf",
+  "retrieved": "2026-12-30",
+  "asset": "sources/operational-knowledge/robinson2022cosheaf/original.pdf",
+  "private_asset": null,
+  "sha256": "7a97f94b50d3588e36ce16eeeb888cc6f6f24e139afe52e2eb3ac66c75ef9281",
+  "pages": 37,
+  "format": "PDF",
+  "reuse": "CC BY per article. Unmodified copy. https://creativecommons.org/licenses/by/4.0/",
+  "status": "copy checked at listed locations",
+  "checked_location": "§3, theorems 1–2",
+  "checked_on": "2026-12-30",
+  "annotation": null,
+  "cards": [
+    "S62",
+    "S64"
+  ],
+  "independent_review": null
+}

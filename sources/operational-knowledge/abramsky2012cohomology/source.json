@@ -1,0 +1,28 @@
+{
+  "work": "R10",
+  "bibkey": "abramsky2012cohomology",
+  "title": "The Cohomology of Non-Locality and Contextuality",
+  "authors": "Samson Abramsky, Shane Mansfield, Rui Soares Barbosa",
+  "venue": "EPTCS 95, 1–14",
+  "year": 2012,
+  "version": "proceedings",
+  "doi": "10.4204/EPTCS.95.1",
+  "landing_url": "https://doi.org/10.4204/EPTCS.95.1",
+  "full_text_url": null,
+  "retrieved": null,
+  "asset": "sources/Abramsky_2012_CohomologyNonlocalityContextuality.pdf",
+  "private_asset": null,
+  "sha256": "c096b58eb49350bacd49df857a5d0baff152d22676fcef5216e450f81ebcfadc",
+  "pages": 14,
+  "format": "PDF",
+  "reuse": "Existing repository asset. Check rights before further distribution.",
+  "status": "copy checked at listed locations",
+  "checked_location": "title page",
+  "checked_on": "2026-12-30",
+  "annotation": null,
+  "cards": [
+    "L25",
+    "L31"
+  ],
+  "independent_review": null
+}

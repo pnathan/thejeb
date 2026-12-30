@@ -1,0 +1,39 @@
+{
+  "work": "R02",
+  "bibkey": "shannon1953lattice",
+  "title": "The lattice theory of information",
+  "authors": "Claude E. Shannon",
+  "venue": "Transactions of the IRE Professional Group on Information Theory 1(1), 105-107",
+  "year": 1953,
+  "doi": "10.1109/tit.1953.1188572",
+  "landing_url": "https://doi.org/10.1109/tit.1953.1188572",
+  "metadata_url": "https://api.crossref.org/works/10.1109/TIT.1953.1188572",
+  "full_text_url": null,
+  "asset": null,
+  "private_asset": "shannon1953lattice/reprint.pdf",
+  "sha256": "c7dad1ca7a203342ce5ba7e36434ba777f770fa18ffe2a616d1e690138538946",
+  "status": "reprint read, journal comparison pending",
+  "attempts": [
+    "IEEE Xplore 1188572 article and PDF landing pages returned no article text",
+    "Semantic Scholar reports closed access",
+    "Internet Archive title and author search found no match"
+  ],
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "S68",
+    "T64",
+    "L91",
+    "S89"
+  ],
+  "independent_review": null,
+  "version": "Uploaded reprint, pp. 180–183",
+  "pages": 4,
+  "format": "PDF, image-only",
+  "origin": "User upload lattice-theory-info.pdf",
+  "retrieved": "2026-12-30",
+  "checked_location": "All four pages, sections 1–4 and Figures 1–2",
+  "edition_note": "The footnote on printed p. 180 says No. 1, Feb. 1950. DOI metadata gives Feb. 1953, pp. 105–107. The reprint collection is unidentified. Year, venue and DOI here identify the separately catalogued journal item.",
+  "reuse": "Unmodified private working copy. Redistribution not assessed.",
+  "lean_module": "Ste.Operational.Literature.R02.Observations"
+}

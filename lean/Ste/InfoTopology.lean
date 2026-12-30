@@ -21,7 +21,7 @@ embeds in `ℓ1` / is a median space.
 The dictionary is stated once in the header of `Ste.InfoDistance` and is used
 here without restatement.  In brief: in Mathlib's `Setoid α`, `⊓` is
 intersection of relations = the common refinement = the **joint** source
-`∨` of Shannon/Delsol; `⊔` is the coarsest common coarsening = the
+`∨` of Shannon/Delsol; `⊔` is the finest common coarsening = the
 **common-information** operator `∧`, the Gács–Körner operator; and `rank` is
 a co-entropy, monotone under coarsening where `H` is monotone under
 refinement.
@@ -72,7 +72,7 @@ open scoped Classical
 
 /-! ## Part 1: discreteness marker (honest triviality) -/
 
-/-- Shannon 1953 / Delsol 2024: the combinatorial Shannon distance separates
+/-- The combinatorial Shannon distance separates
 points by at least `1`.  Consequently the metric topology it induces on the
 (finite) partition lattice is the discrete topology, and every further
 result in this file is genuinely metric-*geometric* content, not topological
@@ -85,7 +85,7 @@ theorem one_le_shannonDist_of_ne {P Q : Setoid α} (h : P ≠ Q) : 1 ≤ shannon
 /-- The combinatorial Shannon distance has the parity of `rank P + rank Q`:
 `shannonDist` is the covering-graph (Hasse) distance formula
 `2 r(P ⊔ Q) − r(P) − r(Q)` of the upper-semimodular partition lattice, so the
-metric space is "bipartite" like a hypercube skeleton (Shannon 1953). We do
+metric space is "bipartite" like a hypercube skeleton. We do
 not mechanize the graph-distance identification itself, only this parity
 witness. -/
 theorem shannonDist_add_rank_add_rank (P Q : Setoid α) :
@@ -199,12 +199,12 @@ theorem aligned_of_chain {P Q R : Setoid α} (hPQ : P ≤ Q) (hQR : Q ≤ R) :
 
 /-! ## Part 5: small-instance infrastructure -/
 
-/-- Shannon 1953: the discrete partition `⊥` (every block a singleton) has as
+/-- The discrete partition `⊥` (every block a singleton) has as
 many blocks as the carrier has points — the "finest source". -/
 theorem blockCount_bot : blockCount (⊥ : Setoid α) = Fintype.card α :=
   Fintype.card_congr Setoid.quotientBotEquiv
 
-/-- Shannon 1953: the one-block partition `⊤` (every point identified) has a
+/-- The one-block partition `⊤` (every point identified) has a
 single block — the "coarsest source". -/
 theorem blockCount_top [Nonempty α] : blockCount (⊤ : Setoid α) = 1 := by
   show Fintype.card (Quotient (⊤ : Setoid α)) = 1
@@ -213,14 +213,14 @@ theorem blockCount_top [Nonempty α] : blockCount (⊤ : Setoid α) = 1 := by
   induction y using Quotient.ind with
   | _ y => exact Quotient.sound' (Setoid.eq_top_iff.mp rfl y (Classical.arbitrary α))
 
-/-- Shannon 1953: the discrete partition has rank `0` — it carries no
+/-- The discrete partition has rank `0` — it carries no
 forced-merge information, the bottom of the rank function. -/
 theorem rank_bot : rank (⊥ : Setoid α) = 0 := by
   unfold rank
   rw [blockCount_bot]
   omega
 
-/-- Shannon 1953: the one-block partition has the maximal rank `|α| - 1` —
+/-- The one-block partition has the maximal rank `|α| - 1` —
 the top of the (upper-semimodular) partition-lattice rank function. -/
 theorem rank_top [Nonempty α] : rank (⊤ : Setoid α) = Fintype.card α - 1 := by
   unfold rank

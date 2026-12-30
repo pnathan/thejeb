@@ -1,0 +1,27 @@
+{
+  "work": "R18b",
+  "bibkey": "shannon1948october",
+  "title": "A Mathematical Theory of Communication",
+  "authors": "C. E. Shannon",
+  "venue": "Bell System Technical Journal 27(4), 623–656",
+  "year": 1948,
+  "version": "October journal scan",
+  "doi": null,
+  "landing_url": "https://archive.org/details/bstj27-4-623",
+  "full_text_url": "https://archive.org/download/bstj27-4-623/bstj27-4-623.pdf",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "shannon1948october/original.pdf",
+  "sha256": "c9a0e23576980256238c4a2370a774aa8ba2f260f188a58ccce37a30fbfc23a9",
+  "pages": 34,
+  "format": "PDF",
+  "reuse": "Private working copy only. Redistribution not assessed.",
+  "status": "copy checked at listed locations",
+  "checked_location": "p.623, Part III",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "S88"
+  ],
+  "independent_review": null
+}

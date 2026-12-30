@@ -1,0 +1,28 @@
+{
+  "work": "R16",
+  "bibkey": "abramsky2011sheaf",
+  "title": "The Sheaf-Theoretic Structure of Non-Locality and Contextuality",
+  "authors": "Samson Abramsky, Adam Brandenburger",
+  "venue": "arXiv:1102.0264",
+  "year": 2011,
+  "version": "v7",
+  "doi": null,
+  "landing_url": "https://arxiv.org/abs/1102.0264v7",
+  "full_text_url": "https://arxiv.org/pdf/1102.0264v7",
+  "retrieved": null,
+  "asset": "sources/Abramsky_2011_SheafTheoreticStructure.pdf",
+  "private_asset": null,
+  "sha256": "a06560481dd4dfdd91f0d031221be1aa1152e3cd5d15300e1a08c9f8df7f1f48",
+  "pages": 33,
+  "format": "PDF",
+  "reuse": "Existing repository asset. Check rights before further distribution.",
+  "status": "copy checked at listed locations",
+  "checked_location": "title page",
+  "checked_on": "2026-12-30",
+  "annotation": null,
+  "cards": [
+    "S71",
+    "T16"
+  ],
+  "independent_review": null
+}

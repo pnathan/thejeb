@@ -79,3 +79,4 @@ import Ste.ConverseFull
 import Ste.Dirac
 import Ste.WidthLowerBound
 import Ste.TwistedNonvanishing
+import Ste.Operational

@@ -1,0 +1,29 @@
+{
+  "work": "R03",
+  "bibkey": "delsol2024",
+  "title": "An Information Theoretic Condition for Perfect Reconstruction",
+  "authors": "Idris Delsol, Olivier Rioul, Julien Béguinot, Victor Rabiet, Antoine Souloumiac",
+  "venue": "Entropy 26(1), 86",
+  "year": 2024,
+  "version": "publisher",
+  "doi": "10.3390/e26010086",
+  "landing_url": "https://doi.org/10.3390/e26010086",
+  "full_text_url": "https://mdpi-res.com/d_attachment/entropy/entropy-26-00086/article_deploy/entropy-26-00086.pdf",
+  "retrieved": "2026-12-30",
+  "asset": "sources/operational-knowledge/delsol2024/original.pdf",
+  "private_asset": null,
+  "sha256": "aeaa3b6c95a2bd903773bda5d27d376da7545d9fc4de6a0d7d1daf3e5655af5f",
+  "pages": 29,
+  "format": "PDF",
+  "reuse": "CC BY per article. Unmodified copy. https://creativecommons.org/licenses/by/4.0/",
+  "status": "copy checked at listed locations",
+  "checked_location": "pp.5–6 and 11, propositions 13–14",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "T69",
+    "S102",
+    "L116"
+  ],
+  "independent_review": null
+}

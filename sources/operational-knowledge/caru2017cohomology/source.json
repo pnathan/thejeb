@@ -1,0 +1,27 @@
+{
+  "work": "R11a",
+  "bibkey": "caru2017cohomology",
+  "title": "On the Cohomology of Contextuality",
+  "authors": "Giovanni Carù",
+  "venue": "EPTCS 236, 21–39",
+  "year": 2017,
+  "version": "proceedings via arXiv:1701.00656",
+  "doi": "10.4204/EPTCS.236.2",
+  "landing_url": "https://doi.org/10.4204/EPTCS.236.2",
+  "full_text_url": "https://arxiv.org/pdf/1701.00656",
+  "retrieved": "2026-12-30",
+  "asset": "sources/operational-knowledge/caru2017cohomology/original.pdf",
+  "private_asset": null,
+  "sha256": "8613fa536cc493737a36b142ebe7df65a3ee918b7700d835c02139cb3f652e91",
+  "pages": 19,
+  "format": "PDF",
+  "reuse": "CC BY per article. Unmodified copy. See license notice on p.21.",
+  "status": "copy checked at listed locations",
+  "checked_location": "p.21, title and license",
+  "checked_on": "2026-12-30",
+  "annotation": null,
+  "cards": [
+    "L31"
+  ],
+  "independent_review": null
+}

@@ -15,11 +15,11 @@ needed, only `rank`'s monotonicity and submodularity.
 
 Mathlib's `Setoid α` order is `s ≤ t` iff the relation of `s` is contained
 in that of `t`: `⊥` is the discrete partition, `⊤` the one-block partition,
-so `≤` is "coarser", the *reverse* of the information order.  Concretely:
+so `s ≤ t` means that `s` is finer than `t`, the *reverse* of the information order.  Concretely:
 
 * `⊓` is intersection of relations = the common refinement = Shannon's and
   Delsol's **joint** source `∨`, i.e. `H(X, Y)` is carried by `P ⊓ Q`.
-* `⊔` is the coarsest common coarsening = the **common information** `∧` of
+* `⊔` is the finest common coarsening = the **common information** `∧` of
   Shannon/Delsol, the Gács–Körner operator (communication classes).
 * `rank P = |α| − #blocks P` is a **co-entropy**: entropy is monotone under
   refinement, `rank` is monotone under coarsening, with `rank ⊥ = 0` and

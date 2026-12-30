@@ -1,0 +1,28 @@
+{
+  "work": "R18a",
+  "bibkey": "shannon1948july",
+  "title": "A Mathematical Theory of Communication",
+  "authors": "C. E. Shannon",
+  "venue": "Bell System Technical Journal 27(3), 379–423",
+  "year": 1948,
+  "version": "July journal scan",
+  "doi": null,
+  "landing_url": "https://archive.org/details/bstj27-3-379",
+  "full_text_url": "https://archive.org/download/bstj27-3-379/bstj27-3-379.pdf",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "shannon1948july/original.pdf",
+  "sha256": "384c9410b0159a1f11c4724e44ade2b8096e2ad471e586894da76287793e373c",
+  "pages": 45,
+  "format": "PDF",
+  "reuse": "Private working copy only. Redistribution not assessed.",
+  "status": "copy checked at listed locations",
+  "checked_location": "pp.379, 393–395, discrete entropy and property 5",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "S81",
+    "T100"
+  ],
+  "independent_review": null
+}

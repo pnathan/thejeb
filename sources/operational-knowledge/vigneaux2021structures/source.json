@@ -1,0 +1,28 @@
+{
+  "work": "R21",
+  "bibkey": "vigneaux2021structures",
+  "title": "Information structures and their cohomology",
+  "authors": "Juan Pablo Vigneaux",
+  "venue": "arXiv:1709.07807",
+  "year": 2021,
+  "version": "v4",
+  "doi": null,
+  "landing_url": "https://arxiv.org/abs/1709.07807v4",
+  "full_text_url": "https://arxiv.org/pdf/1709.07807v4",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "vigneaux2021structures/preprint-v4.pdf",
+  "sha256": "905dea33a8d15fc2099c9d5cfc4333b374d29738d8f925c700067786ba8ff179",
+  "pages": 54,
+  "format": "PDF",
+  "reuse": "Private working copy only. Redistribution not assessed.",
+  "status": "copy checked at listed locations",
+  "checked_location": "p.10, equation 17 and Theorem 1.3.2",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "T102",
+    "L104"
+  ],
+  "independent_review": null
+}

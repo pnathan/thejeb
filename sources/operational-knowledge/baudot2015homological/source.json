@@ -1,0 +1,28 @@
+{
+  "work": "R20",
+  "bibkey": "baudot2015homological",
+  "title": "The Homological Nature of Entropy",
+  "authors": "Pierre Baudot, Daniel Bennequin",
+  "venue": "Entropy 17, 3253–3318",
+  "year": 2015,
+  "version": "publisher",
+  "doi": "10.3390/e17053253",
+  "landing_url": "https://doi.org/10.3390/e17053253",
+  "full_text_url": "https://mdpi-res.com/d_attachment/entropy/entropy-17-03253/article_deploy/entropy-17-03253.pdf",
+  "retrieved": "2026-12-30",
+  "asset": "sources/operational-knowledge/baudot2015homological/original.pdf",
+  "private_asset": null,
+  "sha256": "988dfe2df453594f02ebf5d2b27553df33cd3530f45e7ec582e69088616ef583",
+  "pages": 66,
+  "format": "PDF",
+  "reuse": "CC BY per article. Unmodified copy. https://creativecommons.org/licenses/by/4.0/",
+  "status": "copy checked at listed locations",
+  "checked_location": "p.3270, equations 29–30",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "T101",
+    "L117"
+  ],
+  "independent_review": null
+}

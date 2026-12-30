@@ -1,0 +1,27 @@
+{
+  "work": "R11b",
+  "bibkey": "caru2018complete",
+  "title": "Towards a complete cohomological invariant for non-locality and contextuality",
+  "authors": "Giovanni Carù",
+  "venue": "arXiv:1807.04203",
+  "year": 2018,
+  "version": "v1",
+  "doi": null,
+  "landing_url": "https://arxiv.org/abs/1807.04203v1",
+  "full_text_url": "https://arxiv.org/pdf/1807.04203",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "caru2018complete/preprint-v1.pdf",
+  "sha256": "efee529f858cf0a7c095a5c3b305855da2d93b10ed7966371b3a79480a97ff02",
+  "pages": 46,
+  "format": "PDF",
+  "reuse": "Private working copy only. Redistribution not assessed.",
+  "status": "copy checked at listed locations",
+  "checked_location": "title page",
+  "checked_on": "2026-12-30",
+  "annotation": null,
+  "cards": [
+    "L32"
+  ],
+  "independent_review": null
+}

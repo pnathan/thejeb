@@ -1,0 +1,29 @@
+{
+  "work": "R13",
+  "bibkey": "chowdhury2018dowker",
+  "title": "A Functorial Dowker Theorem and Persistent Homology of Asymmetric Networks",
+  "authors": "Samir Chowdhury, Facundo Mémoli",
+  "venue": "arXiv:1608.05432",
+  "year": 2018,
+  "version": "v3",
+  "doi": null,
+  "landing_url": "https://arxiv.org/abs/1608.05432v3",
+  "full_text_url": "https://arxiv.org/pdf/1608.05432",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "chowdhury2018dowker/preprint-v3.pdf",
+  "sha256": "243709be6110e61b20de2957f02469d245b60e6e3e7967e3549e0bf3e32cd602",
+  "pages": 47,
+  "format": "PDF",
+  "reuse": "Private working copy only. Redistribution not assessed.",
+  "status": "copy checked at listed locations",
+  "checked_location": "title page",
+  "checked_on": "2026-12-30",
+  "annotation": null,
+  "cards": [
+    "T50",
+    "T54",
+    "L101"
+  ],
+  "independent_review": null
+}

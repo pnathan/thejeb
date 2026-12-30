@@ -1,0 +1,148 @@
+\section*{Feasible worlds, information lattices and cohomology}
+
+\noindent\emph{Working annotations.} These entries record a first reading of
+selected passages. The edition and location of each copy appear in the
+source register under \texttt{sources/operational-knowledge}. Only the
+named local Lean statements have been checked. The source comparisons
+still require independent review.
+
+\paragraph{R01. \citet{combettes1993}, p.~185 (PDF 4).}
+In \S II-C, equations (3) and (4) separate the construction of individual
+property sets from the intersection that defines feasibility. The
+distinction matters for a presheaf of observations. Once a feasible set
+$T$ has been fixed, the local sections on $U$ are the restrictions of
+members of $T$. Every such section therefore has a witness. A table
+supplied independently may contain a row without one. The passage also
+separates consistency, fairness and ideality. A nonempty fiber can still
+omit the true object, and two feasible worlds can produce the same row.
+\texttt{STE.mem\_feasibilitySet} treats the intersection.
+\texttt{STE.Operational.observationEquiv} identifies genuine rows with
+classes of indistinguishable worlds, and
+\texttt{unique\_information} characterizes uniqueness on every row.
+The latter statement holds vacuously when $T$ is empty. This application
+uses the set membership layer of the source. It makes no assumption about
+convexity, projections or a probabilistic model for errors.
+
+\paragraph{R02. \citet{shannon1953lattice}, reprint pp.~180--183 (PDF 1--4).}
+The supplied reprint has a date discrepancy. Its first-page footnote
+gives February 1950. The \href{https://doi.org/10.1109/TIT.1953.1188572}{journal record}
+gives February 1953, pp.~105--107.
+Page references below follow the reprint. The journal version still
+requires comparison.
+
+In \S1 Shannon distinguishes the information carried by a process from
+its entropy rate. He groups descriptions related by reversible translations
+and discusses finite memory. In \S2 he introduces the distance
+$\rho(x,y)=H_x(y)+H_y(x)$ and considers completion by Cauchy sequences.
+The notation $H_x(y)$ means the entropy of $y$ conditional on $x$.
+In \S3, $x\geq y$ means $H_x(y)=0$. Shannon calls $y$ an abstraction of
+$x$. The sum $x+y$ records the ordered pair. The product $xy$ is the
+greatest common abstraction. The entropy lattice inequality is explicit
+in R03, Proposition~14. It does not appear in this four-page text.
+
+For deterministic readings on a fixed set of worlds, we check exact
+recovery on the realized image. In \texttt{STE.Operational.Shannon},
+\texttt{abstracts\_iff} identifies this relation with kernel inclusion.
+Thus $x\geq y$ in this model corresponds to $P_x\leq P_y$ in Lean.
+The sum becomes $P_x\sqcap P_y$ and the product becomes
+$P_x\sqcup P_y$. The proofs of \texttt{sum\_universal} and
+\texttt{product\_universal} make the quantifiers over third readings explicit.
+
+Figure~2 (pp.~182--183) gives $z=x+y\bmod 2$ on bits. The formal example
+checks the failure of distributivity. A further local test shows that
+every pair permits all four outcomes, although the triple $(0,0,1)$
+is impossible. Each pair has incidence $H^1$ of dimension one over
+$\mathbb Q$. These support calculations leave the process metric open.
+Section~4 explicitly distinguishes reversible translations that permit
+delay from those requiring instantaneous recovery. A formal model of
+time is needed to compare these two groups.
+
+\paragraph{R18a and R18b. \citet{shannon1948july,shannon1948october}.}
+The July scan introduces the entropy characterization in Theorem~2 on
+p.~393 (PDF 15). The immediate starting point for the finite library is
+property~5 on p.~395 (PDF 17). The conditional quantity $H_x(y)$
+averages the entropy of each conditional distribution using the mass of
+the conditioning event. Substitution of the conditional probabilities
+gives $H(x,y)=H(x)+H_x(y)$. Cards T94--100 call for a separate proof
+on the subtype of each realized observation class. For a strictly positive
+law on feasible worlds, every such class has positive mass, even when a
+pair of classes has no intersection. The proof must handle these missing
+pairs when it returns to the product of the two alphabets. We plan to
+take natural logarithms and record the scaling to bits explicitly.
+The October continuation opens on p.~623 (PDF 1) with Part~III on
+continuous signals. Its limiting arguments lie outside the finite proof.
+Both scans retain the original pagination. The chain rule and the
+characterization of entropy remain separate open source obligations.
+
+\paragraph{R19. \citet{gacs1973common}, p.~151 (PDF 3).}
+Definition~5 uses alternating positive-probability pairs to partition the
+two alphabets into communicating classes. Equation~(4) gives the mass
+of the resulting common label. The support restriction is essential.
+A symbol of marginal mass zero can otherwise appear as an isolated
+vertex unrelated to any world. Our incidence graph uses only realized
+classes and one edge per occupied joint cell.
+\texttt{commonLabel\_eq\_iff\_path} identifies its label fibers with
+paths. \texttt{common\_universal} says that any two readings agreeing
+on all edges uniquely factor through that label. The first statement
+uses the second with a reachability predicate as the statistic.
+A further translation must identify occupied cells with positive
+probability under an explicit law. Theorem~1 begins on the same page
+and concerns asymptotic codes. Neither its error criterion nor its
+limit follows from the deterministic factorization proof.
+
+\paragraph{R03. \citet{delsol2024}, pp.~5--6, 11 and 15.}
+The support graph and block decomposition on pp.~5--6 give a useful
+dictionary for the deterministic common variable. Proposition~13
+compares its entropy with mutual information. Remark~5 locates equality
+in a rank-one condition on each probability block. Proposition~14 states
+the entropy lattice inequality. The distinction between support and
+weights suggests a check on the four-cell square. The uniform table and
+a table with rows $(3/8,1/8)$ and $(1/8,3/8)$ have the same graph.
+The proposed independence test should distinguish them. This example
+is queued for S105--108. The checked \texttt{H1\_rankSlack} concerns
+the number of blocks, so changing masses is invisible to it.
+Proposition~22 addresses alignment for an entropic distance. Our
+\texttt{joint\_distance\_H1} uses the merge-count distance of
+\texttt{STE.PartitionRank}. Any correspondence between these
+two distances requires another theorem.
+
+\paragraph{R09. \citet{hansen2019cellular}, v2, p.~7.}
+The signed incidence formula for the cellular coboundary combines a
+choice of orientation with the maps from cell stalks to coface stalks.
+In our two-level incidence data, every joint cell has a left and a right
+endpoint. The local complex takes the difference of the two vertex
+values, with the negative sign on the left. Its degree-zero kernel
+identifies the common statistics by \texttt{common\_H0}.
+The quotient criterion \texttt{class\_eq\_iff} permits an arbitrary
+function of the left reading plus an arbitrary function of the right
+reading. Negating the left potential converts this sum to a difference.
+This argument uses a single coefficient space. A varying family of
+allowed actions changes the stalks and the quotient. A formal translation
+of the general cellular construction and its orientation conventions
+is still due.
+
+\paragraph{R20. \citet{baudot2015homological}, p.~3270 (PDF 18).}
+Equation~(29) imposes locality under marginalization. Equation~(30)
+describes the effect of a joint observation through conditioning.
+Consequently, checking the scalar chain rule at one probability law
+would address only part of the proposed comparison. A source proof
+must also supply the family of probability spaces, the action of
+conditioning and the compatibility of that family with the maps
+between observations. The proposed T101 calculation is the first
+specialization. The incidence quotient above has edge statistics
+as representatives. Identifying a class in it with a conditioning
+cocycle requires an explicit comparison map.
+
+\paragraph{R21. \citet{vigneaux2021structures}, v4, pp.~10--11.}
+Equation~(17) writes the degree-one condition with the conditioning
+action on the first term and the joint observation in the middle.
+Theorem~1.3.2 has additional hypotheses on the adapted probability
+functor, surjectivity of marginalization and the presence of suitably
+reducible objects. The text points to Definition~4.5.6 for the
+nondegeneracy condition. A fixed support can lack the products needed
+for that hypothesis. In particular, having a set of possible worlds
+does not yet specify a family of admissible laws closed under the
+required operations. Record these obligations individually before
+using any classification of cocycles. The components indexing that
+theorem belong to a category of observables. The components in R19
+belong to a bipartite support graph.

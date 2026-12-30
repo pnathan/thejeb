@@ -1,0 +1,28 @@
+{
+  "work": "R01",
+  "bibkey": "combettes1993",
+  "title": "The Foundations of Set Theoretic Estimation",
+  "authors": "Patrick L. Combettes",
+  "venue": "Proceedings of the IEEE 81(2), 182–208",
+  "year": 1993,
+  "version": "author-hosted journal scan",
+  "doi": "10.1109/5.214546",
+  "landing_url": "https://doi.org/10.1109/5.214546",
+  "full_text_url": "https://pcombet.math.ncsu.edu/proc.pdf",
+  "retrieved": null,
+  "asset": "sources/combettes-1993-foundations-of-set-theoretic-estimation.pdf",
+  "private_asset": null,
+  "sha256": "dff8e3e3a81f46c31e2499b26c1e4f2edf56f4ee049e4823254bb2969b5544bb",
+  "pages": 27,
+  "format": "PDF",
+  "reuse": "Existing repository asset. Check rights before further distribution.",
+  "status": "copy checked at listed locations",
+  "checked_location": "§II-C p.185, equations 3–4",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "S02",
+    "S65"
+  ],
+  "independent_review": null
+}
