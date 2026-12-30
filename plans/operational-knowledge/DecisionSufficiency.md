@@ -4,9 +4,13 @@
 
 ## 1. An exact test on the Shannon lattice
 
-Start with a finite set of feasible worlds and a law assigning positive probability to each. Let $P$ be what a decision maker observes and $Q$ the outcome that determines the reward. Each is a partition. In the project's refinement order, $P\\sqcap Q$ is the joint reading and $C=P\\sqcup Q$ is the most informative label computable from either reading.
+Start with a finite set of feasible worlds and a law assigning positive probability to each. Let $P$ be what a decision maker observes and $Q$ the outcome that determines the reward. Each is a partition. In the project's refinement order, $P\sqcap Q$ is the joint reading and $C=P\sqcup Q$ is the most informative label computable from either reading.
 
 An action $i$ pays $f_i(b)$ when $Q=b$. A policy sees a label and picks one action. We ask whether, for every payoff table on a finite nonempty menu, **one policy using only $C$ can match or beat every policy using $P$ in expected payoff**. The policy may depend on the payoff table. The theorem holds at a fixed law.
+
+Using natural logarithms, define the Shannon lattice defect
+
+$$D=H(P)+H(Q)-H(P\sqcap Q)-H(C).$$
 
 The following conditions are equivalent in Lean.
 
@@ -14,7 +18,7 @@ The following conditions are equivalent in Lean.
 |---|---|---|
 | All finite menus | The comparison above holds for arbitrary real rewards. | [finiteSufficient_iff_binary](../../lean/Ste/Operational/Literature/R47/Sufficiency.lean) |
 | Two actions | It holds for every pair of payoffs in $[0,1]$. | [binarySufficient_iff_entropy](../../lean/Ste/Operational/Literature/R47/BinaryValue.lean) |
-| Shannon entropy | $D=H(P)+H(Q)-H(P\\sqcap Q)-H(C)=0$. Entropies use natural logs. | [entropy_slack](../../lean/Ste/Operational/Entropy.lean) |
+| Shannon entropy | The lattice inequality is tight, $D=0$. | [entropy_slack](../../lean/Ste/Operational/Entropy.lean) |
 | Prediction operators | Conditional means given $P$ and given $C$ agree for every real function of $Q$. | [predict_eq_iff_info](../../lean/Ste/Operational/Literature/R47/Prediction.lean) |
 | Incidence cohomology | Every pair in the same component is occupied and the log-mass class vanishes. | [finiteSufficient_iff_class](../../lean/Ste/Operational/Literature/R47/Sufficiency.lean) |
 
@@ -26,21 +30,21 @@ The support condition concerns *pairs* of outcomes. The cohomology condition con
 
 For one observed outcome $a$, set
 
-$$t_a=\\tfrac12\\sum_b |\\Pr(Q=b\\mid P=a)-\\Pr(Q=b\\mid C=C(a))|.$$
+$$t_a=\tfrac12\sum_b |\Pr(Q=b\mid P=a)-\Pr(Q=b\mid C=C(a))|.$$
 
 [Variation](../../lean/Ste/Operational/Literature/R47/Variation.lean) proves that $t_a$ is the **least uniform tolerance** for prediction at $a$ over all payoffs in $[0,1]$. One binary indicator attains it. This is an exact local statement, even when the rest of the table is very noisy. A fixed task may need a smaller tolerance.
 
 [Stability](../../lean/Ste/Operational/Literature/R47/Stability.lean) assigns each observation its contribution $L_a$ to conditional mutual information. It proves
 
-$$2m_a t_a^2\\le L_a, \\qquad \\sum_a L_a=D=I(P;Q\\mid C).$$
+$$2m_a t_a^2\le L_a, \qquad \sum_a L_a=D=I(P;Q\mid C).$$
 
 The loss of a missing joint cell is its reference mass. The proof includes it in the sum. [Scalar](../../lean/Ste/Operational/Literature/R47/Scalar.lean) proves the scalar inequality used for Pinsker. The convention in [R49](QuantitativeReading.md) has twice our total variation.
 
 For payoffs in $[0,1]$ the [decision and policy bounds](../../lean/Ste/Operational/Literature/R47/Value.lean) give three distinct guarantees.
 
-- **One observation.** If the common winner leads every other action by at least $2t_a$, it remains optimal at $a$, possibly tied. For a margin $\\gamma\\ge0$, the local budget $2L_a\\le m_a\\gamma^2$ suffices. Failure of either sufficient test leaves the decision open.
-- **A set of observations.** The probability of strict reversals with common margin at least $\\gamma>0$ is at most $2D/\\gamma^2$. A small global defect can still hide errors on rare outcomes.
-- **An entire policy.** The expected advantage of any finer policy over a common policy maximizing the common conditional mean is at most $\\sum_a m_a t_a\\le\\sqrt{D/2}$. Only one prediction error enters the mean bound because the common policy is [calibrated](../../lean/Ste/Operational/Literature/R47/Calibration.lean) when averaged over each label. The Lean identity sums these contributions over all labels.
+- **One observation.** If the common winner leads every other action by at least $2t_a$, it remains optimal at $a$, possibly tied. For a margin $\gamma\ge0$, the local budget $2L_a\le m_a\gamma^2$ suffices. Failure of either sufficient test leaves the decision open.
+- **A set of observations.** The probability of strict reversals with common margin at least $\gamma>0$ is at most $2D/\gamma^2$. A small global defect can still hide errors on rare outcomes.
+- **An entire policy.** The expected advantage of any finer policy over a common policy maximizing the common conditional mean is at most $\sum_a m_a t_a\le\sqrt{D/2}$. Only one prediction error enters the mean bound because the common policy is [calibrated](../../lean/Ste/Operational/Literature/R47/Calibration.lean) when averaged over each label. The Lean identity sums these contributions over all labels.
 
 The operator view is useful even before optimizing a policy. For a fixed unit-range payoff the squared difference between the two predictions, integrated against the law of $P$, is at most $D/2$. The checked theorem `payoff_energy` allows a different payoff at each observation. This controls bounded inputs in a weighted mean-square output metric. A full Hilbert-space norm calculation for R47 remains open.
 
@@ -54,7 +58,7 @@ The operator view is useful even before optimizing a policy. For a fixed unit-ra
 | Three occupied cells forming a path | The log-mass class vanishes for every positive law. Binary sufficiency fails. | Missing compatible pairs matter independently. |
 | Two diagonal cells | The common label suffices for every finite menu. Gluing over the observed overlap fails. | The two readings can share information outside the literal intersection of scopes. |
 
-For STE scopes $U,W$, `scope_decision_bridge` identifies pairwise gluing plus vanishing class with finite sufficiency **and** equality of the common label partition with the observation partition of $U\\cap W$. It keeps the overlap assumption explicit.
+For STE scopes $U,W$, `scope_decision_bridge` identifies pairwise gluing plus vanishing class with finite sufficiency **and** equality of the common label partition with the observation partition of $U\cap W$. It keeps the overlap assumption explicit.
 
 ## 4. Why the order on noisy readings matters
 
