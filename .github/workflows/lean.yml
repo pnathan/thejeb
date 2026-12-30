@@ -2,7 +2,7 @@ name: Lean
 
 on:
   push:
-    branches: [main, codex, "research/**"]
+    branches: [main, work, codex, "research/**"]
   pull_request:
   workflow_dispatch:
 
@@ -19,3 +19,15 @@ jobs:
         with:
           lake-package-directory: lean
           use-github-cache: true
+
+      - name: Generate theorem graph from Lean declarations
+        run: |
+          python3 -B -m unittest discover -s tools/theorems
+          python3 tools/theorems/build.py
+
+      - name: Upload offline theorem graph and machine-readable index
+        uses: actions/upload-artifact@v4
+        with:
+          name: theorem-graph-${{ github.sha }}
+          path: build/theorems/
+          if-no-files-found: error
