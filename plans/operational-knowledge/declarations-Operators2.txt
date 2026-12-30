@@ -1,0 +1,54 @@
+STE.Operational.R21.Law.successive_mass.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [Fintype X]
+  [Fintype Y] [Fintype Z] [DecidableEq Y] [DecidableEq Z] (p : STE.Operational.R21.Law X) (f : X → Y) (g : X → Z)
+  (y : Y) (z : Z) (hy : 0 < (p.push f).w y) :
+  (p.push f).w y * ((p.given f y hy).push g).w z = (p.push fun x => (f x, g x)).w (y, z)
+'STE.Operational.R21.Law.successive_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.given_given.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [Fintype X] [Fintype Y]
+  [Fintype Z] [DecidableEq Y] [DecidableEq Z] (p : STE.Operational.R21.Law X) (f : X → Y) (g : X → Z) (y : Y) (z : Z)
+  (hy : 0 < (p.push f).w y) (hz : 0 < ((p.given f y hy).push g).w z) :
+  (p.given f y hy).given g z hz = p.given (fun x => (f x, g x)) (y, z) ⋯
+'STE.Operational.R21.Law.given_given' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.act_mul.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [Fintype X] [Fintype Y]
+  [Fintype Z] [DecidableEq Y] [DecidableEq Z] (p : STE.Operational.R21.Law X) (f : X → Y) (g : X → Z)
+  (k : STE.Operational.R21.Law X → ℝ) :
+  STE.Operational.R21.Law.act f (STE.Operational.R21.Law.act g k) p =
+    STE.Operational.R21.Law.act (fun x => (f x, g x)) k p
+'STE.Operational.R21.Law.act_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.act_pull.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [Fintype X] [Fintype Y]
+  [Fintype Z] [DecidableEq Y] [DecidableEq Z] (p : STE.Operational.R21.Law X) (f : X → Y) (g : Y → Z)
+  (k : STE.Operational.R21.Law Y → ℝ) :
+  STE.Operational.R21.Law.act (g ∘ f) (fun q => k (q.push f)) p = STE.Operational.R21.Law.act g k (p.push f)
+'STE.Operational.R21.Law.act_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.act_post_injective.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [Fintype X]
+  [Fintype Y] [Fintype Z] [DecidableEq Y] [DecidableEq Z] (p : STE.Operational.R21.Law X) (f : X → Y) (g : Y → Z)
+  (hg : Function.Injective g) (k : STE.Operational.R21.Law X → ℝ) :
+  STE.Operational.R21.Law.act (g ∘ f) k p = STE.Operational.R21.Law.act f k p
+'STE.Operational.R21.Law.act_post_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.act_unique.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  [Unique Y] (p : STE.Operational.R21.Law X) (f : X → Y) (k : STE.Operational.R21.Law X → ℝ) :
+  STE.Operational.R21.Law.act f k p = k p
+'STE.Operational.R21.Law.act_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.marginal.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b) (p : ↑(Q.laws a)) : ↑(Q.laws b)
+'STE.Operational.R21.Adapted.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.action.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b) (k : ↑(Q.laws a) → ℝ) (p : ↑(Q.laws a)) : ℝ
+'STE.Operational.R21.Adapted.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.action_agrees.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b)
+  {k : ↑(Q.laws a) → ℝ} {l : STE.Operational.R21.Law (I.Outcome a) → ℝ} (hl : ∀ (q : ↑(Q.laws a)), l ↑q = k q)
+  (p : ↑(Q.laws a)) : STE.Operational.R21.Law.act (I.project h) l ↑p = Q.action h k p
+'STE.Operational.R21.Adapted.action_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.action_terminal.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a : O} (k : ↑(Q.laws a) → ℝ)
+  (p : ↑(Q.laws a)) : Q.action ⋯ k p = k p
+'STE.Operational.R21.Adapted.action_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.action_mul.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) {a b c m : O} (hab : a ≤ b) (hac : a ≤ c)
+  (hm : STE.Operational.R21.IsProduct m b c) (k : ↑(Q.laws a) → ℝ) (p : ↑(Q.laws a)) :
+  Q.action hab (Q.action hac k) p = Q.action ⋯ k p
+'STE.Operational.R21.Adapted.action_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.action_pull.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) {a b c : O} (hab : a ≤ b) (hbc : b ≤ c) (k : ↑(Q.laws b) → ℝ) (p : ↑(Q.laws a)) :
+  Q.action ⋯ (fun q => k (Q.marginal hab q)) p = Q.action hbc k (Q.marginal hab p)
+'STE.Operational.R21.Adapted.action_pull' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # Vigneaux in Lean · R21
 
-**Target** — Juan Pablo Vigneaux, [*Information structures and their cohomology*, v4](https://arxiv.org/abs/1709.07807v4), Theorem 1.3.2 at α = 1. [42 proof cards](proof-queue.tsv) have IDs V.01–42. V.01–09 and V.17–18 are checked. See the [contexts audit](AuditContexts.lean). The classification is open. The target covers the Shannon part of the paper. A general α, the quantum examples and a complete inventory of every section remain separate work.
+**Target** — Juan Pablo Vigneaux, [*Information structures and their cohomology*, v4](https://arxiv.org/abs/1709.07807v4), Theorem 1.3.2 at α = 1. [42 proof cards](proof-queue.tsv) have IDs V.01–42. V.01–11 and V.17–18 are checked. See the [contexts audit](AuditContexts.lean). The classification is open. The target covers the Shannon part of the paper. A general α, the quantum examples and a complete inventory of every section remain separate work.
 
 ## A reading route
 
@@ -28,7 +28,7 @@ Take care with the hypotheses. The probability functor is adapted, all marginali
 |---|---|---|
 | V.01–05 | Sol | Finite mass, pushforward, positive conditioning and the α = 1 action on constants checked. [Marginal maps](../../lean/Ste/Operational/Literature/R21/Marginal.lean) compose and commute with positive conditioning. |
 | V.06–09 | Terra | [Conditional meets and the Shannon instance](../../lean/Ste/Operational/Literature/R21/Structure.lean), [adapted families and full-simplex surjectivity](../../lean/Ste/Operational/Literature/R21/Adapted.lean) checked. |
-| V.10–16 | Luna and Terra | Prove action, measurability and pullback laws. Construct the natural low-degree complex and prove the zero-boundary result. |
+| V.10–16 | Luna and Terra | [Composition and pullback](../../lean/Ste/Operational/Literature/R21/Action.lean) are checked. Prove measurability. Construct the natural low-degree complex and prove the zero-boundary result. |
 | V.17–21 | Sol and Luna | [Entropy on the full simplex](../../lean/Ste/Operational/Literature/R21/Entropy.lean) agrees with R02 on the positive support. The finite chain rule includes zero fibers. Next construct a natural cochain and evaluate its class. |
 | V.22–25 | Terra | Reduce the two-function equation, retrieve Kannappan and Ng (1973), and prove the analytic uniqueness input. V.24 needs subcards from that proof. A conditional version cannot close V.24. |
 | V.26–31 | Sol and Luna | Formalize nondegenerate products and prove local proportionality by path induction. |
@@ -36,4 +36,4 @@ Take care with the hypotheses. The probability functor is adapted, all marginali
 | V.37–40 | Luna | Build the bar resolution and prove the comparison to derived functors. This is an additional gate for a derived-functor claim. |
 | V.41–42 | Terra | Compare the conditioning complex with [task incidence](OperatorData.md) on the smallest useful tables. Seek an explicit map or a specific failed naturality square. |
 
-**Audit boundary.** The finite structure can have infinitely many objects. The Shannon instance uses a nonempty finite world set. Adapted families require closure under marginalization and positive conditioning. Surjectivity is proved for the full simplex and remains a separate assumption for other families. V.03 checks the unrestricted pointwise average on the full simplex. Membership in the measurable functional module, the cochain differential and all classification claims are still open. [Audit](AuditR21.lean) · [Types and axioms](declarations-R21.txt) · [Source ledger](source-claims.tsv).
+**Audit boundary.** The finite structure can have infinitely many objects. The Shannon instance uses a nonempty finite world set. Adapted families require closure under marginalization and positive conditioning. Surjectivity is proved for the full simplex and remains a separate assumption for other families. V.03 checks the unrestricted pointwise average on the full simplex. V.10–11 extend this to adapted families and prove the action agrees with successive conditioning under the injective product relabeling. See the [action audit](AuditOperators2.lean). Membership in the measurable functional module, the cochain differential and all classification claims are still open. [Audit](AuditR21.lean) · [Types and axioms](declarations-R21.txt) · [Source ledger](source-claims.tsv).
