@@ -1,0 +1,102 @@
+import Ste.Operational.Literature.R47.Stability
+
+/-!
+# Finite posterior variation from an entropy budget
+
+This is a finite partition analogue of the estimate in Neyman (2012),
+arXiv:1208.3164, Theorem 1. The one-step inequality is the checked
+total-variation bound for a Shannon square. Finite Cauchy–Schwarz then
+combines the steps. A nested chain uses a telescoping conditional-entropy
+budget under an explicit common-label hypothesis.
+-/
+
+noncomputable section
+
+namespace STE.Operational.Shannon.Law
+
+open Finset
+open scoped Classical
+
+variable {Ω : Type*} [Fintype Ω] (μ : Law Ω) (P Q : Setoid Ω)
+
+/-- The average L1 distance between the Q law of a P cell and the Q law
+of its common component. Both distributions use the same Q outcomes. -/
+def expectedPosteriorL1 : ℝ :=
+  ∑ a, μ.blockMass P a *
+    ∑ b, |μ.jointMass P Q a b / μ.blockMass P a - μ.reference P Q a b / μ.blockMass P a|
+
+theorem expectedPosteriorL1_eq_tv :
+    μ.expectedPosteriorL1 P Q = 2 * ∑ a, μ.blockMass P a * μ.rowTV P Q a := by
+  unfold expectedPosteriorL1 rowTV
+  rw [mul_sum]
+  apply sum_congr rfl
+  intro a _
+  have ha := μ.block_pos P a
+  simp only [← sub_div, abs_div, abs_of_pos ha, div_eq_mul_inv, ← sum_mul]
+  field_simp
+
+theorem expectedPosteriorL1_sq_le :
+    (μ.expectedPosteriorL1 P Q)^2 ≤ 2 * μ.conditionalInfo P Q := by
+  have hn : 0 ≤ ∑ a, μ.blockMass P a * μ.rowTV P Q a :=
+    sum_nonneg fun a _ => mul_nonneg (μ.block_pos P a).le (μ.rowTV_nonneg P Q a)
+  have h := pow_le_pow_left₀ hn (μ.tv_average P Q) 2
+  rw [Real.sq_sqrt (div_nonneg (μ.info_nonneg P Q) (by norm_num))] at h
+  rw [μ.expectedPosteriorL1_eq_tv]
+  nlinarith only [h]
+
+/-- A finite family of squares with total defect at most B has total
+expected L1 change at most `sqrt (2 * card ι * B)`. -/
+theorem total_expectedPosteriorL1_le {ι : Type*} [Fintype ι]
+    (Ps Qs : ι → Setoid Ω) (B : ℝ) (hB : ∑ i, μ.conditionalInfo (Ps i) (Qs i) ≤ B) :
+    ∑ i, μ.expectedPosteriorL1 (Ps i) (Qs i) ≤ Real.sqrt (2 * (Fintype.card ι : ℝ) * B) := by
+  apply Real.le_sqrt_of_sq_le
+  have hc := sum_mul_sq_le_sq_mul_sq univ
+    (fun i => μ.expectedPosteriorL1 (Ps i) (Qs i)) (fun _ => (1 : ℝ))
+  simp only [mul_one, one_pow, sum_const, card_univ, nsmul_eq_mul, mul_one] at hc
+  have hs : ∑ i, (μ.expectedPosteriorL1 (Ps i) (Qs i))^2 ≤ 2 * B := by
+    rw [mul_sum] at *
+    exact (sum_le_sum fun i _ => μ.expectedPosteriorL1_sq_le (Ps i) (Qs i)).trans
+      (by gcongr)
+  exact hc.trans (by
+    rw [show 2 * (Fintype.card ι : ℝ) * B = (2 * B) * Fintype.card ι by ring]
+    exact mul_le_mul_of_nonneg_right hs (Nat.cast_nonneg _))
+
+private theorem cond_inf_of_le (S : Setoid Ω) (h : P ≤ S) :
+    μ.cond P (S ⊓ Q) = μ.cond P Q := by
+  have hc := μ.chain_rule P (S ⊓ Q)
+  rw [← inf_assoc, inf_eq_left.mpr h] at hc
+  linarith only [hc, μ.chain_rule P Q]
+
+/-- The step's common label agrees with the preceding reading. The target
+includes that reading, and its conditional entropy is the original
+target's conditional entropy at either end of the step. -/
+theorem refinement_defect (S : Setoid Ω) (hPS : P ≤ S) (hcommon : P ⊔ (S ⊓ Q) = S) :
+    μ.conditionalInfo P (S ⊓ Q) = μ.cond S Q - μ.cond P Q := by
+  rw [μ.info_drop, hcommon, μ.cond_inf_of_le S Q S le_rfl, μ.cond_inf_of_le P Q S hPS]
+
+/-- A chain of refinements with coherent common labels spends precisely
+the drop in conditional entropy of the target. -/
+theorem refinement_defect_sum (S : ℕ → Setoid Ω) (k : ℕ)
+    (href : ∀ i : Fin k, S (i.val + 1) ≤ S i.val)
+    (hcommon : ∀ i : Fin k, S (i.val + 1) ⊔ (S i.val ⊓ Q) = S i.val) :
+    ∑ i : Fin k, μ.conditionalInfo (S (i.val + 1)) (S i.val ⊓ Q) =
+      μ.cond (S 0) Q - μ.cond (S k) Q := by
+  calc
+    _ = ∑ i : Fin k, (μ.cond (S i.val) Q - μ.cond (S (i.val + 1)) Q) :=
+      sum_congr rfl fun i _ => μ.refinement_defect (S (i.val + 1)) Q (S i.val) (href i) (hcommon i)
+    _ = _ := by
+      rw [Fin.sum_univ_eq_sum_range (fun i => μ.cond (S i) Q - μ.cond (S (i + 1)) Q),
+        sum_range_sub']
+
+/-- The entropy-drop version of the expected variation bound for a nested chain. -/
+theorem refinement_variation_le (S : ℕ → Setoid Ω) (k : ℕ)
+    (href : ∀ i : Fin k, S (i.val + 1) ≤ S i.val)
+    (hcommon : ∀ i : Fin k, S (i.val + 1) ⊔ (S i.val ⊓ Q) = S i.val) :
+    ∑ i : Fin k, μ.expectedPosteriorL1 (S (i.val + 1)) (S i.val ⊓ Q) ≤
+      Real.sqrt (2 * (k : ℝ) * (μ.cond (S 0) Q - μ.cond (S k) Q)) := by
+  have h := μ.total_expectedPosteriorL1_le
+    (fun i : Fin k => S (i.val + 1)) (fun i : Fin k => S i.val ⊓ Q) _
+    (μ.refinement_defect_sum Q S k href hcommon).le
+  simpa only [Fintype.card_fin] using h
+
+end STE.Operational.Shannon.Law

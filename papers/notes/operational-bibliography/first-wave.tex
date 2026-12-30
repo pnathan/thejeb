@@ -556,3 +556,26 @@ finite quadrature on the required hinges; it does not construct a
 general measure-theoretic integral. These are finite specializations,
 not source theorems or proofs of the shared-test rank bound.
 Independent source review remains open.
+
+\paragraph{R53. \citet{bennequin2020functional}, published version,
+pp.~1201 and 1203--1211 (PDF 1 and 3--11).} Equation~(1.1) is
+Vigneaux's equation~(61). Theorem~1.1 treats $\alpha>0$, including
+$\alpha=1$: a measurable $u:[0,1]\to\mathbb R$ satisfying (1.1) for
+$x,y\in[0,1)$ with $x+y\leq1$ is a scalar multiple of binary
+entropy. The source uses base-two logarithms; changing the base only
+rescales the scalar. The authors derive symmetry and endpoint vanishing. The local reduction from (60) supplies
+(61) on this domain, but the measurable uniqueness theorem has not
+been formalized.
+
+Theorem~1.2 proves interior smoothness. Its proof invokes Lemma~3
+of Kannappan and Ng for local boundedness before
+an integral regularization argument. Theorem~1.3 proves rational
+symmetry without a regularity hypothesis, using the modular group.
+Continuity then extends symmetry to the interior, and the equation
+supplies the endpoint values. The paper reduces to the standard
+fundamental equation (1.12). A route through Tverberg's earlier proof
+requires a separate global-integrability check, not just local
+smoothness. Thus this accessible original gives the exact target and a
+proof roadmap, but does not by itself make the missing analytic
+lemmas Lean theorems. The original 1973 paper remains access-blocked;
+independent review is pending.

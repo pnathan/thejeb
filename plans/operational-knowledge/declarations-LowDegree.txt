@@ -190,3 +190,96 @@ STE.Operational.R21.Adapted.cocycle_singleton.{u, v} {O : Type u} [PartialOrder 
   {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain1)
   (hf : Q.IsZeroCochain2 (Q.coboundary1 f)) (a : O) (p : ↑(Q.laws a)) [Subsingleton (I.Outcome a)] : f.eval ⋯ p = 0
 'STE.Operational.R21.Adapted.cocycle_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.EastStep {k l : ℕ} (s t : Fin k × Fin l) : Prop
+'STE.Operational.R21.EastStep' does not depend on any axioms
+STE.Operational.R21.NorthStep {k l : ℕ} (s t : Fin k × Fin l) : Prop
+'STE.Operational.R21.NorthStep' does not depend on any axioms
+STE.Operational.R21.InteriorSquare {k l : ℕ} (s : Fin k × Fin l) : Prop
+'STE.Operational.R21.InteriorSquare' does not depend on any axioms
+STE.Operational.R21.NEPath (k l : ℕ) : Type
+'STE.Operational.R21.NEPath' depends on axioms: [propext]
+STE.Operational.R21.NEPath.coordinate_sum {k l : ℕ} (p : STE.Operational.R21.NEPath k l) (i : Fin (p.steps + 1)) :
+  ↑(p.vertex i).1 + ↑(p.vertex i).2 = ↑i
+'STE.Operational.R21.NEPath.coordinate_sum' depends on axioms: [propext, Quot.sound]
+STE.Operational.R21.NEPath.step_count {k l : ℕ} (p : STE.Operational.R21.NEPath k l) : p.steps + 2 = k + l
+'STE.Operational.R21.NEPath.step_count' depends on axioms: [propext, Quot.sound]
+STE.Operational.R21.NEPath.final_edge_boundary {k l : ℕ} (p : STE.Operational.R21.NEPath k l) (h : 0 < p.steps) :
+  ∃ i,
+    i.succ = Fin.last p.steps ∧
+      (STE.Operational.R21.EastStep (p.vertex i.castSucc) (p.vertex i.succ) ∧ ↑(p.vertex i.castSucc).2 + 1 = l ∨
+        STE.Operational.R21.NorthStep (p.vertex i.castSucc) (p.vertex i.succ) ∧ ↑(p.vertex i.castSucc).1 + 1 = k)
+'STE.Operational.R21.NEPath.final_edge_boundary' depends on axioms: [propext, Quot.sound]
+STE.Operational.R21.NEPath.not_all_transverse_successors {k l : ℕ} (p : STE.Operational.R21.NEPath k l) (hk : 2 ≤ k)
+  (hl : 2 ≤ l) :
+  ¬∀ (i : Fin p.steps),
+      (STE.Operational.R21.EastStep (p.vertex i.castSucc) (p.vertex i.succ) → ↑(p.vertex i.castSucc).2 + 1 < l) ∧
+        (STE.Operational.R21.NorthStep (p.vertex i.castSucc) (p.vertex i.succ) → ↑(p.vertex i.castSucc).1 + 1 < k)
+'STE.Operational.R21.NEPath.not_all_transverse_successors' depends on axioms: [propext, Quot.sound]
+STE.Operational.R21.OrderedProduct.{u, v} {O : Type u} [PartialOrder O] (I : STE.Operational.R21.FiniteStructure O)
+  (m x y : O) (k l : ℕ) : Type v
+'STE.Operational.R21.OrderedProduct' does not depend on any axioms
+STE.Operational.R21.OrderedProduct.grid.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  {m x y : O} {k l : ℕ} (D : STE.Operational.R21.OrderedProduct I m x y k l) (z : I.Outcome m) : Fin k × Fin l
+'STE.Operational.R21.OrderedProduct.grid' depends on axioms: [Quot.sound]
+STE.Operational.R21.OrderedProduct.grid_injective.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} {m x y : O} {k l : ℕ}
+  (D : STE.Operational.R21.OrderedProduct I m x y k l) : Function.Injective D.grid
+'STE.Operational.R21.OrderedProduct.grid_injective' depends on axioms: [Quot.sound]
+STE.Operational.R21.Adapted.classEval.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) (a : O) (p : ↑(Q.laws a)) : Q.FirstCohomology → ℝ
+'STE.Operational.R21.Adapted.classEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.classEval_entropy.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (a : O) (p : ↑(Q.laws a)) :
+  Q.classEval a p Q.entropyClass = (↑p).entropy
+'STE.Operational.R21.Adapted.classEval_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Comparison.family.{u_2} (Ω : Type u_2) [Fintype Ω] [Nonempty Ω] :
+  STE.Operational.R21.Adapted (STE.Operational.R21.shannonStructure Ω)
+'STE.Operational.R21.Comparison.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Comparison.evaluate.{u_1} {Ω : Type u_1} [Fintype Ω] [Nonempty Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P : Setoid Ω) : (STE.Operational.R21.Comparison.family Ω).FirstCohomology → ℝ
+'STE.Operational.R21.Comparison.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Comparison.evaluate_entropy.{u_1} {Ω : Type u_1} [Fintype Ω] [Nonempty Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P : Setoid Ω) :
+  STE.Operational.R21.Comparison.evaluate μ P (STE.Operational.R21.Comparison.family Ω).entropyClass = μ.H P
+'STE.Operational.R21.Comparison.evaluate_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Comparison.defect.{u_1} {Ω : Type u_1} [Fintype Ω] [Nonempty Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (z : (STE.Operational.R21.Comparison.family Ω).FirstCohomology) : ℝ
+'STE.Operational.R21.Comparison.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Comparison.defect_entropy.{u_1} {Ω : Type u_1} [Fintype Ω] [Nonempty Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) :
+  STE.Operational.R21.Comparison.defect μ P Q (STE.Operational.R21.Comparison.family Ω).entropyClass =
+    μ.conditionalInfo P Q
+'STE.Operational.R21.Comparison.defect_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Comparison.defect_zero_iff_class.{u_1} {Ω : Type u_1} [Fintype Ω] [Nonempty Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) :
+  STE.Operational.R21.Comparison.defect μ P Q (STE.Operational.R21.Comparison.family Ω).entropyClass = 0 ↔
+    STE.Operational.Incidence.Full P Q ∧ μ.logClass P Q = 0
+'STE.Operational.R21.Comparison.defect_zero_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Comparison.defect_zero_iff_sufficient.{u_1} {Ω : Type u_1} [Fintype Ω] [Nonempty Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) :
+  STE.Operational.R21.Comparison.defect μ P Q (STE.Operational.R21.Comparison.family Ω).entropyClass = 0 ↔
+    μ.finiteSufficient P Q
+'STE.Operational.R21.Comparison.defect_zero_iff_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Comparison.square_entropy_ne_zero :
+  (STE.Operational.R21.Comparison.family ↑STE.Operational.InformationExamples.square).entropyClass ≠ 0
+'STE.Operational.R21.Comparison.square_entropy_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Comparison.square_test :
+  (STE.Operational.R21.Comparison.family ↑STE.Operational.InformationExamples.square).entropyClass ≠ 0 ∧
+    STE.Operational.R21.Comparison.defect STE.Operational.InformationExamples.uniform
+          (STE.Operational.InformationExamples.P STE.Operational.InformationExamples.square)
+          (STE.Operational.InformationExamples.Q STE.Operational.InformationExamples.square)
+          (STE.Operational.R21.Comparison.family ↑STE.Operational.InformationExamples.square).entropyClass =
+        0 ∧
+      0 <
+        STE.Operational.R21.Comparison.defect STE.Operational.InformationExamples.biased
+          (STE.Operational.InformationExamples.P STE.Operational.InformationExamples.square)
+          (STE.Operational.InformationExamples.Q STE.Operational.InformationExamples.square)
+          (STE.Operational.R21.Comparison.family ↑STE.Operational.InformationExamples.square).entropyClass
+'STE.Operational.R21.Comparison.square_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Comparison.no_fixed_comparison :
+  ¬∃ F,
+      ∀ (μ : STE.Operational.Shannon.Law ↑STE.Operational.InformationExamples.square),
+        F (STE.Operational.R21.Comparison.family ↑STE.Operational.InformationExamples.square).entropyClass =
+          μ.logClass (STE.Operational.InformationExamples.P STE.Operational.InformationExamples.square)
+            (STE.Operational.InformationExamples.Q STE.Operational.InformationExamples.square)
+'STE.Operational.R21.Comparison.no_fixed_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

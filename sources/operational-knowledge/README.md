@@ -1,6 +1,6 @@
 # Primary sources for STE and information
 
-The register now holds 48 verified PDF copies across 47 records. Eight attribution-licensed copies are stored here unchanged. Three were already available in the project. Thirty-seven, including the R38 preprint and R43–52, are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
+The register now holds 49 verified PDF copies across 48 records. Eight attribution-licensed copies are stored here unchanged. Three were already available in the project. Thirty-eight, including the R38 preprint and R43–53, are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
 
 [Working annotations](../../papers/notes/operational-bibliography/first-wave.tex) · [Source claims](../../plans/operational-knowledge/source-claims.tsv) · [Full acquisition queue](../../plans/operational-knowledge/Sources.md)
 
@@ -55,6 +55,7 @@ The [R39 reference register](../../plans/operational-knowledge/Lazarev-reference
 | [R50 Xu & Raginsky 2017](xuraginsky2017generalization/source.json) | Private, arXiv v2 | Lemma 1 and Theorem 1, PDF pp. 3–4. Specialize the sub-Gaussian bound to bounded losses. |
 | [R51 Bertschinger & Rauh](bertschinger2014blackwell/source.json) | Private, arXiv v1 | [Binary decisions and channel simulation](../../plans/operational-knowledge/DecisionSufficiency.md), pp. 6–10. |
 | [R52 Gushchin & Borzykh](gushchin2017integrated/source.json) | Private copy of publisher version, CC BY 4.0 | Theorem 1 and Corollary 1, pp. 288–289; Proposition 1, Eq. (26), and Proposition 2, pp. 301–304. [SD2–3 translation](../../plans/operational-knowledge/SharedReading.md). |
+| [R53 Bennequin & Vigneaux](bennequin2020functional/source.json) | Private publisher version, CC BY 4.0 | Equation (1.1), Theorems 1.1–1.3 and §§3–4, pp. 1201–1211. [Analytic proof packet](../../plans/operational-knowledge/AnalyticReading.md). |
 
 Scans were checked visually for the key passages. OCR is a discovery aid. The corrected reprint of Shannon 1948 was excluded from the scan counts. The R02 reprint and journal record have different dates and page numbers. Cite the reprint page for every passage checked here. The journal layout is still unavailable.
 

@@ -1,0 +1,53 @@
+import Mathlib.Algebra.GroupWithZero.Action.Defs
+
+/-!
+# Inhomogeneous bar coboundary on lists
+
+For a monoid acting on an additive coefficient group, this is the
+inhomogeneous bar coboundary on list arguments. The recursive `internalFaces`
+fold contains all adjacent multiplication faces and the terminal face.
+-/
+
+namespace STE.Operational.R21
+
+section Bar
+
+variable {M A : Type*} [Monoid M] [AddCommGroup A] [DistribMulAction M A]
+
+/-- The alternating internal and terminal faces, starting with the first
+adjacent multiplication face. -/
+def internalFaces (f : List M → A) (x : M) : List M → A
+  | [] => f []
+  | y :: ys => f ((x * y) :: ys) - internalFaces (fun l => f (x :: l)) y ys
+
+/-- The inhomogeneous bar coboundary, with degree read from list length. -/
+def barCoboundary (f : List M → A) : List M → A
+  | [] => 0
+  | x :: xs => x • f xs - internalFaces f x xs
+
+theorem internalFaces_barCoboundary (f : List M → A) (x : M) :
+    ∀ xs, internalFaces (barCoboundary f) x xs = x • barCoboundary f xs := by
+  intro xs
+  induction xs generalizing f x with
+  | nil => simp [internalFaces, barCoboundary]
+  | cons y ys ih =>
+      simp only [internalFaces, barCoboundary]
+      rw [ih (fun l => barCoboundary f (x :: l)) y]
+      induction ys generalizing f x y with
+      | nil => simp [internalFaces, barCoboundary, smul_sub, smul_smul, mul_assoc]
+      | cons z zs ih2 =>
+          simp only [internalFaces, barCoboundary]
+          rw [ih2]
+          simp [internalFaces, barCoboundary, smul_sub, smul_smul, mul_assoc]
+
+/-- The inhomogeneous bar coboundary squares to zero in every degree. -/
+theorem barCoboundary_square (f : List M → A) (xs : List M) :
+    barCoboundary (barCoboundary f) xs = 0 := by
+  cases xs with
+  | nil => rfl
+  | cons x xs =>
+      rw [barCoboundary, internalFaces_barCoboundary]
+      simp [barCoboundary]
+
+end Bar
+end STE.Operational.R21

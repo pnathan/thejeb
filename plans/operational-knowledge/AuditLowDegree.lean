@@ -102,3 +102,49 @@ import Ste.Operational
 #print axioms STE.Operational.R21.Adapted.cocycle_point
 #check STE.Operational.R21.Adapted.cocycle_singleton
 #print axioms STE.Operational.R21.Adapted.cocycle_singleton
+#check STE.Operational.R21.EastStep
+#print axioms STE.Operational.R21.EastStep
+#check STE.Operational.R21.NorthStep
+#print axioms STE.Operational.R21.NorthStep
+#check STE.Operational.R21.InteriorSquare
+#print axioms STE.Operational.R21.InteriorSquare
+#check STE.Operational.R21.NEPath
+#print axioms STE.Operational.R21.NEPath
+#check STE.Operational.R21.NEPath.coordinate_sum
+#print axioms STE.Operational.R21.NEPath.coordinate_sum
+#check STE.Operational.R21.NEPath.step_count
+#print axioms STE.Operational.R21.NEPath.step_count
+#check STE.Operational.R21.NEPath.final_edge_boundary
+#print axioms STE.Operational.R21.NEPath.final_edge_boundary
+#check STE.Operational.R21.NEPath.not_all_transverse_successors
+#print axioms STE.Operational.R21.NEPath.not_all_transverse_successors
+#check STE.Operational.R21.OrderedProduct
+#print axioms STE.Operational.R21.OrderedProduct
+#check STE.Operational.R21.OrderedProduct.grid
+#print axioms STE.Operational.R21.OrderedProduct.grid
+#check STE.Operational.R21.OrderedProduct.grid_injective
+#print axioms STE.Operational.R21.OrderedProduct.grid_injective
+#check STE.Operational.R21.Adapted.classEval
+#print axioms STE.Operational.R21.Adapted.classEval
+#check STE.Operational.R21.Adapted.classEval_entropy
+#print axioms STE.Operational.R21.Adapted.classEval_entropy
+#check STE.Operational.R21.Comparison.family
+#print axioms STE.Operational.R21.Comparison.family
+#check STE.Operational.R21.Comparison.evaluate
+#print axioms STE.Operational.R21.Comparison.evaluate
+#check STE.Operational.R21.Comparison.evaluate_entropy
+#print axioms STE.Operational.R21.Comparison.evaluate_entropy
+#check STE.Operational.R21.Comparison.defect
+#print axioms STE.Operational.R21.Comparison.defect
+#check STE.Operational.R21.Comparison.defect_entropy
+#print axioms STE.Operational.R21.Comparison.defect_entropy
+#check STE.Operational.R21.Comparison.defect_zero_iff_class
+#print axioms STE.Operational.R21.Comparison.defect_zero_iff_class
+#check STE.Operational.R21.Comparison.defect_zero_iff_sufficient
+#print axioms STE.Operational.R21.Comparison.defect_zero_iff_sufficient
+#check STE.Operational.R21.Comparison.square_entropy_ne_zero
+#print axioms STE.Operational.R21.Comparison.square_entropy_ne_zero
+#check STE.Operational.R21.Comparison.square_test
+#print axioms STE.Operational.R21.Comparison.square_test
+#check STE.Operational.R21.Comparison.no_fixed_comparison
+#print axioms STE.Operational.R21.Comparison.no_fixed_comparison
