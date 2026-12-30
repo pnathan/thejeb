@@ -1,6 +1,6 @@
 # Vigneaux in Lean · R21
 
-**Target** — Juan Pablo Vigneaux, [*Information structures and their cohomology*, v4](https://arxiv.org/abs/1709.07807v4), Theorem 1.3.2 at α = 1. [42 proof cards](proof-queue.tsv) have IDs V.01–42. V.01–13 and V.17–18 are checked. See the [contexts audit](AuditContexts.lean). The classification is open. The target covers the Shannon part of the paper. A general α, the quantum examples and a complete inventory of every section remain separate work.
+**Target** — Juan Pablo Vigneaux, [*Information structures and their cohomology*, v4](https://arxiv.org/abs/1709.07807v4), Theorem 1.3.2 at α = 1. [42 proof cards](proof-queue.tsv) have IDs V.01–42. V.01–22 and V.28 are checked. See the [low-degree audit](AuditLowDegree.lean) and [declarations](declarations-LowDegree.txt). The classification is open. The target covers the Shannon part of the paper. A general α, the quantum examples and a complete inventory of every section remain separate work.
 
 ## A reading route
 
@@ -16,6 +16,22 @@
 
 **Companion reading for V.22–23.** Vigneaux cites [Csiszár’s 2008 survey](https://www.mdpi.com/1099-4300/10/3/261) on p. 2. Compare [R37, p. 263](../../sources/operational-knowledge/csiszar2008axiomatic/original.pdf#page=3) with R21, equations (60)–(61). Track when the two functions agree and which symmetry is justified before changing arguments. R37 reference 36 identifies [Kannappan and Ng (1973)](https://doi.org/10.1090/S0002-9939-1973-0312110-1). The original analytic proof still needs verification.
 
+## What Lean now distinguishes
+
+In the [low-degree complex](../../lean/Ste/Operational/Literature/R21/Complex.lean), a cochain is a measurable family. Restricting the law first or moving the observation to a finer base gives the same evaluation. For compatible observations the bar differentials satisfy $d^1d^0=0$. At $α=1$ terminality forces each natural zero-cochain to be constant on each law space, so $d^0$ vanishes.
+
+[Shannon entropy](../../lean/Ste/Operational/Literature/R21/EntropyCochain.lean) is a cocycle on these families. The product reading embeds in the pair of outcome sets. Its image need not contain every pair. Injective relabeling preserves entropy, and the conditioning term agrees with the Shannon partition calculation in T101. The quotient identifies cocycles whose difference is a boundary. A [fair binary law](../../lean/Ste/Operational/Literature/R21/ComplexTest.lean) gives an evaluation of $\log 2$, while every boundary evaluates to zero. Consequently the entropy class in this quotient is nonzero whenever such a law occurs.
+
+[Proposition 4.5.1](../../lean/Ste/Operational/Literature/R21/Rigidity.lean) gives a complementary test. For **any** cocycle, repeating a reading forces its self-conditioning term to vanish. At a point mass the conditional law stays fixed. The evaluation therefore vanishes at each point mass **in the adapted family**, and on every singleton carrier. A family may omit some point masses.
+
+The next comparison, V.41, must distinguish a class varying over admissible laws from the log-mass class of one particular law on a support graph. For example, a full binary table can have independent marginals and a vanishing incidence class while its surrounding full simplex still admits fair binary entropy. A proposed identification has to say how the base laws and coefficients change.
+
+## The analytic step
+
+[The binary reduction](../../lean/Ste/Operational/Literature/R21/Binary.lean) takes equation (60) at $α=1$ on $x,y>0$ with $x+y≤1$. At $x+y=1$, endpoint vanishing gives $v(t)=u(1-t)$. It does not yet give $u(t)=u(1-t)$. Substitution yields equation (61) and the separate zero-coordinate cases extend it to $0≤x,y<1$ with $x+y≤1$. The two corners with zero denominators are excluded.
+
+V.23 needs Pl. Kannappan and C. T. Ng, [*Measurable solutions of functional equations related to information theory*](https://doi.org/10.1090/S0002-9939-1973-0312110-1), Proc. Amer. Math. Soc. 38 (1973), 303–310. Crossref confirmed the bibliographic record. On 2026-12-30 the AMS PDF returned HTTP 403, and the repository and archive searches found no accessible copy. The original domain, regularity hypotheses and endpoint conventions remain unverified. No measurable uniqueness result has been imported as an axiom.
+
 ## What the classification would buy us
 
 Under the source hypotheses, the Shannon degree-one cohomology is a real parameter for each connected component of the subcategory of observables with more than one outcome. The theorem concerns families of functionals varying with the law. It would constrain the possible ways to price compatible information, given precisely that conditioning action and regularity. It does not specify what an agent can achieve.
@@ -28,12 +44,12 @@ Take care with the hypotheses. The probability functor is adapted, all marginali
 |---|---|---|
 | V.01–05 | Sol | Finite mass, pushforward, positive conditioning and the α = 1 action on constants checked. [Marginal maps](../../lean/Ste/Operational/Literature/R21/Marginal.lean) compose and commute with positive conditioning. |
 | V.06–09 | Terra | [Conditional meets and the Shannon instance](../../lean/Ste/Operational/Literature/R21/Structure.lean), [adapted families and full-simplex surjectivity](../../lean/Ste/Operational/Literature/R21/Adapted.lean) checked. |
-| V.10–16 | Luna and Terra | [Composition and pullback](../../lean/Ste/Operational/Literature/R21/Action.lean) are checked. [Measurable conditioning and action](../../lean/Ste/Operational/Literature/R21/Measurable.lean) are checked. Construct the natural low-degree complex and prove the zero-boundary result. |
-| V.17–21 | Sol and Luna | [Entropy on the full simplex](../../lean/Ste/Operational/Literature/R21/Entropy.lean) agrees with R02 on the positive support. The finite chain rule includes zero fibers. Next construct a natural cochain and evaluate its class. |
-| V.22–25 | Terra | Reduce the two-function equation, retrieve Kannappan and Ng (1973), and prove the analytic uniqueness input. V.24 needs subcards from that proof. A conditional version cannot close V.24. |
-| V.26–31 | Sol and Luna | Formalize nondegenerate products and prove local proportionality by path induction. |
+| V.10–16 | Luna and Terra | [Composition and pullback](../../lean/Ste/Operational/Literature/R21/Action.lean) are checked. [Measurable conditioning and action](../../lean/Ste/Operational/Literature/R21/Measurable.lean) are checked. Natural cochains, the two differentials and vanishing of degree-one boundaries are checked. |
+| V.17–21 | Sol and Luna | [Entropy on the full simplex](../../lean/Ste/Operational/Literature/R21/Entropy.lean) agrees with R02 on the positive support. The finite chain rule includes zero fibers. The class and fair binary witness are checked. |
+| V.22–25 | Terra | V.22 reduces the two-function equation. Obtain Kannappan and Ng (1973) and prove the analytic uniqueness input. V.24 needs subcards from that proof. A conditional version cannot close V.24. |
+| V.26–31 | Sol and Luna | V.28 checks point masses and singleton outcomes. Formalize nondegenerate products and prove local proportionality by path induction. |
 | V.32–36 | Sol and Luna | Descend along surjective marginals, compare scales along zigzags, construct the linear equivalence and review hypotheses. |
 | V.37–40 | Luna | Build the bar resolution and prove the comparison to derived functors. This is an additional gate for a derived-functor claim. |
 | V.41–42 | Terra | Compare the conditioning complex with [task incidence](OperatorData.md) on the smallest useful tables. Seek an explicit map or a specific failed naturality square. |
 
-**Audit boundary.** The finite structure can have infinitely many objects. The Shannon instance uses a nonempty finite world set. Adapted families require closure under marginalization and positive conditioning. Surjectivity is proved for the full simplex and remains a separate assumption for other families. V.03 checks the unrestricted pointwise average on the full simplex. V.10–11 extend this to adapted families and prove the action agrees with successive conditioning under the injective product relabeling. See the [action audit](AuditOperators2.lean). V.12–13 use the sigma algebra induced by weight coordinates on finite laws. Conditioning is measurable on the positive-event subtype and the action preserves measurability with a separate zero branch. Linear module packaging, the cochain differential and all classification claims are still open. [Audit](AuditR21.lean) · [Types and axioms](declarations-R21.txt) · [Source ledger](source-claims.tsv).
+**Audit boundary.** The finite structure can have infinitely many objects. The Shannon instance uses a nonempty finite world set. Adapted families require closure under marginalization and positive conditioning. Surjectivity is proved for the full simplex and remains a separate assumption for other families. V.03 checks the unrestricted pointwise average on the full simplex. V.10–11 extend this to adapted families and prove the action agrees with successive conditioning under the injective product relabeling. See the [action audit](AuditOperators2.lean). V.12–13 use the sigma algebra induced by weight coordinates on finite laws. Conditioning is measurable on the positive-event subtype and the action preserves measurability with a separate zero branch. The low-degree quotient has a zero class. Its linear space structure, the full bar resolution and classification remain open. [Audit](AuditR21.lean) · [Types and axioms](declarations-R21.txt) · [Source ledger](source-claims.tsv).

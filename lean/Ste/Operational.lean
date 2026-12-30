@@ -34,6 +34,9 @@ import Ste.Operational.Literature.R02.Machine
 import Ste.Operational.Literature.R21.Adapted
 import Ste.Operational.Literature.R21.Action
 import Ste.Operational.Literature.R21.Measurable
+import Ste.Operational.Literature.R21.Binary
+import Ste.Operational.Literature.R21.ComplexTest
+import Ste.Operational.Literature.R21.Rigidity
 import Ste.Operational.Literature.R43.Local
 import Ste.Operational.Literature.R43.Reconstruction
 import Ste.Operational.Literature.R44.Triangle

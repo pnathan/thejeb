@@ -1,6 +1,6 @@
 # STE, Shannon’s information lattice and cohomology
 
-**325 of 498 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
+**333 of 498 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
 
 [Shared decision conjecture](SharedDecision.md) · [R52 and shared thresholds](SharedReading.md) · [Lean statement](../../lean/Ste/Operational/SharedDecision.lean) · [Remaining work by topic](Queue.md#remaining-cards-by-topic)
 
@@ -37,16 +37,16 @@ This is the working plan for STE, the information lattice and cohomology. The 35
 | Test the time model | R02.15–20 | A repeated bit exposes a separation issue. Deadline histories distinguish instantaneous recovery from shift invertibility. |
 | Price a structured outcome | OD.01–44 | The menu lattice, sparse-support controls, finite witnesses and additive budget criterion are checked. |
 | Compare to established results | OD.45–65 | OD.52–55 and OD.64–65 checked. Next compare predictive compression and invariant control. |
-| Mechanize Vigneaux | V.01–42 | V.01–13 and V.17–18 checked. Next define low-degree cochains. |
+| Mechanize Vigneaux | V.01–42 | V.01–22 and V.28 checked. Compare the binary equation with its analytic source and test the incidence comparison. |
 | Extend to processes | R02.21–32 | R02.21–23 checked. Specify inverse and delay conventions next. Check the model before claiming a metric on processes or its lattice operations. |
 
-The finite answer to the organizing question has two parts. In the incidence complex, H⁰ records statistics shared by the readings. H¹ measures joint statistics up to additive contributions from the individual readings. Its dimension counts independent cycles. With probabilities, a **specific class** in real H¹ and a **separate support test** together characterize equality in the entropy inequality. Equivalence to a published information-cohomology theory or a sheaf cohomology comparison still needs its own formal proof.
+The finite answer to the organizing question has two parts. In the incidence complex, H⁰ records statistics shared by the readings. H¹ measures joint statistics up to additive contributions from the individual readings. Its dimension counts independent cycles. With probabilities, a **specific class** in real H¹ and a **separate support test** together characterize equality in the entropy inequality. Separately, in the conditioning complex, [the Shannon entropy class](Vigneaux.md) is nonzero whenever the family admits a fair binary law. Equivalence of the incidence construction to a published information-cohomology theory or a sheaf cohomology comparison still needs its own formal proof.
 
 | Work list | Scope | Next task | Further responsibilities |
 |---|---:|---|---|
 | [Sol](Sol.md) | 120 original cards | R02.25 and OD.45 | Sections, entropy, policies, noise, weighted examples |
 | [Terra](Terra.md) | 113 original cards | R02.24 | Incidence, observation maps, conditioning, conflicts, Dowker complexes |
-| [Luna](Luna.md) | 126 original cards | V.14 and OD.62 | Cohomology, functoriality, weighted class and action sheaf |
+| [Luna](Luna.md) | 126 original cards | V.37 and OD.62 | Cohomology, functoriality, weighted class and action sheaf |
 | [Shannon comparison](R02.md) | 32 added cards | R02.24–32 | Process assumptions, independence, timing and separation |
 | [Primary sources](Sources.md) | R01–52 | Acquire originals and annotate | [55 work orders](source-proofs.tsv) with independent review |
 | [Source mechanization](Mechanization.md) | Expands by edition | Inventory before claiming coverage | [Per-statement ledger](source-claims.tsv) and proof packets up to full papers |

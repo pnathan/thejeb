@@ -1,0 +1,192 @@
+STE.Operational.R21.Adapted.Cochain0.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) : Type (max u v)
+'STE.Operational.R21.Adapted.Cochain0' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.Cochain1.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) : Type (max u v)
+'STE.Operational.R21.Adapted.Cochain1' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.Cochain2.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) : Type (max u v)
+'STE.Operational.R21.Adapted.Cochain2' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.IsZeroCochain1.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain1) : Prop
+'STE.Operational.R21.Adapted.IsZeroCochain1' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.IsZeroCochain2.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain2) : Prop
+'STE.Operational.R21.Adapted.IsZeroCochain2' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.coboundary0.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain0) : Q.Cochain1
+'STE.Operational.R21.Adapted.coboundary0' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.coboundary1.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain1) : Q.Cochain2
+'STE.Operational.R21.Adapted.coboundary1' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.coboundary1_coboundary0.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain0) :
+  Q.IsZeroCochain2 (Q.coboundary1 (Q.coboundary0 f))
+'STE.Operational.R21.Adapted.coboundary1_coboundary0' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.cochain0_constant.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain0) {a : O}
+  (p q : ↑(Q.laws a)) : f.eval a p = f.eval a q
+'STE.Operational.R21.Adapted.cochain0_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.action_const.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b)
+  (p : ↑(Q.laws a)) (c : ℝ) : Q.action h (fun x => c) p = c
+'STE.Operational.R21.Adapted.action_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.coboundary0_eq_zero.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain0) :
+  Q.IsZeroCochain1 (Q.coboundary0 f)
+'STE.Operational.R21.Adapted.coboundary0_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.measurable_entropy.{u_1} {X : Type u_1} [Fintype X] : Measurable STE.Operational.R21.Law.entropy
+'STE.Operational.R21.Law.measurable_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropyObserve.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b)
+  (p : ↑(Q.laws a)) : ℝ
+'STE.Operational.R21.Adapted.entropyObserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropyObserve_measurable.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b) :
+  Measurable (Q.entropyObserve h)
+'STE.Operational.R21.Adapted.entropyObserve_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropyObserve_natural.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a b c : O} (hab : a ≤ b)
+  (hbc : b ≤ c) (p : ↑(Q.laws a)) : Q.entropyObserve hbc (Q.marginal hab p) = Q.entropyObserve ⋯ p
+'STE.Operational.R21.Adapted.entropyObserve_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropyObserve_self.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (a : O) (p : ↑(Q.laws a)) :
+  Q.entropyObserve ⋯ p = (↑p).entropy
+'STE.Operational.R21.Adapted.entropyObserve_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropyCochain.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) : Q.Cochain1
+'STE.Operational.R21.Adapted.entropyCochain' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.entropy_push_injective.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y]
+  [DecidableEq Y] (p : STE.Operational.R21.Law X) (f : X → Y) (hf : Function.Injective f) :
+  (p.push f).entropy = p.entropy
+'STE.Operational.R21.Law.entropy_push_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.reading_conditioning_eq.{u_3} {Ω : Type u_3} [Fintype Ω] (p : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) :
+  STE.Operational.R21.Law.act (Quotient.mk P) (fun q => (q.push (Quotient.mk Q)).entropy)
+      (STE.Operational.R21.Law.ofShannon p) =
+    p.cond P Q
+'STE.Operational.R21.Law.reading_conditioning_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.reading_degree_one_eq.{u_3} {Ω : Type u_3} [Fintype Ω] (p : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) :
+  STE.Operational.R21.Law.act (Quotient.mk P) (fun q => (q.push (Quotient.mk Q)).entropy)
+          (STE.Operational.R21.Law.ofShannon p) -
+        ((STE.Operational.R21.Law.ofShannon p).push fun x => (⟦x⟧, ⟦x⟧)).entropy +
+      ((STE.Operational.R21.Law.ofShannon p).push (Quotient.mk P)).entropy =
+    p.cond P Q - p.H (P ⊓ Q) + p.H P
+'STE.Operational.R21.Law.reading_degree_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropy_product.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a b c m : O} (hab : a ≤ b)
+  (hac : a ≤ c) (hm : STE.Operational.R21.IsProduct m b c) (p : ↑(Q.laws a)) :
+  Q.entropyObserve ⋯ p = Q.entropyObserve hab p + Q.action hab (Q.entropyObserve hac) p
+'STE.Operational.R21.Adapted.entropy_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropy_cocycle.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) :
+  Q.IsZeroCochain2 (Q.coboundary1 Q.entropyCochain)
+'STE.Operational.R21.Adapted.entropy_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.Cocycle1.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) : Type (max 0 u v)
+'STE.Operational.R21.Adapted.Cocycle1' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.BoundaryEquivalent.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (z z' : Q.Cocycle1) : Prop
+'STE.Operational.R21.Adapted.BoundaryEquivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.boundaryEquivalent_iff.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (z z' : Q.Cocycle1) :
+  Q.BoundaryEquivalent z z' ↔ ∀ {a b : O} (h : a ≤ b) (p : ↑(Q.laws a)), (↑z).eval h p = (↑z').eval h p
+'STE.Operational.R21.Adapted.boundaryEquivalent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.boundarySetoid.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) : Setoid Q.Cocycle1
+'STE.Operational.R21.Adapted.boundarySetoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.FirstCohomology.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) : Type (max u v)
+'STE.Operational.R21.Adapted.FirstCohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.zeroCocycle.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) : Q.Cocycle1
+'STE.Operational.R21.Adapted.zeroCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropyCocycle.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) : Q.Cocycle1
+'STE.Operational.R21.Adapted.entropyCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropyClass.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) : Q.FirstCohomology
+'STE.Operational.R21.Adapted.entropyClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.fairBinaryLaw.{u_1} {X : Type u_1} [Fintype X] (hcard : Fintype.card X = 2) :
+  STE.Operational.R21.Law X
+'STE.Operational.R21.Law.fairBinaryLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.entropy_fair_binary.{u_1} {X : Type u_1} [Fintype X] (p : STE.Operational.R21.Law X)
+  (hcard : Fintype.card X = 2) (hfair : ∀ (x : X), p.w x = 1 / 2) : p.entropy = Real.log 2
+'STE.Operational.R21.Law.entropy_fair_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropyObserve_fair.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (a : O) (p : ↑(Q.laws a))
+  (hcard : Nat.card (I.Outcome a) = 2) (hfair : ∀ (x : I.Outcome a), (↑p).w x = 1 / 2) :
+  Q.entropyObserve ⋯ p = Real.log 2
+'STE.Operational.R21.Adapted.entropyObserve_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.full_simplex_fair_binary.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (a : O) (hcard : Nat.card (I.Outcome a) = 2) :
+  ∃ p, ∀ (x : I.Outcome a), (↑p).w x = 1 / 2
+'STE.Operational.R21.Adapted.full_simplex_fair_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropy_cochain_nonzero.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (a : O) (p : ↑(Q.laws a))
+  (hcard : Nat.card (I.Outcome a) = 2) (hfair : ∀ (x : I.Outcome a), (↑p).w x = 1 / 2) : Q.entropyCochain.eval ⋯ p ≠ 0
+'STE.Operational.R21.Adapted.entropy_cochain_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropy_not_boundary.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (a : O) (p : ↑(Q.laws a))
+  (hcard : Nat.card (I.Outcome a) = 2) (hfair : ∀ (x : I.Outcome a), (↑p).w x = 1 / 2) :
+  ¬∃ g, Q.coboundary0 g = Q.entropyCochain
+'STE.Operational.R21.Adapted.entropy_not_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.entropy_class_nonzero.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (a : O) (p : ↑(Q.laws a))
+  (hcard : Nat.card (I.Outcome a) = 2) (hfair : ∀ (x : I.Outcome a), (↑p).w x = 1 / 2) : Q.entropyClass ≠ 0
+'STE.Operational.R21.Adapted.entropy_class_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.full_simplex_entropy_class_nonzero.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (a : O) (hcard : Nat.card (I.Outcome a) = 2) :
+  (STE.Operational.R21.fullSimplex I).entropyClass ≠ 0
+'STE.Operational.R21.Adapted.full_simplex_entropy_class_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+STE.Operational.R21.Binary.Endpoints (u : ℝ → ℝ) : Prop
+'STE.Operational.R21.Binary.Endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Binary.Eq60 (u v : ℝ → ℝ) : Prop
+'STE.Operational.R21.Binary.Eq60' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Binary.Eq61Interior (u : ℝ → ℝ) : Prop
+'STE.Operational.R21.Binary.Eq61Interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Binary.Eq61 (u : ℝ → ℝ) : Prop
+'STE.Operational.R21.Binary.Eq61' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Binary.coordinate_bounds {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hx1 : x < 1) (hy1 : y < 1)
+  (hxy : x + y ≤ 1) :
+  0 ≤ (1 - x - y) / (1 - y) ∧
+    (1 - x - y) / (1 - y) ≤ 1 ∧
+      0 ≤ (1 - x - y) / (1 - x) ∧ (1 - x - y) / (1 - x) ≤ 1 ∧ 0 ≤ y / (1 - x) ∧ y / (1 - x) ≤ 1
+'STE.Operational.R21.Binary.coordinate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Binary.binary_swap_open {u v : ℝ → ℝ} (hu : STE.Operational.R21.Binary.Endpoints u)
+  (hv : STE.Operational.R21.Binary.Endpoints v) (h : STE.Operational.R21.Binary.Eq60 u v) {t : ℝ} (ht0 : 0 < t)
+  (ht1 : t < 1) : v t = u (1 - t)
+'STE.Operational.R21.Binary.binary_swap_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Binary.binary_swap {u v : ℝ → ℝ} (hu : STE.Operational.R21.Binary.Endpoints u)
+  (hv : STE.Operational.R21.Binary.Endpoints v) (h : STE.Operational.R21.Binary.Eq60 u v) {t : ℝ} (ht0 : 0 ≤ t)
+  (ht1 : t ≤ 1) : v t = u (1 - t)
+'STE.Operational.R21.Binary.binary_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Binary.binary_reduce_interior {u v : ℝ → ℝ} (hu : STE.Operational.R21.Binary.Endpoints u)
+  (hv : STE.Operational.R21.Binary.Endpoints v) (h : STE.Operational.R21.Binary.Eq60 u v) :
+  STE.Operational.R21.Binary.Eq61Interior u
+'STE.Operational.R21.Binary.binary_reduce_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Binary.binary_reduce {u v : ℝ → ℝ} (hu : STE.Operational.R21.Binary.Endpoints u)
+  (hv : STE.Operational.R21.Binary.Endpoints v) (h : STE.Operational.R21.Binary.Eq60 u v) :
+  STE.Operational.R21.Binary.Eq61 u
+'STE.Operational.R21.Binary.binary_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.action_point.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (a : O) (p : ↑(Q.laws a))
+  (x : I.Outcome a) (hd : ∀ (y : I.Outcome a), (↑p).w y = if y = x then 1 else 0) (k : ↑(Q.laws a) → ℝ) :
+  Q.action ⋯ k p = k p
+'STE.Operational.R21.Adapted.action_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.cocycle_self.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain1)
+  (hf : Q.IsZeroCochain2 (Q.coboundary1 f)) (a : O) (p : ↑(Q.laws a)) : Q.action ⋯ (f.eval ⋯) p = 0
+'STE.Operational.R21.Adapted.cocycle_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.cocycle_point.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain1)
+  (hf : Q.IsZeroCochain2 (Q.coboundary1 f)) (a : O) (p : ↑(Q.laws a)) (x : I.Outcome a)
+  (hd : ∀ (y : I.Outcome a), (↑p).w y = if y = x then 1 else 0) : f.eval ⋯ p = 0
+'STE.Operational.R21.Adapted.cocycle_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.cocycle_singleton.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) (f : Q.Cochain1)
+  (hf : Q.IsZeroCochain2 (Q.coboundary1 f)) (a : O) (p : ↑(Q.laws a)) [Subsingleton (I.Outcome a)] : f.eval ⋯ p = 0
+'STE.Operational.R21.Adapted.cocycle_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
