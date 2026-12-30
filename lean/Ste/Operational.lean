@@ -38,6 +38,9 @@ import Ste.Operational.Literature.R43.Local
 import Ste.Operational.Literature.R43.Reconstruction
 import Ste.Operational.Literature.R44.Triangle
 import Ste.Operational.Literature.R47.Prediction
+import Ste.Operational.Literature.R47.Stability
+import Ste.Operational.Literature.R47.Calibration
+import Ste.Operational.Literature.R47.Decision
 import Ste.Operational.Recoding
 
 /-!
