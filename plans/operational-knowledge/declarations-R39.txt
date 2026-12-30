@@ -1,0 +1,54 @@
+STE.Operational.R39.biased : STE.Operational.R21.Law (Bool × Bool)
+'STE.Operational.R39.biased' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.uniform : STE.Operational.R21.Law (Bool × Bool)
+'STE.Operational.R39.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.divergence.{u_1} {X : Type u_1} [Fintype X] (F : ℝ → ℝ) (p q : STE.Operational.R21.Law X) : ℝ
+'STE.Operational.R39.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.ratio_retained (z : Bool × Bool) :
+  STE.Operational.R39.biased.w z / STE.Operational.R39.uniform.w z =
+    (STE.Operational.R39.biased.push Prod.fst).w z.1 / (STE.Operational.R39.uniform.push Prod.fst).w z.1
+'STE.Operational.R39.ratio_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.all_divergences_retained (F : ℝ → ℝ) :
+  STE.Operational.R39.divergence F STE.Operational.R39.biased STE.Operational.R39.uniform =
+    STE.Operational.R39.divergence F (STE.Operational.R39.biased.push Prod.fst)
+      (STE.Operational.R39.uniform.push Prod.fst)
+'STE.Operational.R39.all_divergences_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.outcomes_differ :
+  STE.Operational.Sufficient (fun z a => a = z.1) (Setoid.ker Prod.fst) ∧
+    ¬STE.Operational.Sufficient (fun z a => a = z.2) (Setoid.ker Prod.fst)
+'STE.Operational.R39.outcomes_differ' depends on axioms: [propext, Quot.sound]
+STE.Operational.R39.second_bit :
+  STE.Operational.Sufficient (fun z a => a = z.2) (Setoid.ker Prod.snd) ∧
+    ¬∃ f, ∀ (z : Bool × Bool), STE.Operational.R39.biased.w z / STE.Operational.R39.uniform.w z = f z.2
+'STE.Operational.R39.second_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.g (t : ℝ) : ℝ
+'STE.Operational.R39.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.Fg (t : ℝ) : ℝ
+'STE.Operational.R39.Fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.g_strict : StrictMono STE.Operational.R39.g
+'STE.Operational.R39.g_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.quartic (t : ℝ) : STE.Operational.R39.Fg t = (t - 1) ^ 4
+'STE.Operational.R39.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.Fg_strict : StrictConvexOn ℝ Set.univ STE.Operational.R39.Fg
+'STE.Operational.R39.Fg_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.reciprocal_strict : StrictConvexOn ℝ (Set.Ioi 0) fun t => STE.Operational.R39.g (1 / t)
+'STE.Operational.R39.reciprocal_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.g_continuous : Continuous STE.Operational.R39.g
+'STE.Operational.R39.g_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.Fg_smooth : ContDiff ℝ 2 STE.Operational.R39.Fg
+'STE.Operational.R39.Fg_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.Fg_deriv : deriv STE.Operational.R39.Fg = fun t => 4 * (t - 1) ^ 3
+'STE.Operational.R39.Fg_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.Fg_second (x : ℝ) : deriv (deriv STE.Operational.R39.Fg) x = 12 * (x - 1) ^ 2
+'STE.Operational.R39.Fg_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.flat_at_one : deriv (deriv STE.Operational.R39.Fg) 1 = 0
+'STE.Operational.R39.flat_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.joint_policy.{u_1, u_2, u_3} {X : Type u_1} {A : Type u_2} {B : Type u_3} (R : X → A → Prop)
+  (s : X → B) (T : Setoid X) :
+  T ≤ Setoid.ker s ∧ STE.Operational.Sufficient R T ↔ ∃ f, (∀ (w : X), R w (f w)) ∧ T ≤ Setoid.ker fun w => (s w, f w)
+'STE.Operational.R39.joint_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.joint_budget.{u_1, u_2, u_3, u_4} {X : Type u_1} {A : Type u_2} {B : Type u_3} {C : Type u_4}
+  [Preorder C] (R : X → A → Prop) (s : X → B) (cost : Setoid X → C) (hc : Antitone cost) (b : C) :
+  (∃ T ≤ Setoid.ker s, STE.Operational.Sufficient R T ∧ cost T ≤ b) ↔
+    ∃ f, (∀ (w : X), R w (f w)) ∧ cost (Setoid.ker fun w => (s w, f w)) ≤ b
+'STE.Operational.R39.joint_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

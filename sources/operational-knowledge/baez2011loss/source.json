@@ -1,0 +1,41 @@
+{
+  "work": "R38",
+  "bibkey": "baez2011loss",
+  "title": "A Characterization of Entropy in Terms of Information Loss",
+  "authors": "John C. Baez, Tobias Fritz, Tom Leinster",
+  "venue": "Entropy 13(11), 1945–1957",
+  "year": 2011,
+  "version": "publisher",
+  "doi": "10.3390/e13111945",
+  "landing_url": "https://doi.org/10.3390/e13111945",
+  "full_text_url": "https://mdpi-res.com/d_attachment/entropy/entropy-13-01945/article_deploy/entropy-13-01945.pdf",
+  "retrieved": "2026-12-30",
+  "asset": "sources/operational-knowledge/baez2011loss/original.pdf",
+  "private_asset": null,
+  "sha256": "3aad04a3b27d6e23290a7da5176f1ae17779ff2997c5c14bec74c4788ec67699",
+  "pages": 13,
+  "format": "PDF",
+  "reuse": "© 2011 John C. Baez, Tobias Fritz and Tom Leinster. Unmodified publisher PDF, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/",
+  "status": "selected passages annotated, independent review pending",
+  "checked_location": "Definition 1 and Theorem 2, pp. 1947–1949. Equation (5), p. 1951. Theorems 5–6, pp. 1952–1953. Equation (8), p. 1954. Theorem 7, p. 1955.",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.20",
+    "V.04",
+    "V.17"
+  ],
+  "independent_review": null,
+  "preprint": {
+    "version": "arXiv:1106.1791v3",
+    "landing_url": "https://arxiv.org/abs/1106.1791v3",
+    "full_text_url": "https://arxiv.org/pdf/1106.1791v3",
+    "retrieved": "2026-12-30",
+    "private_asset": "baez2011loss/preprint-v3.pdf",
+    "sha256": "6eea48110c766059c8bef8bb83afddb66b49c8aa49a1804798b46553a92f13f6",
+    "pages": 12,
+    "format": "PDF",
+    "reuse": "Private copy of the requested preprint. Redistribute the licensed journal edition.",
+    "checked_location": "Definition 1 and Theorem 2, pp. 3–4. Equation (5), p. 6. Equation (8), p. 9. Theorem 7, p. 10."
+  }
+}

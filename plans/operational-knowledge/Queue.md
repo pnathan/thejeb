@@ -12,7 +12,7 @@
 | Vigneaux | 3 | 39 | 42 |
 | **All** | **304** | **194** | **498** |
 
-The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The latest run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). The 40 source work orders have their own acceptance criteria. Their review remains pending.
+The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The latest run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). The 45 source work orders have their own acceptance criteria. Their review remains pending.
 
 ## What to read first
 
@@ -47,7 +47,7 @@ Use Lean and Mathlib v4.32.0 from the pinned project. From the repository root r
 python3 plans/operational-knowledge/verify.py --lean
 ```
 
-The full default Lake build passed locally (2,311 jobs). The verifier reran the eight reports byte for byte and checked file hashes, dependency closure, card status and the axiom lists. Without `--lean` it checks the saved reports and queue without recompilation. Existing warnings in other project modules remain. There is no remote CI result for this run.
+The full default Lake build passed locally (2,453 jobs). The verifier reran the nine reports byte for byte and checked file hashes, dependency closure, card status and the axiom lists. Without `--lean` it checks the saved reports and queue without recompilation. Existing warnings in other project modules remain. There is no remote CI result for this run.
 
 | Audit | Declarations | Output |
 |---|---:|---|
@@ -59,5 +59,8 @@ The full default Lake build passed locally (2,311 jobs). The verifier reran the 
 | [Rough approximations](R23.lean) | 10 | [Types and axioms](declarations-R23.txt) |
 | [Task profiles](TaskData.lean) | 11 | [Types and axioms](declarations-TaskData.txt) |
 | [Operator and data results](AuditOperators.lean) | 112 | [Types and axioms](declarations-Operators.txt) |
+| [Evidence and action](AuditR39.lean) | 20 | [Types and axioms](declarations-R39.txt) |
 
-All 712 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.
+The R39 audit is a separate literature comparison. It includes a policy reduction at any budget, the four-world example and a curvature test. It leaves the card counts unchanged. See the [reading note](Lazarev.md).
+
+All 732 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.

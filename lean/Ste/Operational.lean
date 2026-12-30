@@ -20,6 +20,7 @@ import Ste.Operational.WeightedExamples
 import Ste.Operational.Literature.R21.FiniteLaw
 import Ste.Operational.Literature.R22.OrderedKnowledge
 import Ste.Operational.Literature.R23.Approximation
+import Ste.Operational.Literature.R39.Checks
 import Ste.Operational.TaskData
 import Ste.Operational.TaskComposition
 import Ste.Operational.TaskCost

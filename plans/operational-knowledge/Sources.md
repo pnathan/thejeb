@@ -8,7 +8,7 @@ Begin with the feasibility and information-lattice sections of `papers/papers/st
 
 ## Primary source register
 
-R01–21 belong to the original 23 work orders. R22–37 add 17 work orders. See the [prior work comparison](PriorArt.md) and [Vigneaux proof plan](Vigneaux.md).
+R01–21 belong to the original 23 work orders. R22–42 add 22 work orders. See the [prior work comparison](PriorArt.md) and [Vigneaux proof plan](Vigneaux.md).
 
 | ID | Owner | Work and retrieval starting point | Specific comparison to record |
 |---|---|---|---|
@@ -50,6 +50,11 @@ R01–21 belong to the original 23 work orders. R22–37 add 17 work orders. See
 | R35 | Luna | [Permutation graphs and unique games](https://arxiv.org/abs/1608.06661v1). | PDF 4, 12, Theorems 1 and 12. |
 | R36 | Luna | [Cohomological framework for contextual quantum computations](https://arxiv.org/abs/1602.04155v4). | PDF 19, 25, Theorems 4 and 8. |
 | R37 | Terra | Imre Csiszár, [*Axiomatic Characterizations of Information Measures*](https://doi.org/10.3390/e10030261) (2008). | Compare §2.1 with V.22–23, §3 with entropy assignments and §4 with STE. Trace the survey results to their original sources. |
+| R38 | Sol | Baez, Fritz & Leinster, [*A Characterization of Entropy in Terms of Information Loss*](https://arxiv.org/abs/1106.1791v3) (2011), [journal](https://doi.org/10.3390/e13111945). | Compare Eq. (8) with OD.20 and V.04, V.17. Defer Theorem 2 unless uniqueness of the cost becomes a claim. |
+| R39 | Luna | Lazarev, [*A Structural Characterization of Entropy Functionals*](https://arxiv.org/abs/2608.13917v1) (2026). | Compare Proposition 3.3 with the required statistic in joint_budget. See the [review](Lazarev.md). |
+| R40 | Sol | Rényi, [*On Measures of Entropy and Information*](https://digicoll.lib.berkeley.edu/record/112906) (1961). | Translate incomplete distributions into reference measures on finite sets. |
+| R41 | Terra | Daróczy, [*Über die gemeinsame Charakterisierung der zu den nicht vollständigen Verteilungen gehörigen Entropien von Shannon und von Rényi*](https://doi.org/10.1007/BF00533413) (1963). | Compare the dilation equation with homogeneity of the generalized mean. |
+| R42 | Terra | Daróczy, [*Über Mittelwerte und Entropien vollständiger Wahrscheinlichkeitsverteilungen*](https://doi.org/10.1007/BF01897038) (1964). | Test the complete-law endpoint condition on transformed surprisals. |
 
 ## One work packet per source
 

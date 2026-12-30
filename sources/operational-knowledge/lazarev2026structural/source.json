@@ -1,0 +1,28 @@
+{
+  "work": "R39",
+  "bibkey": "lazarev2026structural",
+  "title": "A Structural Characterization of Entropy Functionals",
+  "authors": "Daniel Lazarev",
+  "venue": "arXiv:2608.13917v1 [cs.IT]",
+  "year": 2026,
+  "version": "arXiv:2608.13917v1",
+  "doi": null,
+  "landing_url": "https://arxiv.org/abs/2608.13917v1",
+  "full_text_url": "https://arxiv.org/pdf/2608.13917v1",
+  "retrieved": "2026-12-30",
+  "asset": "sources/operational-knowledge/lazarev2026structural/preprint-v1.pdf",
+  "private_asset": null,
+  "sha256": "d3f30384f6198b5a276406ee38145121edd14715c7a43f8cc3790868a60d00cf",
+  "pages": 31,
+  "format": "PDF",
+  "reuse": "© 2026 Daniel Lazarev. Unmodified v1, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "status": "selected passages annotated, independent review pending",
+  "checked_location": "Questions 2.3 and 2.6, Theorems 2.16 and 2.18, pp. 4–8, 21–26. Section 3, pp. 11–16. Remarks 5.2–3 and Proposition 5.5, pp. 26–29. References pp. 29–31.",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.20",
+    "V.04"
+  ],
+  "independent_review": null
+}

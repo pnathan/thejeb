@@ -1,8 +1,10 @@
 # Primary sources for STE and information
 
-The register now holds 32 verified PDF copies. Six attribution-licensed copies are stored here unchanged. Three were already available in the project. Twenty-three are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
+The register now holds 38 verified PDF copies across 37 records. Eight attribution-licensed copies are stored here unchanged. Three were already available in the project. Twenty-seven, including the R38 preprint, are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
 
 [Working annotations](../../papers/notes/operational-bibliography/first-wave.tex) · [Source claims](../../plans/operational-knowledge/source-claims.tsv) · [Full acquisition queue](../../plans/operational-knowledge/Sources.md)
+
+The [R39 reference register](../../plans/operational-knowledge/Lazarev-references.tsv) covers 52 cited works. The [supplementary manifest](../../plans/operational-knowledge/Lazarev-copies.tsv) separately tracks 16 private PDFs and two HTML copies for 16 of those works, including three versions of Bal26. R18a, R37 and R40 are already in the main register. A copy alone does not imply a complete reading.
 
 | ID and edition | Asset | First pass |
 |---|---|---|
@@ -38,6 +40,11 @@ The register now holds 32 verified PDF copies. Six attribution-licensed copies a
 | [R35 Rosicka](rosicka2016games/source.json) | Private, arXiv:1608.06661v1 | PDF 4, 12, Theorems 1 and 12 |
 | [R36 Raussendorf](raussendorf2019framework/source.json) | Private, arXiv:1602.04155v4 | PDF 19, 25, Theorems 4 and 8 |
 | [R37 Csiszár](csiszar2008axiomatic/source.json) | [Publisher PDF](csiszar2008axiomatic/original.pdf), CC BY 3.0 | §§2.1, 3–5, binary entropy, entropic set functions and inference on feasible sets |
+| [R38 Baez, Fritz & Leinster](baez2011loss/source.json) | [Journal PDF](baez2011loss/original.pdf), CC BY 3.0 and private [arXiv v3](https://arxiv.org/abs/1106.1791v3) | Theorem 2, pp. 1948–1949 and Eq. (8), p. 1954. Preprint pp. 4, 9. |
+| [R39 Lazarev 2026](lazarev2026structural/source.json) | [Original v1](lazarev2026structural/preprint-v1.pdf), CC BY 4.0 | Questions 2.3 and 2.6, Theorems 2.16 and 2.18, pp. 4–8, 21–26. Section 3, pp. 11–16. Remarks 5.2–3 and Proposition 5.5, pp. 26–29. References pp. 29–31. |
+| [R40 Rényi 1961](renyi1961measures/source.json) | Private scan | Incomplete distributions and postulates, pp. 547–552. Question below (2.12), p. 552. Theorem 3, p. 555. |
+| [R41 Daróczy 1963](daroczy1963gemeinsame/source.json) | Private scan | Hauptsatz and reference to Rényi p. 552 on p. 382. Equations (27)–(32), p. 387. |
+| [R42 Daróczy 1964](daroczy1964mittelwerte/source.json) | Private scan | Generator and endpoint assumption, p. 204. Satz 2, pp. 208–209. |
 
 Scans were checked visually for the key passages. OCR is a discovery aid. The corrected reprint of Shannon 1948 was excluded from the scan counts. The R02 reprint and journal record have different dates and page numbers. Cite the reprint page for every passage checked here. The journal layout is still unavailable.
 

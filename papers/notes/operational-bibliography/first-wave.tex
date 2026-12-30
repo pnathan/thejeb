@@ -299,3 +299,73 @@ transitivity and weak scaling. Locality concerns disjoint coordinate
 constraints with fixed block masses. Section~5 motivates an operational
 test for STE. Does an action justified at the selected $P^*$ remain
 valid for every $P\in F$? This comparison remains open in Lean.
+
+\clearpage
+\paragraph{R38. \citet{baez2011loss}, pp.~1947--1949, 1951, 1954.}
+\href{https://arxiv.org/abs/1106.1791v3}{The preprint} (pp.~3--4, 6, 9)
+asks how much information a deterministic operation discards. In
+$\mathbf{FinProb}$ a function $f:X\to Y$ sends a finite law $p$ to
+$q=f_*p$. Let $!_p$ forget everything by sending every input to one
+point. For any loss additive under composition, $!_p=!_q\circ f$
+implies
+\[
+  F(f)=I(p)-I(q),\qquad I(p)=F(!_p).
+\]
+This is equation~(8). Identifying $I$ requires more. Theorem~2
+characterizes nonnegative losses that are additive under composition,
+linear under weighted disjoint unions and continuous as the laws vary
+with the function fixed. They are precisely $c[H(p)-H(q)]$ for
+$c\geq 0$. The proof uses Faddeev's grouping theorem.
+
+\emph{Connection to STE.} In OD.20 the two separate profile labels
+determine the joint action menu. Forgetting the labels while retaining
+the menu costs their conditional entropy given the menu. The natural
+Lean comparison is to construct this quotient map, verify its pushforward
+law and recover the checked gap at $c=1$. The loss measures distinctions
+discarded, while the action relation specifies which ones matter.
+Vigneaux (R21, p.~2) cites this paper. His degree-one equation uses
+conditioning on observables. Equation~(8) alone gives no identification
+of the two constructions. Defer the full uniqueness proof unless a claim
+requires the axioms to force the choice of Shannon cost.
+
+\paragraph{R39. \citet{lazarev2026structural}, pp.~4--8, 11--16, 21--29.}
+\href{https://arxiv.org/abs/2608.13917v1}{The August preprint}
+separates the order of information from its numerical scale. With
+$P=\mu/\mu(X)$ and $r=dP/d\nu$, the entropy is a decreasing function
+of the generalized mean $g^{-1}(E_P g(r))$. Theorem~2.16 compares this
+mean with the harmonic mean. The key identity is
+$E_P(1/r)=\nu(\{r>0\})$. Theorem~2.18 recovers successively the log
+scale, positive-order R\'enyi and Shannon under additional composition
+laws, with support and approximation assumptions.
+
+\emph{What does an observation preserve?} For equivalent probability
+laws and finite divergence, Proposition~3.3 identifies equality in
+data processing with recovery of the likelihood ratio almost surely.
+For deterministic readings on positive finite laws this asks whether
+the ratio is constant in each cell. Remark~5.2 gives bounds along
+refinements. In a four-world Lean test, keeping one bit preserves every
+divergence of the displayed form for a fixed pair, yet cannot answer
+the other bit. More generally, \texttt{R39.joint\_budget} reduces
+feasibility under a refinement-monotone cost to choosing a valid policy
+and retaining its action together with the required statistic.
+The general analytic theorem remains unmechanized. For the 52 references
+and proof conditions see the project reading note \texttt{Lazarev.md}.
+
+\paragraph{R40. \citet{renyi1961measures}, pp.~547--552, 555.}
+Incomplete laws allow the sum of their masses to be at most one.
+After (2.12), R\'enyi asks which means respect product additivity.
+Compare R39 Question~2.3 with the new reference-maximum question~2.6.
+For weights of total mass $m$, try reference mass $1/m$ at each atom
+to recover the original weights as normalized densities.
+
+\paragraph{R41. \citet{daroczy1963gemeinsame}, pp.~382, 387.}
+The Hauptsatz explicitly takes up R40 p.~552 for incomplete distributions.
+Equations (27)--(32) relate dilation of a weight to an affine change of
+the generator. Compare this route with homogeneity in R39 Remark~4.9.
+
+\paragraph{R42. \citet{daroczy1964mittelwerte}, pp.~204, 208--209.}
+For complete laws, Satz~2 combines a generalized mean of surprisals
+with additivity. The transformed surprisal $u(x)$ must have
+$x u(x)\to 0$ at zero. Track that endpoint before extending any
+positive-law proof to empty cells. R37, \S2.2, references 20--21,
+led to R41 and R42.
