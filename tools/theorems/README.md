@@ -26,6 +26,15 @@ python3 plans/operational-knowledge/verify.py --lean
 
 The second command re-extracts and compares all three local files byte for byte. The last command separately reproduces focused audit reports and checks source hashes and scheduling dependencies.
 
+## A path from a task to cohomology
+
+Search for `predict_eq_iff_class`. Its two direct proof references lead to different questions.
+
+- `predict_eq_iff_info` asks when the common label preserves the conditional mean of **every** real payoff on the second reading. Follow it to `info_zero` for the cell-mass criterion.
+- `conditional_info_bridge` identifies zero conditional mutual information with full support on compatible pairs and a vanishing log-mass class. Follow `entropy_slack` for the Shannon identity or look under **Used by** for applications to STE scopes.
+
+Open the downstream list to see a shortest chain of uses. The two branches here meet in a proof because they share the same zero-information criterion. A conceptual analogy alone does not create a link.
+
 ## What is an edge?
 
 [Extract.lean](Extract.lean) visits the compiled constants of each project module. For each declaration the extractor asks Lean for constants in its type and in its body. It filters these to project modules by origin. Source locations, private names, documentation, pretty-printed statements and theorem axiom dependencies come from Lean. Every `thmInfo` counts, including private proofs, generated equations and proposition-valued structure projections. The latter access fields supplied by a structure instance.

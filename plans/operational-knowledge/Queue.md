@@ -12,7 +12,7 @@
 | Vigneaux | 15 | 27 | 42 |
 | **All** | **325** | **173** | **498** |
 
-The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The previous run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). A later run added 17 cards across R02.21–23, OD.52–55, OD.64–65, V.04–09 and V.17–18. V.10–13 cover action composition, pullbacks and measurability. A [separate comparison](Reading43.md) treats action costs, extension counts and empirical models. The 49 source work orders have their own acceptance criteria. Their review remains pending.
+The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The previous run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). A later run added 17 cards across R02.21–23, OD.52–55, OD.64–65, V.04–09 and V.17–18. V.10–13 cover action composition, pullbacks and measurability. A [separate comparison](Reading43.md) treats action costs, extension counts and empirical models. The 51 source work orders have their own acceptance criteria. Their review remains pending.
 
 ## What to read first
 
