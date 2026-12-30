@@ -1,0 +1,542 @@
+STE.Operational.family.{u_1} (V : Type u_1) [LinearOrder V] : Type u_1
+'STE.Operational.family' depends on axioms: [propext, Quot.sound]
+STE.Operational.face.{u_1} {V : Type u_1} [LinearOrder V] (D : STE.Operational.family V) (r : ℕ) : Type u_1
+'STE.Operational.face' depends on axioms: [propext, Quot.sound]
+STE.Operational.C.{u_1} {V : Type u_1} [LinearOrder V] (D : STE.Operational.family V) (r : ℕ) : Type u_1
+'STE.Operational.C' depends on axioms: [propext, Quot.sound]
+STE.Operational.slot.{u_1} {V : Type u_1} [LinearOrder V] (s : Finset V) (v : V) : ℕ
+'STE.Operational.slot' depends on axioms: [propext, Quot.sound]
+STE.Operational.slot_erase_above.{u_1} {V : Type u_1} [LinearOrder V] (s : Finset V) {v w : V} (hvw : v < w) :
+  STE.Operational.slot (s.erase w) v = STE.Operational.slot s v
+'STE.Operational.slot_erase_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.slot_erase_low.{u_1} {V : Type u_1} [LinearOrder V] (s : Finset V) {u v : V} (hu : u ∈ s)
+  (huv : u < v) : STE.Operational.slot (s.erase u) v + 1 = STE.Operational.slot s v
+'STE.Operational.slot_erase_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.erase_face.{u_1} {V : Type u_1} [LinearOrder V] {D : STE.Operational.family V} {r : ℕ}
+  (s : STE.Operational.face D (r + 1)) (v : ↥↑s) : STE.Operational.face D r
+'STE.Operational.erase_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.coboundary.{u_1} {V : Type u_1} [LinearOrder V] (D : STE.Operational.family V) (r : ℕ) :
+  STE.Operational.C D r →ₗ[ℚ] STE.Operational.C D (r + 1)
+'STE.Operational.coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.coboundary_zero_value.{u_1} {V : Type u_1} [LinearOrder V] {D : STE.Operational.family V}
+  (f : STE.Operational.C D 0) (v : STE.Operational.face D 1) : (STE.Operational.coboundary D 0) f v = f ⟨∅, ⋯⟩
+'STE.Operational.coboundary_zero_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.sign_swap.{u_1} {V : Type u_1} [LinearOrder V] (s : Finset V) {u v : V} (hu : u ∈ s) (hv : v ∈ s)
+  (hne : u ≠ v) :
+  (-1) ^ STE.Operational.slot s u * (-1) ^ STE.Operational.slot (s.erase u) v =
+    -((-1) ^ STE.Operational.slot s v * (-1) ^ STE.Operational.slot (s.erase v) u)
+'STE.Operational.sign_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Deletions.{u_1} {V : Type u_1} [LinearOrder V] (s : Finset V) : Type u_1
+'STE.Operational.Deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.swap_pairs.{u_1} {V : Type u_1} [LinearOrder V] (s : Finset V) :
+  STE.Operational.Deletions s ≃ STE.Operational.Deletions s
+'STE.Operational.swap_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.doubleTerm.{u_1} {V : Type u_1} [LinearOrder V] {D : STE.Operational.family V} {r : ℕ}
+  (f : STE.Operational.C D r) (s : STE.Operational.face D (r + 2)) (p : STE.Operational.Deletions ↑s) : ℚ
+'STE.Operational.doubleTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.double_sum.{u_1} {V : Type u_1} [LinearOrder V] {D : STE.Operational.family V} {r : ℕ}
+  (f : STE.Operational.C D r) (s : STE.Operational.face D (r + 2)) :
+  (STE.Operational.coboundary D (r + 1)) ((STE.Operational.coboundary D r) f) s = ∑ p, STE.Operational.doubleTerm f s p
+'STE.Operational.double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.doubleTerm_swap.{u_1} {V : Type u_1} [LinearOrder V] {D : STE.Operational.family V} {r : ℕ}
+  (f : STE.Operational.C D r) (s : STE.Operational.face D (r + 2)) (p : STE.Operational.Deletions ↑s) :
+  STE.Operational.doubleTerm f s ((STE.Operational.swap_pairs ↑s) p) = -STE.Operational.doubleTerm f s p
+'STE.Operational.doubleTerm_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.square_zero.{u_1} {V : Type u_1} [LinearOrder V] {D : STE.Operational.family V} {r : ℕ}
+  (f : STE.Operational.C D r) : (STE.Operational.coboundary D (r + 1)) ((STE.Operational.coboundary D r) f) = 0
+'STE.Operational.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.toCycles.{u_1} {V : Type u_1} [LinearOrder V] (D : STE.Operational.family V) (r : ℕ) :
+  STE.Operational.C D r →ₗ[ℚ] ↥(STE.Operational.coboundary D (r + 1)).ker
+'STE.Operational.toCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.cohomology.{u_1} {V : Type u_1} [LinearOrder V] (D : STE.Operational.family V) (r : ℕ) : Type u_1
+'STE.Operational.cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Included.{u_1} {V : Type u_1} [LinearOrder V] (D E : STE.Operational.family V) : Prop
+'STE.Operational.Included' depends on axioms: [propext, Quot.sound]
+STE.Operational.restriction.{u_1} {V : Type u_1} [LinearOrder V] {D E : STE.Operational.family V}
+  (h : STE.Operational.Included D E) (r : ℕ) : STE.Operational.C E r →ₗ[ℚ] STE.Operational.C D r
+'STE.Operational.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.naturality.{u_1} {V : Type u_1} [LinearOrder V] {D : STE.Operational.family V} {r : ℕ}
+  {E : STE.Operational.family V} (h : STE.Operational.Included D E) (f : STE.Operational.C E r) :
+  (STE.Operational.restriction h (r + 1)) ((STE.Operational.coboundary E r) f) =
+    (STE.Operational.coboundary D r) ((STE.Operational.restriction h r) f)
+'STE.Operational.naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.restrictCycles.{u_1} {V : Type u_1} [LinearOrder V] {D E : STE.Operational.family V}
+  (h : STE.Operational.Included D E) (r : ℕ) :
+  ↥(STE.Operational.coboundary E r).ker →ₗ[ℚ] ↥(STE.Operational.coboundary D r).ker
+'STE.Operational.restrictCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.map_boundaries.{u_1} {V : Type u_1} [LinearOrder V] {D E : STE.Operational.family V}
+  (h : STE.Operational.Included D E) (r : ℕ) :
+  (STE.Operational.toCycles E r).range ≤
+    Submodule.comap (STE.Operational.restrictCycles h (r + 1)) (STE.Operational.toCycles D r).range
+'STE.Operational.map_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.quotient_restrict.{u_1} {V : Type u_1} [LinearOrder V] {D E : STE.Operational.family V}
+  (h : STE.Operational.Included D E) (r : ℕ) : STE.Operational.cohomology E r →ₗ[ℚ] STE.Operational.cohomology D r
+'STE.Operational.quotient_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.restrict_id.{u_1} {V : Type u_1} [LinearOrder V] {D : STE.Operational.family V} {r : ℕ}
+  (x : STE.Operational.cohomology D r) : (STE.Operational.quotient_restrict ⋯ r) x = x
+'STE.Operational.restrict_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.restrict_comp.{u_1} {V : Type u_1} [LinearOrder V] {D : STE.Operational.family V} {r : ℕ}
+  {E F : STE.Operational.family V} (h : STE.Operational.Included D E) (k : STE.Operational.Included E F)
+  (x : STE.Operational.cohomology F r) :
+  (STE.Operational.quotient_restrict h r) ((STE.Operational.quotient_restrict k r) x) =
+    (STE.Operational.quotient_restrict ⋯ r) x
+'STE.Operational.restrict_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.answers.{u, v} {X : Type u} {A : Type v} (R : X → A → Prop) (S : Set X) : Set A
+'STE.Operational.answers' does not depend on any axioms
+STE.Operational.Face.{u, v} {X : Type u} {A : Type v} (R : X → A → Prop) (S : Set X) : Prop
+'STE.Operational.Face' does not depend on any axioms
+STE.Operational.mem_answers.{u, v} {X : Type u} {A : Type v} {R : X → A → Prop} {S : Set X} {a : A} :
+  a ∈ STE.Operational.answers R S ↔ ∀ x ∈ S, R x a
+'STE.Operational.mem_answers' depends on axioms: [propext, Quot.sound]
+STE.Operational.face_iff.{u, v} {X : Type u} {A : Type v} {R : X → A → Prop} {S : Set X} :
+  STE.Operational.Face R S ↔ ∃ a, ∀ x ∈ S, R x a
+'STE.Operational.face_iff' depends on axioms: [propext, Quot.sound]
+STE.Operational.answers_antitone.{u, v} {X : Type u} {A : Type v} (R : X → A → Prop) :
+  Antitone (STE.Operational.answers R)
+'STE.Operational.answers_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.face_down.{u, v} {X : Type u} {A : Type v} {R : X → A → Prop} {S T : Set X}
+  (hT : STE.Operational.Face R T) (hST : S ⊆ T) : STE.Operational.Face R S
+'STE.Operational.face_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.answers_empty.{u, v} {X : Type u} {A : Type v} (R : X → A → Prop) :
+  STE.Operational.answers R ∅ = Set.univ
+'STE.Operational.answers_empty' depends on axioms: [propext, Quot.sound]
+STE.Operational.face_empty_iff.{u, v} {X : Type u} {A : Type v} (R : X → A → Prop) :
+  STE.Operational.Face R ∅ ↔ Nonempty A
+'STE.Operational.face_empty_iff' depends on axioms: [propext, Quot.sound]
+STE.Operational.answers_singleton.{u, v} {X : Type u} {A : Type v} (R : X → A → Prop) (x : X) :
+  STE.Operational.answers R {x} = {a | R x a}
+'STE.Operational.answers_singleton' depends on axioms: [propext, Quot.sound]
+STE.Operational.answers_union.{u, v} {X : Type u} {A : Type v} (R : X → A → Prop) (S T : Set X) :
+  STE.Operational.answers R (S ∪ T) = STE.Operational.answers R S ∩ STE.Operational.answers R T
+'STE.Operational.answers_union' depends on axioms: [propext, Quot.sound]
+STE.Operational.Operational.{u, v} {X : Type u} {A : Type v} (R : X → A → Prop) (S : Set X) : Prop
+'STE.Operational.Operational' does not depend on any axioms
+STE.Operational.operational_iff.{u, v} {X : Type u} {A : Type v} {R : X → A → Prop} {S : Set X} :
+  STE.Operational.Operational R S ↔ S.Nonempty ∧ ∃ a, ∀ x ∈ S, R x a
+'STE.Operational.operational_iff' depends on axioms: [propext, Quot.sound]
+STE.Operational.sound_at_world.{u, v} {X : Type u} {A : Type v} {R : X → A → Prop} {S : Set X} {x : X} {a : A}
+  (hx : x ∈ S) (ha : a ∈ STE.Operational.answers R S) : R x a
+'STE.Operational.sound_at_world' depends on axioms: [propext, Quot.sound]
+STE.ScopeFooling.Witness.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U : Set V)
+  (F : Set ((v : V) → A v)) : Prop
+'STE.ScopeFooling.Witness' does not depend on any axioms
+STE.ScopeFooling.witness_iff.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T F : Set ((v : V) → A v)} {U : Set V} :
+  STE.ScopeFooling.Witness T U F ↔
+    F ⊆ T ∧ Set.InjOn U.restrict F ∧ STE.IsFoolingSet (STE.localSections T U) (U.restrict '' F)
+'STE.ScopeFooling.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.restrict_rectangle.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {U W : Set V} (h : U ⊆ W)
+  {R : Set ((v : ↑W) → A ↑v)} (hr : STE.IsRectangle R) (hne : R.Nonempty) : STE.IsRectangle (Set.restrict₂ h '' R)
+'STE.ScopeFooling.restrict_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.Witness.mono.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T F : Set ((v : V) → A v)} {U W : Set V}
+  (hw : STE.ScopeFooling.Witness T U F) (h : U ⊆ W) : STE.ScopeFooling.Witness T W F
+'STE.ScopeFooling.Witness.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.lift_fooling.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T : Set ((v : V) → A v)} {U : Set V}
+  {G : Set ((v : ↑U) → A ↑v)} (hg : STE.IsFoolingSet (STE.localSections T U) G) :
+  ∃ F, STE.ScopeFooling.Witness T U F ∧ F.encard = G.encard
+'STE.ScopeFooling.lift_fooling' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.Witness.bound.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T F : Set ((v : V) → A v)} {U : Set V}
+  (hw : STE.ScopeFooling.Witness T U F) : F.encard ≤ STE.foolingNumber (STE.localSections T U)
+'STE.ScopeFooling.Witness.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.profile_mono.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {U W : Set V} (T : Set ((v : V) → A v))
+  (h : U ⊆ W) : STE.foolingNumber (STE.localSections T U) ≤ STE.foolingNumber (STE.localSections T W)
+'STE.ScopeFooling.profile_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.Witness.global.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T F : Set ((v : V) → A v)} {U : Set V}
+  (hw : STE.ScopeFooling.Witness T U F) : STE.IsFoolingSet T F
+'STE.ScopeFooling.Witness.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.profile_global_bound.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v))
+  (U : Set V) : STE.foolingNumber (STE.localSections T U) ≤ STE.rectCoverNumber T
+'STE.ScopeFooling.profile_global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.Above.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (k d : ℕ) : Prop
+'STE.ScopeFooling.Above' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.above_iff_layer.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} [Finite V] (T : Set ((v : V) → A v))
+  (k d : ℕ) :
+  STE.ScopeFooling.Above T k d ↔ ∀ (U : Set V), U.ncard = d → ∃ F, STE.ScopeFooling.Witness T U F ∧ ↑k ≤ F.encard
+'STE.ScopeFooling.above_iff_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.sharp_threshold.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T : Set ((v : V) → A v)} [Finite V]
+  {k d : ℕ} (size : d + 1 ≤ Set.univ.ncard)
+  (success : ∀ (U : Set V), U.ncard = d + 1 → ∃ F, STE.ScopeFooling.Witness T U F ∧ ↑k ≤ F.encard)
+  (failure : ∃ W, W.ncard = d ∧ ¬∃ F, STE.ScopeFooling.Witness T W F ∧ ↑k ≤ F.encard) :
+  (∀ (n : ℕ), STE.ScopeFooling.Above T k n ↔ d + 1 ≤ n) ∧ ↑k ≤ STE.rectCoverNumber T
+'STE.ScopeFooling.sharp_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.ScopeFooling.faceWorlds.{u_1} {V : Type u_1} (D : Set (Set V)) : Set (V → Prop)
+'STE.ScopeFooling.faceWorlds' does not depend on any axioms
+STE.ScopeFooling.realize_failure_complex.{u_1} {V : Type u_1} [Finite V] (D : Set (Set V)) (h0 : ∅ ∈ D)
+  (hv : ∀ (v : V), {v} ∈ D) (down : ∀ {s t : Set V}, s ⊆ t → t ∈ D → s ∈ D) (U : Set V) :
+  U ∈ D ↔ ¬2 ≤ STE.foolingNumber (STE.localSections (STE.ScopeFooling.faceWorlds D) U)
+'STE.ScopeFooling.realize_failure_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.graph_data.{u_1, u_2} (I : Type u_1) (E : Type u_2) : Type (max u_1 u_2)
+'STE.Operational.graph_data' does not depend on any axioms
+STE.Operational.graph_data.adjacent.{u_1, u_2} {I : Type u_1} {E : Type u_2} (G : STE.Operational.graph_data I E)
+  (x y : I) : Prop
+'STE.Operational.graph_data.adjacent' does not depend on any axioms
+STE.Operational.graph_data.connected.{u_1, u_2} {I : Type u_1} {E : Type u_2} (G : STE.Operational.graph_data I E) :
+  Prop
+'STE.Operational.graph_data.connected' does not depend on any axioms
+STE.Operational.graph_data.edge_agree.{u_1, u_2, u_3} {I : Type u_1} {E : Type u_2} (G : STE.Operational.graph_data I E)
+  {B : Type u_3} (f : I → B) : Prop
+'STE.Operational.graph_data.edge_agree' does not depend on any axioms
+STE.Operational.graph_data.agree_adjacent.{u_1, u_2, u_3} {I : Type u_1} {E : Type u_2}
+  (G : STE.Operational.graph_data I E) {B : Type u_3} {f : I → B} (h : G.edge_agree f) {x y : I}
+  (hxy : G.adjacent x y) : f x = f y
+'STE.Operational.graph_data.agree_adjacent' does not depend on any axioms
+STE.Operational.graph_data.agree_paths.{u_1, u_2, u_3} {I : Type u_1} {E : Type u_2}
+  (G : STE.Operational.graph_data I E) {B : Type u_3} {f : I → B} (h : G.edge_agree f) {x y : I}
+  (hxy : Relation.EqvGen G.adjacent x y) : f x = f y
+'STE.Operational.graph_data.agree_paths' does not depend on any axioms
+STE.Operational.graph_data.agree_constant.{u_1, u_2, u_3} {I : Type u_1} {E : Type u_2}
+  (G : STE.Operational.graph_data I E) {B : Type u_3} [Nonempty I] (hc : G.connected) {f : I → B} (h : G.edge_agree f)
+  (x y : I) : f x = f y
+'STE.Operational.graph_data.agree_constant' does not depend on any axioms
+STE.Operational.graph_data.diff.{u_1, u_2, u_3} {I : Type u_1} {E : Type u_2} (G : STE.Operational.graph_data I E)
+  {B : Type u_3} [AddCommGroup B] (f : I → B) : E → B
+'STE.Operational.graph_data.diff' does not depend on any axioms
+STE.Operational.graph_data.diffLinear.{u_1, u_2, u_3} {I : Type u_1} {E : Type u_2} (G : STE.Operational.graph_data I E)
+  {B : Type u_3} [AddCommGroup B] [Module ℚ B] : (I → B) →ₗ[ℚ] E → B
+'STE.Operational.graph_data.diffLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.graph_data.diff_zero_iff.{u_1, u_2, u_3} {I : Type u_1} {E : Type u_2}
+  (G : STE.Operational.graph_data I E) {B : Type u_3} [AddCommGroup B] (f : I → B) : G.diff f = 0 ↔ G.edge_agree f
+'STE.Operational.graph_data.diff_zero_iff' depends on axioms: [propext, Quot.sound]
+STE.Operational.graph_data.diff_constant.{u_1, u_2, u_3} {I : Type u_1} {E : Type u_2}
+  (G : STE.Operational.graph_data I E) {B : Type u_3} [AddCommGroup B] {f : I → B} (c : B) (hf : ∀ (x : I), f x = c) :
+  G.diff f = 0
+'STE.Operational.graph_data.diff_constant' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.Vertex.{u_1} {X : Type u_1} (P Q : Setoid X) : Type u_1
+'STE.Operational.Incidence.Vertex' does not depend on any axioms
+STE.Operational.Incidence.Edge.{u_1} {X : Type u_1} (P Q : Setoid X) : Type u_1
+'STE.Operational.Incidence.Edge' does not depend on any axioms
+STE.Operational.Incidence.Common.{u_1} {X : Type u_1} (P Q : Setoid X) : Type u_1
+'STE.Operational.Incidence.Common' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.src.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  STE.Operational.Incidence.Edge P Q → STE.Operational.Incidence.Vertex P Q
+'STE.Operational.Incidence.src' depends on axioms: [Quot.sound]
+STE.Operational.Incidence.dst.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  STE.Operational.Incidence.Edge P Q → STE.Operational.Incidence.Vertex P Q
+'STE.Operational.Incidence.dst' depends on axioms: [Quot.sound]
+STE.Operational.Incidence.src_mk.{u_1} {X : Type u_1} (P Q : Setoid X) (x : X) :
+  STE.Operational.Incidence.src P Q ⟦x⟧ = Sum.inl ⟦x⟧
+'STE.Operational.Incidence.src_mk' depends on axioms: [Quot.sound]
+STE.Operational.Incidence.dst_mk.{u_1} {X : Type u_1} (P Q : Setoid X) (x : X) :
+  STE.Operational.Incidence.dst P Q ⟦x⟧ = Sum.inr ⟦x⟧
+'STE.Operational.Incidence.dst_mk' depends on axioms: [Quot.sound]
+STE.Operational.Incidence.edge_injective.{u_1} {X : Type u_1} (P Q : Setoid X)
+  {e e' : STE.Operational.Incidence.Edge P Q}
+  (hs : STE.Operational.Incidence.src P Q e = STE.Operational.Incidence.src P Q e')
+  (hd : STE.Operational.Incidence.dst P Q e = STE.Operational.Incidence.dst P Q e') : e = e'
+'STE.Operational.Incidence.edge_injective' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.commonLabel.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  STE.Operational.Incidence.Vertex P Q → STE.Operational.Incidence.Common P Q
+'STE.Operational.Incidence.commonLabel' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.commonLabel_left.{u_1} {X : Type u_1} (P Q : Setoid X) (x : X) :
+  STE.Operational.Incidence.commonLabel P Q (Sum.inl ⟦x⟧) = ⟦x⟧
+'STE.Operational.Incidence.commonLabel_left' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.commonLabel_right.{u_1} {X : Type u_1} (P Q : Setoid X) (x : X) :
+  STE.Operational.Incidence.commonLabel P Q (Sum.inr ⟦x⟧) = ⟦x⟧
+'STE.Operational.Incidence.commonLabel_right' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.label_agrees.{u_1} {X : Type u_1} (P Q : Setoid X) (e : STE.Operational.Incidence.Edge P Q) :
+  STE.Operational.Incidence.commonLabel P Q (STE.Operational.Incidence.src P Q e) =
+    STE.Operational.Incidence.commonLabel P Q (STE.Operational.Incidence.dst P Q e)
+'STE.Operational.Incidence.label_agrees' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.label_onto.{u_1} {X : Type u_1} (P Q : Setoid X) (c : STE.Operational.Incidence.Common P Q) :
+  (∃ a, STE.Operational.Incidence.commonLabel P Q (Sum.inl a) = c) ∧
+    ∃ b, STE.Operational.Incidence.commonLabel P Q (Sum.inr b) = c
+'STE.Operational.Incidence.label_onto' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.Agrees.{u_1, u_2} {X : Type u_1} (P Q : Setoid X) {Y : Type u_2}
+  (f : STE.Operational.Incidence.Vertex P Q → Y) : Prop
+'STE.Operational.Incidence.Agrees' depends on axioms: [Quot.sound]
+STE.Operational.Incidence.agree_respects_P.{u_1, u_2} {X : Type u_1} (P Q : Setoid X) {Y : Type u_2}
+  (f : STE.Operational.Incidence.Vertex P Q → Y) {x y : X} (h : P x y) : f (Sum.inl ⟦x⟧) = f (Sum.inl ⟦y⟧)
+'STE.Operational.Incidence.agree_respects_P' depends on axioms: [Quot.sound]
+STE.Operational.Incidence.agree_respects_Q.{u_1, u_2} {X : Type u_1} (P Q : Setoid X) {Y : Type u_2}
+  (f : STE.Operational.Incidence.Vertex P Q → Y) (hf : STE.Operational.Incidence.Agrees P Q f) {x y : X} (h : Q x y) :
+  f (Sum.inl ⟦x⟧) = f (Sum.inl ⟦y⟧)
+'STE.Operational.Incidence.agree_respects_Q' depends on axioms: [Quot.sound]
+STE.Operational.Incidence.agree_respects_K.{u_1, u_2} {X : Type u_1} (P Q : Setoid X) {Y : Type u_2}
+  (f : STE.Operational.Incidence.Vertex P Q → Y) (hf : STE.Operational.Incidence.Agrees P Q f) {x y : X}
+  (h : (P ⊔ Q) x y) : f (Sum.inl ⟦x⟧) = f (Sum.inl ⟦y⟧)
+'STE.Operational.Incidence.agree_respects_K' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.common_descend.{u_1, u_2} {X : Type u_1} (P Q : Setoid X) {Y : Type u_2}
+  (f : STE.Operational.Incidence.Vertex P Q → Y) (hf : STE.Operational.Incidence.Agrees P Q f) :
+  STE.Operational.Incidence.Common P Q → Y
+'STE.Operational.Incidence.common_descend' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.common_descend_left.{u_1, u_2} {X : Type u_1} (P Q : Setoid X) {Y : Type u_2}
+  (f : STE.Operational.Incidence.Vertex P Q → Y) (hf : STE.Operational.Incidence.Agrees P Q f) (a : Quotient P) :
+  STE.Operational.Incidence.common_descend P Q f hf (STE.Operational.Incidence.commonLabel P Q (Sum.inl a)) =
+    f (Sum.inl a)
+'STE.Operational.Incidence.common_descend_left' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.common_descend_right.{u_1, u_2} {X : Type u_1} (P Q : Setoid X) {Y : Type u_2}
+  (f : STE.Operational.Incidence.Vertex P Q → Y) (hf : STE.Operational.Incidence.Agrees P Q f) (b : Quotient Q) :
+  STE.Operational.Incidence.common_descend P Q f hf (STE.Operational.Incidence.commonLabel P Q (Sum.inr b)) =
+    f (Sum.inr b)
+'STE.Operational.Incidence.common_descend_right' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.common_universal.{u_1, u_2} {X : Type u_1} (P Q : Setoid X) {Y : Type u_2}
+  (f : STE.Operational.Incidence.Vertex P Q → Y) :
+  STE.Operational.Incidence.Agrees P Q f ↔ ∃! g, f = g ∘ STE.Operational.Incidence.commonLabel P Q
+'STE.Operational.Incidence.common_universal' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.Hit.{u_1} {X : Type u_1} (P Q : Setoid X) (a : Quotient P) (b : Quotient Q) : Prop
+'STE.Operational.Incidence.Hit' depends on axioms: [Quot.sound]
+STE.Operational.Incidence.cell_inhabited.{u_1} {X : Type u_1} (P Q : Setoid X) (x y : X) :
+  STE.Operational.Incidence.Hit P Q ⟦x⟧ ⟦y⟧ ↔ STE.Observation.Step P Q x y
+'STE.Operational.Incidence.cell_inhabited' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.Full.{u_1} {X : Type u_1} (P Q : Setoid X) : Prop
+'STE.Operational.Incidence.Full' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.component_rectangle.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  STE.Operational.Incidence.Full P Q ↔ ∀ (x y : X), (P ⊔ Q) x y → STE.Observation.Step P Q x y
+'STE.Operational.Incidence.component_rectangle' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.full_of_commute.{u_1} {X : Type u_1} (P Q : Setoid X) (h : STE.Observation.CommuteRel P Q) :
+  STE.Operational.Incidence.Full P Q
+'STE.Operational.Incidence.full_of_commute' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.commute_of_full.{u_1} {X : Type u_1} (P Q : Setoid X)
+  (h : STE.Operational.Incidence.Full P Q) : STE.Observation.CommuteRel P Q
+'STE.Operational.Incidence.commute_of_full' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.glue_support.{u_2, u_3} {V : Type u_2} {A : V → Type u_3} (T : Set ((v : V) → A v))
+  (U W : Set V) :
+  STE.Observation.PairGlues T U W ↔
+    STE.Observation.obs T U ⊔ STE.Observation.obs T W = STE.Observation.obs T (U ∩ W) ∧
+      STE.Operational.Incidence.Full (STE.Observation.obs T U) (STE.Observation.obs T W)
+'STE.Operational.Incidence.glue_support' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.graph.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  STE.Operational.graph_data (STE.Operational.Incidence.Vertex P Q) (STE.Operational.Incidence.Edge P Q)
+'STE.Operational.Incidence.graph' depends on axioms: [Quot.sound]
+STE.Operational.Incidence.commonLabel_eq_iff_path.{u_1} {X : Type u_1} (P Q : Setoid X)
+  (u v : STE.Operational.Incidence.Vertex P Q) :
+  STE.Operational.Incidence.commonLabel P Q u = STE.Operational.Incidence.commonLabel P Q v ↔
+    Relation.EqvGen (STE.Operational.Incidence.graph P Q).adjacent u v
+'STE.Operational.Incidence.commonLabel_eq_iff_path' depends on axioms: [propext, Quot.sound]
+STE.Operational.Incidence.incidence_d.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  (STE.Operational.Incidence.Vertex P Q → ℚ) →ₗ[ℚ] STE.Operational.Incidence.Edge P Q → ℚ
+'STE.Operational.Incidence.incidence_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.H0.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  Submodule ℚ (STE.Operational.Incidence.Vertex P Q → ℚ)
+'STE.Operational.Incidence.H0' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.H1.{u_1} {X : Type u_1} (P Q : Setoid X) : Type u_1
+'STE.Operational.Incidence.H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.pull_label.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  (STE.Operational.Incidence.Common P Q → ℚ) →ₗ[ℚ] ↥(STE.Operational.Incidence.H0 P Q)
+'STE.Operational.Incidence.pull_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.pull_label_inj.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  Function.Injective ⇑(STE.Operational.Incidence.pull_label P Q)
+'STE.Operational.Incidence.pull_label_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.pull_label_surj.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  Function.Surjective ⇑(STE.Operational.Incidence.pull_label P Q)
+'STE.Operational.Incidence.pull_label_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.common_H0.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  (STE.Operational.Incidence.Common P Q → ℚ) ≃ₗ[ℚ] ↥(STE.Operational.Incidence.H0 P Q)
+'STE.Operational.Incidence.common_H0' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.AdditiveOnSupport.{u_1} {X : Type u_1} (P Q : Setoid X)
+  (z : STE.Operational.Incidence.Edge P Q → ℚ) : Prop
+'STE.Operational.Incidence.AdditiveOnSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.boundary_additive.{u_1} {X : Type u_1} (P Q : Setoid X)
+  (f : STE.Operational.Incidence.Vertex P Q → ℚ) :
+  STE.Operational.Incidence.AdditiveOnSupport P Q ((STE.Operational.Incidence.incidence_d P Q) f)
+'STE.Operational.Incidence.boundary_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.additive_boundary.{u_1} {X : Type u_1} (P Q : Setoid X)
+  {z : STE.Operational.Incidence.Edge P Q → ℚ} (h : STE.Operational.Incidence.AdditiveOnSupport P Q z) :
+  z ∈ (STE.Operational.Incidence.incidence_d P Q).range
+'STE.Operational.Incidence.additive_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.class_eq_iff.{u_1} {X : Type u_1} (P Q : Setoid X)
+  (z w : STE.Operational.Incidence.Edge P Q → ℚ) :
+  Submodule.Quotient.mk z = Submodule.Quotient.mk w ↔ STE.Operational.Incidence.AdditiveOnSupport P Q (z - w)
+'STE.Operational.Incidence.class_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.kernel_dim.{u_1} {X : Type u_1} (P Q : Setoid X) [Fintype X] :
+  Module.finrank ℚ ↥(STE.Operational.Incidence.H0 P Q) = STE.PartitionRank.blockCount (P ⊔ Q)
+'STE.Operational.Incidence.kernel_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.image_dim.{u_1} {X : Type u_1} (P Q : Setoid X) [Fintype X] :
+  Module.finrank ℚ ↥(STE.Operational.Incidence.incidence_d P Q).range + STE.PartitionRank.blockCount (P ⊔ Q) =
+    STE.PartitionRank.blockCount P + STE.PartitionRank.blockCount Q
+'STE.Operational.Incidence.image_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.cokernel_dim.{u_1} {X : Type u_1} (P Q : Setoid X) [Fintype X] :
+  Module.finrank ℚ (STE.Operational.Incidence.H1 P Q) +
+      Module.finrank ℚ ↥(STE.Operational.Incidence.incidence_d P Q).range =
+    STE.PartitionRank.blockCount (P ⊓ Q)
+'STE.Operational.Incidence.cokernel_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.dimension_balance.{u_1} {X : Type u_1} (P Q : Setoid X) [Fintype X] :
+  Module.finrank ℚ (STE.Operational.Incidence.H1 P Q) +
+      (STE.PartitionRank.blockCount P + STE.PartitionRank.blockCount Q) =
+    STE.PartitionRank.blockCount (P ⊓ Q) + STE.PartitionRank.blockCount (P ⊔ Q)
+'STE.Operational.Incidence.dimension_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.H1_rankSlack.{u_1} {X : Type u_1} (P Q : Setoid X) [Fintype X] :
+  Module.finrank ℚ (STE.Operational.Incidence.H1 P Q) = STE.PartitionRank.rankSlack P Q
+'STE.Operational.Incidence.H1_rankSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.joint_distance_H1.{u_1} {X : Type u_1} (P Q : Setoid X) [Fintype X] :
+  STE.PartitionRank.shannonDist P (P ⊓ Q) + STE.PartitionRank.shannonDist (P ⊓ Q) Q =
+    STE.PartitionRank.shannonDist P Q + 2 * Module.finrank ℚ (STE.Operational.Incidence.H1 P Q)
+'STE.Operational.Incidence.joint_distance_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.scope_H1.{u_2, u_3} {V : Type u_2} {A : V → Type u_3} (T : Set ((v : V) → A v))
+  (U W : Set V) :
+  (↑(STE.localSections T (U ∪ W)) → ℚ) ≃ₗ[ℚ]
+    STE.Operational.Incidence.Edge (STE.Observation.obs T U) (STE.Observation.obs T W) → ℚ
+'STE.Operational.Incidence.scope_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.joint_restrict.{u_2, u_3} {V : Type u_2} {A : V → Type u_3} (T : Set ((v : V) → A v))
+  (U W : Set V) (e : STE.Operational.Incidence.Edge (STE.Observation.obs T U) (STE.Observation.obs T W)) :
+  STE.Operational.Incidence.src (STE.Observation.obs T U) (STE.Observation.obs T W) e =
+      Sum.inl
+        ((STE.Operational.observationEquiv T U).symm
+          (STE.Operational.sectionRestrict ⋯ ((STE.Operational.joint_sections T U W) e))) ∧
+    STE.Operational.Incidence.dst (STE.Observation.obs T U) (STE.Observation.obs T W) e =
+      Sum.inr
+        ((STE.Operational.observationEquiv T W).symm
+          (STE.Operational.sectionRestrict ⋯ ((STE.Operational.joint_sections T U W) e)))
+'STE.Operational.Incidence.joint_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Incidence.scope_rank_formula.{u_2, u_3} {V : Type u_2} {A : V → Type u_3} (T : Set ((v : V) → A v))
+  (U W : Set V) [Fintype ↑T] :
+  Module.finrank ℚ (STE.Operational.Incidence.H1 (STE.Observation.obs T U) (STE.Observation.obs T W)) +
+      (Nat.card ↑(STE.localSections T U) + Nat.card ↑(STE.localSections T W)) =
+    Nat.card ↑(STE.localSections T (U ∪ W)) +
+      STE.PartitionRank.blockCount (STE.Observation.obs T U ⊔ STE.Observation.obs T W)
+'STE.Operational.Incidence.scope_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.mass.{u_1} {A : Type u_1} [Fintype A] : (A → ℚ) →ₗ[ℚ] ℚ
+'STE.Operational.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.delta.{u_1} {A : Type u_1} (a : A) : A → ℚ
+'STE.Operational.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.mass_delta.{u_1} {A : Type u_1} [Fintype A] (a : A) : STE.Operational.mass (STE.Operational.delta a) = 1
+'STE.Operational.mass_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.supported.{u_1} {A : Type u_1} (S : Set A) : Submodule ℚ (A → ℚ)
+'STE.Operational.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.delta_supported.{u_1} {A : Type u_1} {S : Set A} {a : A} (ha : a ∈ S) :
+  STE.Operational.delta a ∈ STE.Operational.supported S
+'STE.Operational.delta_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.support_mono.{u_1} {A : Type u_1} {S T : Set A} (hST : S ⊆ T) :
+  STE.Operational.supported S ≤ STE.Operational.supported T
+'STE.Operational.support_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.mass_one_support.{u_1} {A : Type u_1} [Fintype A] (f : A → ℚ) (hf : STE.Operational.mass f = 1) :
+  ∃ a, f a ≠ 0
+'STE.Operational.mass_one_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.support_inter.{u_1, u_2} {A : Type u_1} {ι : Type u_2} (S : ι → Set A) (f : A → ℚ) :
+  (∀ (i : ι), f ∈ STE.Operational.supported (S i)) ↔ f ∈ STE.Operational.supported (⋂ i, S i)
+'STE.Operational.support_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.mass_one_iff.{u_1} {A : Type u_1} [Fintype A] (S : Set A) :
+  (∃ f, STE.Operational.mass f = 1 ∧ f ∈ STE.Operational.supported S) ↔ S.Nonempty
+'STE.Operational.mass_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Observation.obs.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U : Set V) : Setoid ↑T
+'STE.Observation.obs' does not depend on any axioms
+STE.Observation.obs_iff.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T : Set ((v : V) → A v)} {U : Set V} {x y : ↑T} :
+  (STE.Observation.obs T U) x y ↔ ∀ v ∈ U, ↑x v = ↑y v
+'STE.Observation.obs_iff' depends on axioms: [Quot.sound]
+STE.Observation.obs_union.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U W : Set V) :
+  STE.Observation.obs T (U ∪ W) = STE.Observation.obs T U ⊓ STE.Observation.obs T W
+'STE.Observation.obs_union' depends on axioms: [propext, Quot.sound]
+STE.Observation.all_sections_unique_iff.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v))
+  (U : Set V) : (∀ s ∈ STE.localSections T U, ∃! x, U.restrict ↑x = s) ↔ STE.Observation.obs T U = ⊥
+'STE.Observation.all_sections_unique_iff' depends on axioms: [propext, Quot.sound]
+STE.Observation.common_le_overlap.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U W : Set V) :
+  STE.Observation.obs T U ⊔ STE.Observation.obs T W ≤ STE.Observation.obs T (U ∩ W)
+'STE.Observation.common_le_overlap' depends on axioms: [propext, Quot.sound]
+STE.Observation.PairGlues.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U W : Set V) : Prop
+'STE.Observation.PairGlues' does not depend on any axioms
+STE.Observation.Step.{u_3} {α : Type u_3} (P Q : Setoid α) (x y : α) : Prop
+'STE.Observation.Step' does not depend on any axioms
+STE.Observation.pairGlues_iff_step.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v))
+  (U W : Set V) :
+  STE.Observation.PairGlues T U W ↔
+    ∀ (x y : ↑T),
+      (STE.Observation.obs T (U ∩ W)) x y → STE.Observation.Step (STE.Observation.obs T U) (STE.Observation.obs T W) x y
+'STE.Observation.pairGlues_iff_step' depends on axioms: [Quot.sound]
+STE.Observation.CommuteRel.{u_3} {α : Type u_3} (P Q : Setoid α) : Prop
+'STE.Observation.CommuteRel' does not depend on any axioms
+STE.Observation.step_le_sup.{u_3} {α : Type u_3} (P Q : Setoid α) {x y : α} (h : STE.Observation.Step P Q x y) :
+  (P ⊔ Q) x y
+'STE.Observation.step_le_sup' depends on axioms: [propext, Quot.sound]
+STE.Observation.sup_le_step.{u_3} {α : Type u_3} (P Q : Setoid α) (h : STE.Observation.CommuteRel P Q) {x y : α}
+  (hxy : (P ⊔ Q) x y) : STE.Observation.Step P Q x y
+'STE.Observation.sup_le_step' depends on axioms: [propext, Quot.sound]
+STE.Observation.pairGlues_iff_common_and_commute.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v))
+  (U W : Set V) :
+  STE.Observation.PairGlues T U W ↔
+    STE.Observation.obs T U ⊔ STE.Observation.obs T W = STE.Observation.obs T (U ∩ W) ∧
+      STE.Observation.CommuteRel (STE.Observation.obs T U) (STE.Observation.obs T W)
+'STE.Observation.pairGlues_iff_common_and_commute' depends on axioms: [propext, Quot.sound]
+STE.PartitionRank.rankSlack.{u_1} {α : Type u_1} [Fintype α] (P R : Setoid α) : ℕ
+'STE.PartitionRank.rankSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.PartitionRank.rankSlack_eq_blockCount.{u_1} {α : Type u_1} [Fintype α] (P R : Setoid α) :
+  STE.PartitionRank.rankSlack P R =
+    STE.PartitionRank.blockCount (P ⊓ R) + STE.PartitionRank.blockCount (P ⊔ R) -
+      (STE.PartitionRank.blockCount P + STE.PartitionRank.blockCount R)
+'STE.PartitionRank.rankSlack_eq_blockCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.PartitionRank.joint_detour.{u_1} {α : Type u_1} [Fintype α] (P R : Setoid α) :
+  STE.PartitionRank.shannonDist P (P ⊓ R) + STE.PartitionRank.shannonDist (P ⊓ R) R =
+    STE.PartitionRank.shannonDist P R + 2 * STE.PartitionRank.rankSlack P R
+'STE.PartitionRank.joint_detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.PartitionRank.triangle_defects.{u_1} {α : Type u_1} [Fintype α] (P Q R : Setoid α) :
+  STE.PartitionRank.shannonDist P Q + STE.PartitionRank.shannonDist Q R =
+    STE.PartitionRank.shannonDist P R +
+      2 *
+        (STE.PartitionRank.rank (P ⊔ Q ⊔ (Q ⊔ R)) - STE.PartitionRank.rank (P ⊔ R) +
+            (STE.PartitionRank.rank ((P ⊔ Q) ⊓ (Q ⊔ R)) - STE.PartitionRank.rank Q) +
+          STE.PartitionRank.rankSlack (P ⊔ Q) (Q ⊔ R))
+'STE.PartitionRank.triangle_defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.PartitionRank.aligned_iff_zero_slack.{u_1} {α : Type u_1} [Fintype α] (P Q R : Setoid α) :
+  STE.PartitionRank.shannonDist P Q + STE.PartitionRank.shannonDist Q R = STE.PartitionRank.shannonDist P R ↔
+    Q ≤ P ⊔ R ∧ Q = (P ⊔ Q) ⊓ (Q ⊔ R) ∧ STE.PartitionRank.rankSlack (P ⊔ Q) (Q ⊔ R) = 0
+'STE.PartitionRank.aligned_iff_zero_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.sectionMap.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U : Set V) (x : ↑T) :
+  ↑(STE.localSections T U)
+'STE.Operational.sectionMap' does not depend on any axioms
+STE.Operational.section_surjective.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U : Set V) :
+  Function.Surjective (STE.Operational.sectionMap T U)
+'STE.Operational.section_surjective' does not depend on any axioms
+STE.Operational.section_kernel.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U : Set V) :
+  Setoid.ker (STE.Operational.sectionMap T U) = STE.Observation.obs T U
+'STE.Operational.section_kernel' depends on axioms: [propext, Quot.sound]
+STE.Operational.observationEquiv.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U : Set V) :
+  Quotient (STE.Observation.obs T U) ≃ ↑(STE.localSections T U)
+'STE.Operational.observationEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.observationEquiv_mk.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U : Set V)
+  (x : ↑T) : (STE.Operational.observationEquiv T U) ⟦x⟧ = STE.Operational.sectionMap T U x
+'STE.Operational.observationEquiv_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.obs_refines.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {U W : Set V} (T : Set ((v : V) → A v))
+  (h : U ⊆ W) : STE.Observation.obs T W ≤ STE.Observation.obs T U
+'STE.Operational.obs_refines' depends on axioms: [Quot.sound]
+STE.Operational.sectionRestrict.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T : Set ((v : V) → A v)} {U W : Set V}
+  (h : U ⊆ W) (s : ↑(STE.localSections T W)) : ↑(STE.localSections T U)
+'STE.Operational.sectionRestrict' depends on axioms: [propext, Quot.sound]
+STE.Operational.section_natural.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T : Set ((v : V) → A v)} {U W : Set V}
+  (h : U ⊆ W) (q : Quotient (STE.Observation.obs T W)) :
+  (STE.Operational.observationEquiv T U) (Setoid.map_of_le ⋯ q) =
+    STE.Operational.sectionRestrict h ((STE.Operational.observationEquiv T W) q)
+'STE.Operational.section_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.obs_base_change_rel.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T T' : Set ((v : V) → A v)}
+  {U : Set V} (h : T' ⊆ T) (x y : ↑T') :
+  (STE.Observation.obs T' U) x y ↔ (STE.Observation.obs T U) (Set.inclusion h x) (Set.inclusion h y)
+'STE.Operational.obs_base_change_rel' does not depend on any axioms
+STE.Operational.obs_base_change.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T T' : Set ((v : V) → A v)} (h : T' ⊆ T)
+  (U : Set V) : STE.Observation.obs T' U = Setoid.comap (Set.inclusion h) (STE.Observation.obs T U)
+'STE.Operational.obs_base_change' depends on axioms: [propext, Quot.sound]
+STE.Operational.sectionInclusion.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T T' : Set ((v : V) → A v)} (h : T' ⊆ T)
+  (U : Set V) : ↑(STE.localSections T' U) → ↑(STE.localSections T U)
+'STE.Operational.sectionInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.observationInclusion.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T T' : Set ((v : V) → A v)}
+  (h : T' ⊆ T) (U : Set V) : Quotient (STE.Observation.obs T' U) → Quotient (STE.Observation.obs T U)
+'STE.Operational.observationInclusion' depends on axioms: [Quot.sound]
+STE.Operational.section_base_change.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T T' : Set ((v : V) → A v)}
+  {U : Set V} (h : T' ⊆ T) (q : Quotient (STE.Observation.obs T' U)) :
+  (STE.Operational.observationEquiv T U) (STE.Operational.observationInclusion h U q) =
+    STE.Operational.sectionInclusion h U ((STE.Operational.observationEquiv T' U) q)
+'STE.Operational.section_base_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.observationInclusion_injective.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} {T T' : Set ((v : V) → A v)}
+  (h : T' ⊆ T) (U : Set V) : Function.Injective (STE.Operational.observationInclusion h U)
+'STE.Operational.observationInclusion_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.joint_sections.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U W : Set V) :
+  Quotient (STE.Observation.obs T U ⊓ STE.Observation.obs T W) ≃ ↑(STE.localSections T (U ∪ W))
+'STE.Operational.joint_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.joint_sections_mk.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U W : Set V)
+  (x : ↑T) : (STE.Operational.joint_sections T U W) ⟦x⟧ = STE.Operational.sectionMap T (U ∪ W) x
+'STE.Operational.joint_sections_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.unique_information.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (T : Set ((v : V) → A v)) (U : Set V) :
+  (∀ s ∈ STE.localSections T U, ∃! x, U.restrict ↑x = s) ↔
+    ∀ (x y : ↑T), x ≠ y → STE.Operational.sectionMap T U x ≠ STE.Operational.sectionMap T U y
+'STE.Operational.unique_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.all_sections_unique_empty.{u_1, u_2} {V : Type u_1} {A : V → Type u_2} (U : Set V)
+  (s : (v : ↑U) → A ↑v) : s ∈ STE.localSections ∅ U → ∃! x, U.restrict ↑x = s
+'STE.Operational.all_sections_unique_empty' does not depend on any axioms
+STE.mem_feasibilitySet.{u_1, u_2} {Ξ : Type u_1} {I : Type u_2} {S : I → Set Ξ} {a : Ξ} :
+  a ∈ STE.feasibilitySet S ↔ ∀ (i : I), a ∈ S i
+'STE.mem_feasibilitySet' does not depend on any axioms
+STE.fair_iff_mem_feasibilitySet.{u_1, u_2} {Ξ : Type u_1} {I : Type u_2} {S : I → Set Ξ} {h : Ξ} :
+  STE.Fair S h ↔ h ∈ STE.feasibilitySet S
+'STE.fair_iff_mem_feasibilitySet' does not depend on any axioms
+STE.ideal_iff_fair_and_subsingleton.{u_1, u_2} {Ξ : Type u_1} {I : Type u_2} {S : I → Set Ξ} {h : Ξ} :
+  STE.Ideal S h ↔ STE.Fair S h ∧ ∀ a ∈ STE.feasibilitySet S, a = h
+'STE.ideal_iff_fair_and_subsingleton' depends on axioms: [propext, Quot.sound]
+STE.PartitionRank.rank_submodular.{u_1} {α : Type u_1} [Fintype α] (A B : Setoid α) :
+  STE.PartitionRank.rank (A ⊔ B) + STE.PartitionRank.rank (A ⊓ B) ≤ STE.PartitionRank.rank A + STE.PartitionRank.rank B
+'STE.PartitionRank.rank_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]

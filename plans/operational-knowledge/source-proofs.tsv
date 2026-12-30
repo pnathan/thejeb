@@ -1,0 +1,24 @@
+work	owner	reviewer	related_cards	first_extraction	boundary_check	status
+R01	Sol	Terra	S02 S65	Translate the cited feasibility definitions into indexed intersections and prove membership and restriction equivalences.	Record domain assumptions on ideality and truth.	passage notes, review pending
+R02	Sol	Terra	S68 T64 L91 S89	Translate functional dependence into refinement and prove both universal properties in the original order.	Track the published distance and distinguish the counting variant.	reprint read, deterministic proofs checked, review pending
+R03	Sol	Terra	T69 S102 L116	Extract the exact reconstruction and independence statements and reconcile all partitions and laws.	Check full support, zero probabilities and the quantifiers in each direction.	passage notes, review pending
+R04	Terra	Luna	T13 T14	Recover the original two-party monochromatic rectangle lemma under the source model.	Separate the product extension and its hypotheses.	retrieval attempted, no PDF
+R05	Terra	Luna	T13 T15	Locate each lower bound actually compared and state a relation between its witnesses and ours.	Do not generalize tightness from one communication model.	edition unresolved
+R06	Sol	Terra	S17 S29	Define the source experiment order and show precisely which deterministic comparison is being used.	Distinguish a fixed action relation from quantification over decision problems.	retrieval attempted, no PDF
+R07	Terra	Luna	T27 T54	Translate the two relation complexes and the precise homological conclusion.	Check empty faces, indexing and coefficients before any stronger topological version.	retrieval attempted, no PDF
+R08	Terra	Luna	S62 S64	Define the source weights and prove the appropriate finite reconstruction equivalence.	Keep zero supports and duplicate columns visible.	copy located, reading pending
+R09	Luna	Sol	L04 L78 L79	Instantiate the cellular cochain construction for the incidence graph and for the action stalks separately.	Prove orientation and incidence-map compatibility for each.	passage notes, review pending
+R10	Luna	Sol	L25 L31	Extract the obstruction class and prove the implication in its actual relative coefficient system.	Check whether any comparison with the common-basis system is defined.	copy located, reading pending
+R11a	Luna	Sol	L31	Recover the obstruction test and check the cited counterexample in its original presheaf.	Locate the lost converse precisely.	copy located, reading pending
+R11b	Luna	Sol	L32	Recover the cited strengthened construction with its hypotheses and verify the stated implication.	Keep each level of the construction separate.	copy located, reading pending
+R12	Sol	Terra	S47 S50	Define repair minimality and certain answers as used by the primary source.	Check ties and the difference between inclusion and cost optimality.	retrieval attempted, no PDF
+R13	Terra	Luna	T50 T54 L101	State the exact functorial Dowker theorem and prove the relevant commuting comparison.	Distinguish homology persistence from our contravariant cohomology.	copy located, reading pending
+R14	Terra	Luna	T28 T32	Match the two derivation operators with the relation polarity and prove closure.	Create separate source records for original articles located through the book.	planned
+R15	Luna	Sol	L47 L55 T53	Reproduce the used chain convention and the required subdivision comparison.	Allocate each additional original and reference text a separate subkey.	planned
+R16	Luna	Sol	S71 T16	Identify the event presheaf, restrictions and the relevant extension condition.	Test arbitrary tables separately from images of a given global set.	copy located, reading pending
+R17	Terra	Luna	T09	Give the source convex hypotheses and prove the cited intersection implication if used.	A hereditary finite predicate by itself proves no convex result.	edition unresolved
+R18a	Sol	Terra	S81 T100	Check the original discrete entropy and conditioning formulas and translate their units to nats.	Verify exactly which installment contains each formula.	passage notes, review pending
+R18b	Sol	Terra	S88	Inventory the second installment separately and locate any used result.	Separate continuous formulas and discrete claims.	passage notes, review pending
+R19	Terra	Luna	T64 L83	Identify the common deterministic variable on the support and prove factorization in both directions.	Keep asymptotic claims in their own proof packets.	passage notes, review pending
+R20	Luna	Sol	T101 L117	Rebuild the source conditioning action and degree-one equation on its stated domain.	Prove an explicit comparison before identifying our finite formula.	passage notes, review pending
+R21	Terra	Luna	T102 L104	Construct the source information structure and check product and coefficient hypotheses for the proposed specialization.	A functor on budgets alone gives no identification of cohomology theories.	passage notes, review pending

@@ -1,0 +1,53 @@
+STE.Operational.Shannon.Abstracts.{u_1, u_2, u_3} {Ω : Type u_1} {A : Type u_2} {B : Type u_3} (f : Ω → A) (g : Ω → B) :
+  Prop
+'STE.Operational.Shannon.Abstracts' does not depend on any axioms
+STE.Operational.Shannon.abstracts_iff.{u_1, u_2, u_3} {Ω : Type u_1} {A : Type u_2} {B : Type u_3} (f : Ω → A)
+  (g : Ω → B) : Abstracts f g ↔ Setoid.ker f ≤ Setoid.ker g
+'STE.Operational.Shannon.abstracts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.reversible_iff.{u_1, u_2, u_3} {Ω : Type u_1} {A : Type u_2} {B : Type u_3} (f : Ω → A)
+  (g : Ω → B) : Abstracts f g ∧ Abstracts g f ↔ Setoid.ker f = Setoid.ker g
+'STE.Operational.Shannon.reversible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.pair_kernel.{u_1, u_2, u_3} {Ω : Type u_1} {A : Type u_2} {B : Type u_3} (f : Ω → A)
+  (g : Ω → B) : (Setoid.ker fun w => (f w, g w)) = Setoid.ker f ⊓ Setoid.ker g
+'STE.Operational.Shannon.pair_kernel' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.sum_universal.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {A : Type u_2} {B : Type u_3} {C : Type u_4}
+  (f : Ω → A) (g : Ω → B) (k : Ω → C) : (Abstracts k fun w => (f w, g w)) ↔ Abstracts k f ∧ Abstracts k g
+'STE.Operational.Shannon.sum_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.product_universal.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {A : Type u_2} {B : Type u_3}
+  {C : Type u_4} (f : Ω → A) (g : Ω → B) (k : Ω → C) :
+  Abstracts (Quotient.mk (Setoid.ker f ⊔ Setoid.ker g)) k ↔ Abstracts f k ∧ Abstracts g k
+'STE.Operational.Shannon.product_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.common_trivial.{u_1, u_2, u_3} {Ω : Type u_1} {A : Type u_2} {B : Type u_3} (f : Ω → A)
+  (g : Ω → B) (h : Function.Surjective fun w => (f w, g w)) : Setoid.ker f ⊔ Setoid.ker g = ⊤
+'STE.Operational.Shannon.common_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Fig2.World : Type
+'STE.Operational.Shannon.Fig2.World' does not depend on any axioms
+STE.Operational.Shannon.Fig2.x (w : Fig2.World) : Bool
+'STE.Operational.Shannon.Fig2.x' does not depend on any axioms
+STE.Operational.Shannon.Fig2.y (w : Fig2.World) : Bool
+'STE.Operational.Shannon.Fig2.y' does not depend on any axioms
+STE.Operational.Shannon.Fig2.z (w : Fig2.World) : Bool
+'STE.Operational.Shannon.Fig2.z' does not depend on any axioms
+STE.Operational.Shannon.Fig2.CompletePair (f g : Fig2.World → Bool) : Prop
+'STE.Operational.Shannon.Fig2.CompletePair' does not depend on any axioms
+STE.Operational.Shannon.Fig2.xy : Fig2.CompletePair Fig2.x Fig2.y
+'STE.Operational.Shannon.Fig2.xy' does not depend on any axioms
+STE.Operational.Shannon.Fig2.xz : Fig2.CompletePair Fig2.x Fig2.z
+'STE.Operational.Shannon.Fig2.xz' does not depend on any axioms
+STE.Operational.Shannon.Fig2.zy : Fig2.CompletePair Fig2.z Fig2.y
+'STE.Operational.Shannon.Fig2.zy' does not depend on any axioms
+STE.Operational.Shannon.Fig2.pair_laws {f g : Fig2.World → Bool} (h : Fig2.CompletePair f g) :
+  Setoid.ker f ⊓ Setoid.ker g = ⊥ ∧ Setoid.ker f ⊔ Setoid.ker g = ⊤
+'STE.Operational.Shannon.Fig2.pair_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Fig2.nondistributive :
+  Setoid.ker Fig2.z ⊔ Setoid.ker Fig2.x ⊓ Setoid.ker Fig2.y ≠
+    (Setoid.ker Fig2.z ⊔ Setoid.ker Fig2.x) ⊓ (Setoid.ker Fig2.z ⊔ Setoid.ker Fig2.y)
+'STE.Operational.Shannon.Fig2.nondistributive' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Fig2.pair_H1 {f g : Fig2.World → Bool} (h : Fig2.CompletePair f g) :
+  Module.finrank ℚ (H1 (Setoid.ker f) (Setoid.ker g)) = 1
+'STE.Operational.Shannon.Fig2.pair_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Fig2.missing_triple :
+  (∃ w, Fig2.x w = false ∧ Fig2.y w = false) ∧
+    (∃ w, Fig2.x w = false ∧ Fig2.z w = true) ∧
+      (∃ w, Fig2.y w = false ∧ Fig2.z w = true) ∧ ¬∃ w, Fig2.x w = false ∧ Fig2.y w = false ∧ Fig2.z w = true
+'STE.Operational.Shannon.Fig2.missing_triple' does not depend on any axioms
