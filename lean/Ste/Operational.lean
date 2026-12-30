@@ -43,6 +43,7 @@ import Ste.Operational.Literature.R47.Calibration
 import Ste.Operational.Literature.R47.Decision
 import Ste.Operational.Literature.R47.Sufficiency
 import Ste.Operational.Literature.R51.BinaryComparison
+import Ste.Operational.SharedDecision
 import Ste.Operational.Recoding
 
 /-!

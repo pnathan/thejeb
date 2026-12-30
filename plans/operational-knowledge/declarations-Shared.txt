@@ -1,0 +1,6 @@
+STE.Operational.SharedDecision.Model.gain_upper (M : STE.Operational.SharedDecision.Model) (f : Bool → M.B → ℝ)
+  (hf : ∀ (i : Bool) (b : M.B), f i b ∈ Set.Icc 0 1) (π : Quotient M.P → Bool) : M.gain f π ≤ √(M.defect / 2)
+'STE.Operational.SharedDecision.Model.gain_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.gain_zero_attainable (M : STE.Operational.SharedDecision.Model)
+  (f : Bool → M.B → ℝ) : ∃ π, M.gain f π = 0
+'STE.Operational.SharedDecision.Model.gain_zero_attainable' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -22,6 +22,21 @@ The [first run](Wave1.md) checked 86 original cards. The second run added 151 or
 4. In [InformationFunctor](../../lean/Ste/Operational/InformationFunctor.lean), `index_functor` takes the product of the reversed budget order and two scope orders to rational vector spaces. [NoiseExample](../../lean/Ste/Operational/NoiseExample.lean) exhibits a class that restricts to zero and a local query that remains answerable for every budget.
 5. In [Time](../../lean/Ste/Operational/Literature/R02/Time.lean), `fair_bit_example` explains why the next step is a precise process model. Read [the passage comparison](R02.md) before extending the finite result.
 
+## Remaining cards by topic
+
+Run `python3 plans/operational-knowledge/open_cards.py` to group the live queue. Counts refer to cards. The original S, T and L assignments are distinct from the later R02, OD and V work.
+
+| Group | Ready | Waiting | Open work by topic |
+|---|---:|---:|---|
+| S · 33 | 2 | 31 | Action menus and partitions 10, repairs 8, persistence 8, applications 7 |
+| T · 53 | 2 | 51 | Unit scopes 16, comparison maps and homotopies 13, certificates 10, Dowker duality 8, boxes 6 |
+| L · 36 | 2 | 34 | Simplex and skeleton 13, graph examples 9, connecting maps 7, topology examples 7 |
+| R02 · 9 | 3 | 6 | Recovery, rates and process lattice 7, independent sources 1, deadlines 1 |
+| OD · 15 | 9 | 6 | Prediction 4, control 3, frontier 3, translations 2, local sections 2, reward 1 |
+| V · 27 | 4 | 23 | Low degrees and entropy class 6, binary uniqueness 4, paths and rigidity 6, components and classification 5, resolutions 4, comparison 2 |
+
+The [shared decision conjecture](SharedDecision.md) and proposed SD1–10 proof packets are outside these counts. The upper bound and zero-gain control are checked. The two conjectured inequalities are open.
+
 ## Dispatch
 
 22 cards are ready. The other 151 open cards list their missing dependencies. The new priorities are below. Also available are R02.31, OD.45, OD.49, OD.56–62, V.22, V.26 and V.37.
@@ -66,6 +81,7 @@ The full default Lake build passed locally with the decision results and channel
 | [Reconstruction and prediction](AuditPrediction.lean) | 16 | [Types and axioms](declarations-Prediction.txt) |
 | [Local and global decisions](AuditSufficiency.lean) | 56 | [Types and axioms](declarations-Sufficiency.txt) |
 | [R51 channel comparison](AuditChannels.lean) | 31 | [Types and axioms](declarations-Channels.txt) |
+| [Shared decision bounds](AuditShared.lean) | 2 | [Types and axioms](declarations-Shared.txt) |
 
 The [decision comparisons](DecisionSufficiency.md) add 87 declarations to the audits. They cover all finite action menus for a known coarsening, a sharp local tolerance, an expected value bound, and the limitation of binary comparisons for unrelated channels. These are supplementary results outside the original card counts.
 
@@ -75,4 +91,4 @@ The contexts audit contains 91 declarations for 17 existing cards and 51 additio
 
 The R39 audit is a separate literature comparison. It includes a policy reduction at any budget, the four-world example and a curvature test. It leaves the card counts unchanged. See the [reading note](Lazarev.md).
 
-All 1,003 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.
+All 1,005 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.

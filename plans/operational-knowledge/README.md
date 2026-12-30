@@ -2,6 +2,8 @@
 
 **325 of 498 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
 
+[Shared decision conjecture](SharedDecision.md) · [Lean statement](../../lean/Ste/Operational/SharedDecision.lean) · [Remaining work by topic](Queue.md#remaining-cards-by-topic)
+
 [Decision sufficiency](DecisionSufficiency.md) · Local thresholds, entropy bounds, the exact cohomology test and a limit for general channels. [Quantitative sources](QuantitativeReading.md) · R49–51.
 
 [Theorem graph and index](../../tools/theorems/README.md) · Compiled proof references, reverse links and shortest paths.
