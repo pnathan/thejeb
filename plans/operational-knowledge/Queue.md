@@ -1,6 +1,6 @@
 # Unified proof queue and run record
 
-[Plan](README.md) · [All 498 cards](proof-queue.tsv) · [Evidence by card](checked.tsv) · [Source statements](source-claims.tsv) · [Annotated bibliography](../../annotated-bibliography.pdf)
+[Plan](README.md) · [All 498 cards](proof-queue.tsv) · [Evidence by card](checked.tsv) · [Source statements](source-claims.tsv) · [Annotated bibliography](../../annotated-bibliography.pdf) · [Theorem graph](../../tools/theorems/README.md)
 
 | Scope | Checked | Open | Total |
 |---|---:|---:|---:|

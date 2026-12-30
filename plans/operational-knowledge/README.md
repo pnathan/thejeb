@@ -1,6 +1,8 @@
 # STE, Shannon’s information lattice and cohomology
 
 **325 of 498 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
+[Theorem graph and index](../../tools/theorems/README.md) · Compiled proof references, reverse links and shortest paths.
+
 
 [Vigneaux · Shannon entropy as a class](Vigneaux.md) · [Operators, data and outcomes](OperatorData.md) · [Prior work and novelty](PriorArt.md)
 

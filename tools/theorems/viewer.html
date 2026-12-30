@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STE · Theorem graph</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e3d;--teal:#006853;--rule:#d4dfde;--pale:#edf6f2;--warm:#9b481e}
+body{margin:0;color:var(--ink);background:#f7f9f8;font:15px/1.45 system-ui,sans-serif}
+header,main{max-width:1550px;margin:auto;display:flex;gap:24px;padding:20px 3vw}
+header{align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+header strong{font:600 27px Georgia,serif} header span{flex:1;min-width:14em}
+aside{width:min(29%,370px);flex-shrink:0}
+article{min-width:0;flex:1}
+button,a,input,select{font:inherit;color:var(--teal)}
+button,input,select{border:1px solid #b6cbc6;background:white;border-radius:6px;padding:8px 10px}
+input,aside select{width:100%;margin:4px 0 9px;color:var(--ink)}
+button,a{cursor:pointer}
+button:hover,button:focus-visible,a:hover{background:var(--pale)}
+:focus-visible{outline:3px solid #df903e}
+small,output,#summary,label{font-size:13px;color:#4c636d}
+h1{font-size:clamp(21px,2.1vw,34px);letter-spacing:-.025em;line-height:1.16;overflow-wrap:anywhere;margin:10px 0}
+h2{font:600 23px Georgia,serif;margin:0}
+h3{font:600 12px system-ui;text-transform:uppercase;letter-spacing:.07em;margin:0 0 12px}
+p{margin:10px 0}
+#list{margin-top:10px;overflow:auto;max-height:calc(100vh - 340px);min-height:260px}
+#list a,.vertex{padding:10px;display:block;border-bottom:1px solid var(--rule);overflow-wrap:anywhere;text-decoration:none}
+#list a[aria-current]{background:var(--teal);color:white;border-radius:6px}
+#list a[aria-current] small{color:white}
+small{display:block;overflow-wrap:anywhere}
+section{padding:20px;background:white;border:1px solid var(--rule);border-radius:10px;margin-bottom:15px}
+pre{background:#f1f5f6;padding:16px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace;max-height:36vh;overflow:auto}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.map{display:grid;grid-template-columns:1fr 26px .9fr 26px 1fr;align-items:center;gap:4px;margin:20px 0}
+.map>div{min-width:0}
+.column{overflow:auto;max-height:340px;padding-right:3px}
+.vertex{border:1px solid #b4d7c8;border-radius:6px;margin:5px 0;font-size:14px}
+.right a{color:var(--warm);border-color:#e4cbbb}
+.center{padding:14px 10px;background:var(--ink);color:white;border-radius:8px;text-align:center;overflow-wrap:anywhere}
+.arrow{font-size:22px;text-align:center}
+details{margin-top:12px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--teal)}
+#trail{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#trail a{max-width:100%}
+#meta{color:var(--teal);font-size:13px;overflow-wrap:anywhere}
+@media(max-width:830px){
+header,main{display:block;padding:14px}header>*{display:block;margin:6px 0}aside{width:auto}
+#list{max-height:158px;min-height:0;margin-bottom:15px}section{padding:14px}
+.map{display:flex;flex-direction:column}.map>div{width:100%}.arrow{transform:rotate(90deg);width:30px!important}
+.column{max-height:194px}
+}
+</style>
+<header><strong>STE / Theorem graph</strong><span id="summary"></span><button id="download">Export graph ↓ JSON</button></header>
+<main>
+<aside>
+<label>Search declarations, types and proof cards<input type="search" placeholder="Try entropy_slack or V.10" id="find"></label>
+<label>Index<select id="scope"><option value="located">Theorems with source locations</option><option value="allthm">All theorem constants</option><option value="all">All declarations</option></select></label>
+<label>Module<select id="module"><option value="">All modules</option></select></label>
+<output id="count"></output>
+<nav aria-label="Declarations" id="list"></nav>
+</aside>
+<article>
+<section>
+<div id="meta"></div><h1 id="name"></h1><div id="src"></div>
+<p id="doc"></p><pre id="type"></pre><div id="axioms"></div>
+<div id="cards"></div>
+</section>
+<section>
+<div class="toolbar"><h2>Dependency graph</h2>
+<select id="mode" aria-label="Dependency kind">
+<option value="proof">Theorem → theorem</option>
+<option value="body">Proof or definition body</option>
+<option value="statement">Statement or type</option>
+<option value="both">Body and type combined</option>
+</select></div>
+<p id="legend"></p>
+<div id="graph" class="map"></div>
+<div id="impact"></div>
+<details><summary>How to read the graph</summary>
+<p>Arrows point from a user to a dependency. A direct link records a constant in the elaborated Lean term. It may be inserted by elaboration. It need not be mathematically indispensable. A theorem with no incoming arrow can still have external users.</p>
+<p>The theorem view includes generated and private proof constants. Body and type views include definitions. Reachability follows the selected relation across all modules, independent of the sidebar filters. The queue gives scheduling prerequisites separately.</p>
+<p>Source links require internet access. Everything else works offline. Core Lean and Mathlib nodes are outside the graph. Types use Lean’s pretty printer and can omit implicit arguments. Proposition-valued structure projections count as theorems in Lean.</p>
+</details>
+</section>
+</article></main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('data').textContent), nodes=data.nodes;
+const byID=new Map(nodes.map(r=>[r.id,r]));
+const isThm=r=>r.kind==='theorem';
+const short=r=>r.name.split('.').pop();
+function element(tag,text,cls){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;
+  if(cls)e.className=cls;
+  return e;
+}
+function link(text,url){
+  const a=element('a',text);
+  a.href=url;
+  return a;
+}
+function vertex(r,cls){
+  const a=link(short(r),'#'+encodeURIComponent(r.id));
+  a.title=r.id+' · '+r.modules.join(', ');
+  a.className=cls;
+  a.dataset.key=r.id;
+  a.append(element('small',r.modules.map(m=>m.replace('Ste.Operational.','')).join(' · ')+(r.line?' · '+r.line:' · generated')));
+  return a;
+}
+$('summary').title='Source revision '+data.base.split('/').at(-2);
+const located=nodes.filter(r=>isThm(r)&&r.line);
+$('summary').textContent=located.length.toLocaleString('en')+' source entries · '+nodes.filter(isThm).length.toLocaleString('en')+' theorem constants · '+Object.keys(data.files).length+' modules';
+for(const m of Object.keys(data.files))$('module').add(new Option(m,m));
+const corpus=nodes.map(r=>[r.id,r.type,r.doc,...r.modules,...(r.cards||[]).flatMap(k=>[k,data.cards[k].sources,data.cards[k].goal])].join(' ').toLowerCase());
+let selected, matches=[], offset=0;
+function more(){
+  $('more')?.remove();
+  for(const r of matches.slice(offset,offset+100)){
+    const a=vertex(r,'');
+    if(r===selected)a.setAttribute('aria-current','true');
+    $('list').append(a);
+  }
+  offset+=100;
+  if(offset<matches.length){
+    const b=element('button','Show more');
+    b.id='more';b.onclick=more;$('list').append(b);
+  }
+}
+function search(){
+  const scope=$('scope').value, mod=$('module').value;
+  const terms=$('find').value.toLowerCase().trim().split(/\s+/);
+  matches=nodes.filter((r,i)=>(scope==='all'||(isThm(r)&&(scope==='allthm'||r.line)))&&
+    (!mod||r.modules.includes(mod))&&terms.every(s=>corpus[i].includes(s)));
+  $('count').textContent=matches.length+' matches';
+  offset=0;$('list').replaceChildren();more();$('list').scrollTop=0;
+}
+for(const key of ['find','module','scope'])$(key).oninput=search;
+function renderEdges(){
+  const mode=$('mode').value;
+  const out=new Map(), incoming=new Map(nodes.map(r=>[r.id,[]]));
+  for(const r of nodes){
+    const edges=mode==='proof'?(isThm(r)?r.body.filter(n=>isThm(byID.get(n))):[]):
+      mode==='both'?[...new Set([...r.body,...r.statement])]:r[mode];
+    out.set(r.id,edges);
+    for(const n of edges)incoming.get(n).push(r.id);
+  }
+  $('legend').textContent=({proof:'Direct theorem references in proof terms, including helper lemmas.',body:'All project constants referenced in the body.',statement:'All project constants referenced in the type.',both:'Union of direct references in the body and the type.'})[mode];
+  function side(title,ids,cls){
+    const d=element('div',undefined,cls);
+    d.append(element('h3',title+' · '+ids.length));
+    const col=element('div',undefined,'column');
+    if(!ids.length)col.append(element('small','None in this view'));
+    for(const id of ids)col.append(vertex(byID.get(id),'vertex'));
+    d.append(col);return d;
+  }
+  const arrow=()=>element('div','→','arrow');
+  const focus=element('div',short(selected),'center');
+  const id=selected.id;
+  $('graph').replaceChildren(side('Used by',incoming.get(id),''),arrow(),focus,arrow(),side('Uses',out.get(id),'right'));
+  // Breadth-first traversal gives a shortest witness for each downstream theorem.
+  const parent=new Map([[id,null]]), todo=[id];
+  for(const k of todo)for(const n of incoming.get(k))if(!parent.has(n)){parent.set(n,k);todo.push(n)}
+  const reach=todo.slice(1).map(k=>byID.get(k)).filter(r=>isThm(r)&&r.line);
+  const holder=$('impact');holder.replaceChildren();
+  const details=element('details');
+  details.append(element('summary',reach.length+' source theorems depend on this declaration directly or indirectly'));
+  if(reach.length){
+    const picker=element('select');picker.style.width='100%';picker.setAttribute('aria-label','Trace a downstream theorem');
+    for(const r of reach)picker.add(new Option(r.name,r.id));
+    const trail=element('div');trail.id='trail';
+    picker.onchange=()=>{
+      trail.replaceChildren();
+      for(let n=picker.value;n!==null;n=parent.get(n)){
+        if(trail.childElementCount)trail.append(' → ');
+        trail.append(vertex(byID.get(n),'vertex'));
+      }
+    };
+    picker.onchange();details.append(element('p','Select a result to trace a shortest path.'),picker,trail);
+  }
+  holder.append(details);
+}
+function render(){
+  let key;
+  try{key=decodeURIComponent(location.hash.slice(1))}catch{}
+  selected=byID.get(key)||byID.get('STE.Operational.Shannon.Law.conditional_info_bridge')||located[0];
+  const r=selected;
+  $('meta').textContent=[r.kind,r.private?'private':'',r.line?'':'no source range',r.report||''].filter(Boolean).join(' · ');
+  $('name').textContent=r.name;
+  $('src').replaceChildren();
+  for(const m of r.modules){
+    const anchor=r.line?'#L'+r.line:'';
+    $('src').append(link(m+(r.line?' · line '+r.line:''),data.base+data.files[m]+anchor),' ');
+  }
+  $('doc').textContent=r.doc;
+  $('type').textContent=r.type||'Type omitted for generated infrastructure.';
+  $('axioms').textContent=isThm(r)?'Axioms · '+(r.axioms.join(', ')||'none'):'';
+  $('cards').replaceChildren();
+  for(const id of r.cards||[]){
+    const card=data.cards[id], d=element('details');
+    d.append(element('summary','Proof card '+id+' · '+card.sources),element('p',card.goal),element('small','Planning prerequisites · '+(card.requires.join(', ')||'none')));
+    $('cards').append(d);
+  }
+  for(const a of $('list').querySelectorAll('a')){
+    if(a.dataset.key===r.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+  }
+  if(!isThm(r)&&$('mode').value==='proof')$('mode').value='both';
+  renderEdges();
+}
+$('download').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  const a=link('Export',url);a.download='theorems.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('mode').onchange=renderEdges;
+window.onhashchange=render;
+search();render();
+</script>
+</html>
