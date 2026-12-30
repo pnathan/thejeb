@@ -1,0 +1,43 @@
+STE.Operational.TaskData.joint.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (p : T × X) (a : A) : Prop
+'STE.Operational.TaskData.joint' does not depend on any axioms
+STE.Operational.TaskData.tasksOn.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (U : Set X) : Setoid T
+'STE.Operational.TaskData.tasksOn' does not depend on any axioms
+STE.Operational.TaskData.dataFor.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (V : Set T) : Setoid X
+'STE.Operational.TaskData.dataFor' does not depend on any axioms
+STE.Operational.TaskData.tasks_restrict.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) {U U' : Set X} (h : U' ⊆ U) :
+  STE.Operational.TaskData.tasksOn R U ≤ STE.Operational.TaskData.tasksOn R U'
+'STE.Operational.TaskData.tasks_restrict' depends on axioms: [Quot.sound]
+STE.Operational.TaskData.data_restrict.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) {V V' : Set T} (h : V' ⊆ V) :
+  STE.Operational.TaskData.dataFor R V ≤ STE.Operational.TaskData.dataFor R V'
+'STE.Operational.TaskData.data_restrict' depends on axioms: [Quot.sound]
+STE.Operational.TaskData.task_order.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (s t : T) (U : Set X) :
+  (∀ x ∈ U, ∀ (a : A), R s x a → R t x a) ↔ ∀ W ⊆ U, STE.Operational.answers (R s) W ⊆ STE.Operational.answers (R t) W
+'STE.Operational.TaskData.task_order' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.rectangle.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (V : Set T) (U : Set X) (a : A) :
+  a ∈ STE.Operational.answers (STE.Operational.TaskData.joint R) (V ×ˢ U) ↔ ∀ t ∈ V, a ∈ STE.Operational.answers (R t) U
+'STE.Operational.TaskData.rectangle' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.preserve_menu.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (P : Setoid (T × X)) :
+  (∀ (p : T × X),
+      STE.Operational.answers (STE.Operational.TaskData.joint R) (STE.Operational.cell P p) =
+        {a | STE.Operational.TaskData.joint R p a}) ↔
+    P ≤ Setoid.ker fun p => {a | STE.Operational.TaskData.joint R p a}
+'STE.Operational.TaskData.preserve_menu' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.evalTask (t x a : Bool) : Prop
+'STE.Operational.TaskData.evalTask' does not depend on any axioms
+STE.Operational.TaskData.matched : Set (Bool × Bool)
+'STE.Operational.TaskData.matched' does not depend on any axioms
+STE.Operational.TaskData.correlation_matters :
+  Prod.fst '' STE.Operational.TaskData.matched = Set.univ ∧
+    Prod.snd '' STE.Operational.TaskData.matched = Set.univ ∧
+      STE.Operational.Operational (STE.Operational.TaskData.joint STE.Operational.TaskData.evalTask)
+          STE.Operational.TaskData.matched ∧
+        ¬STE.Operational.Face (STE.Operational.TaskData.joint STE.Operational.TaskData.evalTask) Set.univ
+'STE.Operational.TaskData.correlation_matters' depends on axioms: [propext, Classical.choice, Quot.sound]

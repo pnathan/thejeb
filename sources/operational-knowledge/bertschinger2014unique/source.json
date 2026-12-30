@@ -1,0 +1,27 @@
+{
+  "work": "R30",
+  "bibkey": "bertschinger2014unique",
+  "title": "Quantifying Unique Information",
+  "authors": "Nils Bertschinger and Johannes Rauh and Eckehard Olbrich and Jürgen Jost and Nihat Ay",
+  "venue": "arXiv:1311.2852v2",
+  "year": 2014,
+  "version": "v2",
+  "doi": "10.3390/e16042161",
+  "landing_url": "https://arxiv.org/abs/1311.2852v2",
+  "full_text_url": "https://arxiv.org/pdf/1311.2852v2",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "bertschinger2014unique/preprint-v2.pdf",
+  "sha256": "d9d90da2a964039588b1eed45458b02b197e6d5605964b14e0eb048ce557e0ac",
+  "pages": 25,
+  "format": "PDF",
+  "reuse": "Private working copy. No redistribution.",
+  "status": "selected passages checked, independent review pending",
+  "checked_location": "PDF 4–5, 10, Decision problems and channel comparison",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.61"
+  ],
+  "independent_review": null
+}

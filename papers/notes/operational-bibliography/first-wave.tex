@@ -166,3 +166,111 @@ required operations. Record these obligations individually before
 using any classification of cocycles. The components indexing that
 theorem belong to a category of observables. The components in R19
 belong to a bipartite support graph.
+
+Section~4.1 allows zero weights on a fixed carrier. On pp.~28--29,
+positive-event conditioning produces a law on that same carrier.
+V.01--03 check pushforward, conditioning, the pointwise action in
+equation~(42) for $\alpha=1$ and its effect on constants. To obtain
+the full cocycle claim, the next steps include measurability and
+naturality. For the converse, the proof on pp.~42--43 invokes
+Proposition~4.5.7 and transports the local scale along zigzags.
+Theorem~4.5.4 on pp.~37--38 relies on a measurable functional equation
+for the Shannon case. Its analytic input remains open in V.23--25.
+
+\paragraph{R22. \citet{hunt2023loci}, article 68, pp.~6, 9--11, 14--17.}
+The qualitative question is which worlds a reading still permits.
+An exact reading $f(x)$ leaves the fiber of $f$ at $x$ (Definition~2).
+For a provisional reading $d$, the corresponding STE feasible set is
+$K(d)=\{y:d\leq f(y)\}$. At $d=f(x)$ this is Definition~6.
+The symmetric part of the ordered kernel recovers the equality kernel
+(Proposition~4). Theorem~1 characterizes which preorders arise from
+Scott-continuous functions. Proposition~5 orders such readings by
+reverse inclusion of their knowledge sets. Section~3.9 explains why
+this order alone cannot guarantee continuous postprocessing.
+
+For STE the crucial example is Counterexample~2 (pp.~16--17).
+After $n$ events, $0$ and every $x>n$ remain possible. Only $0$
+survives the intersection. Our \texttt{R22.limit\_only} verifies
+this distinction for the action of asserting zero.
+Our additional result \texttt{R22.certify\_lub} shows that for a
+directed family of readings with a least upper bound, closed feasible
+sets at each stage and a compact set of worlds invalidating a fixed
+action suffice to certify that action at some stage if it is justified
+at the limit. These topological assumptions are ours. A uniform time
+bound, the full lattice representation and any comparison of
+cohomology theories remain open.
+
+\paragraph{R23. \citet{pawlak1982rough}, pp.~342--344 (PDF 2--4).}
+For a partition $P$, the lower approximation of $S$ collects the
+classes contained in $S$, and the upper collects those meeting it.
+Section~2.2 identifies them with interior and closure. Page~342 uses
+finite unions of classes. Our \texttt{R23} comparison uses all unions
+for arbitrary quotients, agreeing with that convention for finitely
+many classes. Write $D_a=\{x:R(x,a)\}$. A world belongs to the lower
+approximation of $D_a$ exactly when the reading justifies $a$
+throughout its cell. Hence sufficiency is coverage by these lower
+approximations (\texttt{sufficient\_iff\_cover}). In contrast, mere
+possibility of $a$ requires only upper membership.
+The existing \texttt{STE.Indisc} records agreement on a family of
+properties. The new \texttt{feasible\_exact} checks that intersections
+of those properties have empty rough boundary. This comparison concerns
+exact observations. The direction of future progress in R22 requires
+additional information.
+
+\subsection*{Operators, data and outcomes}
+
+\paragraph{R24. \citet{wille1995triadic}, PDF 2.}
+A ternary context admits three binary views. A triadic concept is a maximal box of incidences.
+Formalize the correspondence between a common action on a rectangle and a singleton action box. Maximality of boxes does not select a partition pair.
+
+\paragraph{R25a. \citet{gratus2005geometryI}, PDF 8.}
+Transposing an incidence relation exchanges its two nerves.
+Use supported pairs as objects and actions as attributes. A face records a common action. Compare with the separate graph of tasks and data before using its cohomology.
+
+\paragraph{R25b. \citet{gratus2005geometryII}, PDF 10--11.}
+Biextensional collapse identifies repeated rows and columns of a binary incidence matrix.
+For action sets take simultaneous equality across all binary action matrices. This generalization preserves whole menus. Allowing just one common action changes the equivalence test.
+
+\paragraph{R26. \citet{feizi2010network}, PDF 22--23.}
+On a sparse support two separately proper colorings can fail jointly.
+Compare the diagonal example using the menu as an output label. The one-shot test compares all occupied cells directly. Asymptotic rate claims require additional hypotheses.
+
+\paragraph{R27. \citet{basu2022hypergraph}, PDF 5--6, 10.}
+A product of encoder sets intersected with the support must admit a common reconstruction within tolerance.
+Take each valid menu to be a closed distortion ball and test each occupied rectangle. Their encoders allow overlapping sets. Example 7 already exhibits a tradeoff between the two sources.
+
+\paragraph{R28. \citet{abramsky2013databases}, PDF 5.}
+Joining projections can introduce tuples absent from the original relation.
+For two disjoint coordinates the join is their Cartesian product. An added pair can invalidate a previously justified action. Distinguish a lossy projection from failure of compatible local tables to extend.
+
+\paragraph{R29. \citet{james2017trimming}, PDF 1--4.}
+Both observations can be replaced simultaneously by their minimal sufficient statistics for predicting the other while preserving mutual information.
+Compare the kernel of each conditional law with the kernel of each admissible-action profile. Independent inputs make both predictors constant even when a controller needs both readings. The journal title begins with Information trimming.
+
+\paragraph{R30. \citet{bertschinger2014unique}, PDF 4--5, 10.}
+Expected rewards for decision problems motivate an operational comparison of channels.
+Fix a binary success payoff first. Relate perfect expected reward under positive mass to success at every supported point. A single feasibility relation cannot establish a comparison for all decision problems.
+
+\paragraph{R31. \citet{kolchinsky2018semantic}, PDF 8--10.}
+Stored semantic information minimizes retained mutual information under the specified interventions preserving viability.
+The intervention changes a law and the viability criterion concerns later dynamics. Compare with deleting distinguishable states while preserving all required actions under a fixed law. Specify both the permitted changes and the outcome.
+
+\paragraph{R32. \citet{tomar2019invariance}, PDF 5--6.}
+Each cell of a finite invariant cover has one control whose possible successors all stay in the safe set.
+This gives a direct set-valued instance of the common-action test. Their cover can overlap and the entropy measures growth over trajectories. Our single-step partition entropy lacks these dynamics.
+
+\paragraph{R33. \citet{farber2001motion}, PDF 1--2, 6.}
+Local continuous motion planners cover pairs of endpoints. A cohomological cup-length bounds the number of domains from below.
+The local choice varies continuously over a domain. Our fixed common action is a different requirement. A comparison must specify a topology, a section map and which variations are allowed.
+
+\paragraph{R34. \citet{klopotowski2004good}, PDF 1--3.}
+A good support allows every complex-valued function on it to split as a sum of coordinate functions. The loop criterion is recalled from earlier work.
+Compare a universal property of support with vanishing for a prescribed rational target. Trace the earlier paper before attributing the criterion. The PDF header says 2003 and the archive version is from 2004.
+
+\paragraph{R35. \citet{rosicka2016games}, PDF 4, 12.}
+A permutation constraint around a cycle admits a consistent assignment exactly when its composite has a fixed point. A special bipartite family reduces to chordless cycles.
+For an additive constraint transport one local value to its required partner by subtraction. Compare finite groups before extending to rational actions. General permutation consistency needs separate treatment.
+
+\paragraph{R36. \citet{raussendorf2019framework}, PDF 19, 25.}
+A relative chain and a cocycle enter the deterministic output formula. A cohomology class also controls a contextuality threshold.
+Identify the transformations of the requested output allowed in each model. The quantum symmetry and degree-two construction would need an explicit comparison to our degree-one graph obstruction.

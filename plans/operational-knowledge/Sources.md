@@ -8,6 +8,8 @@ Begin with the feasibility and information-lattice sections of `papers/papers/st
 
 ## Primary source register
 
+R01–21 belong to the original 23 work orders. R22–36 add 16 work orders. See the [prior work comparison](PriorArt.md) and [Vigneaux proof plan](Vigneaux.md).
+
 | ID | Owner | Work and retrieval starting point | Specific comparison to record |
 |---|---|---|---|
 | R01 | Sol | Combettes, *The Foundations of Set Theoretic Estimation* (1993), [DOI](https://doi.org/10.1109/5.214546), key `combettes1993`. Check `sources/combettes-1993-foundations-of-set-theoretic-estimation.pdf`. | Locate §II-C, feasibility versus fairness and ideality. Explain why a nonempty admissible set alone does not certify truth. |
@@ -31,6 +33,22 @@ Begin with the feasibility and information-lattice sections of `papers/papers/st
 | R19 | Terra | Gács & Körner, *Common information is far less than mutual information* (1973). Locate the original journal edition. | Check the finite support construction, common deterministic variable and the precise role of asymptotic coding. Compare with T64 and L83. |
 | R20 | Luna | Baudot & Bennequin, *The Homological Nature of Entropy*, [DOI](https://doi.org/10.3390/e17053253). | Locate the action of conditioning, degree-one differential, coefficient space and entropy characterization. Compare to T101 with signs and laws explicit. |
 | R21 | Terra | Vigneaux, *Information structures and their cohomology*, [arXiv lead](https://arxiv.org/abs/1709.07807). Check title, versions and published successors. | Identify the category of observations, allowed products, distributions and module action. Determine precisely which construction restricts to T94–103 and which needs another proof. |
+| R22 | Luna | Hunt, Sands & Stucki, [*Reconciling Shannon and Scott with a Lattice of Computable Information*](https://doi.org/10.1145/3571740) (2023). | [Reading note and Lean experiment](OrderedKnowledge.md). Separate ordered knowledge from continuous postprocessing. |
+| R23 | Coordinator | Pawlak, [*Rough Sets*](https://doi.org/10.1007/BF01001956) (1982). | Focused comparison of §§2.1–2.2 to STE action domains. Check the finite-union convention. |
+| R24 | Sol | [The Basic Theorem of Triadic Concept Analysis](https://doi.org/10.1007/BF01108624). | PDF 2, p. 150, Proposition 1 and preceding definitions. |
+| R25a | Terra | [A geometry of information, I: Nerves, posets and differential forms](https://doi.org/10.4230/DagSemProc.04351.6). | PDF 8, Dowker nerves. |
+| R25b | Sol | [A geometry of information, II: Sorkin models, and biextensional collapses](https://doi.org/10.4230/DagSemProc.04351.7). | PDF 10–11, Definition 6, equations 16–17. |
+| R26 | Sol | [On Network Functional Compression](https://arxiv.org/abs/1011.5496v2). | PDF 22–23, Definitions 23–24, Example 25 and Figure 12. |
+| R27 | Terra | [Hypergraph-based Source Codes for Function Computation Under Maximal Distortion](https://arxiv.org/abs/2204.02586v2). | PDF 5–6, 10, Definition 5 and Example 7. |
+| R28 | Sol | [Relational Databases and Bell’s Theorem](https://arxiv.org/abs/1208.6416v2). | PDF 5, Lossless joins. |
+| R29 | Sol | [Trimming the Independent Fat: Sufficient Statistics, Mutual Information, and Predictability from Effective Channel States](https://arxiv.org/abs/1702.01831v1). | PDF 1–4, Two-sided sufficient statistics. |
+| R30 | Sol | [Quantifying Unique Information](https://arxiv.org/abs/1311.2852v2). | PDF 4–5, 10, Decision problems and channel comparison. |
+| R31 | Sol | [Semantic information, autonomous agency, and nonequilibrium statistical physics](https://arxiv.org/abs/1806.08053v3). | PDF 8–10, Equation 10 and food-location example. |
+| R32 | Terra | [Invariance Feedback Entropy of Uncertain Control Systems](https://arxiv.org/abs/1706.05242v2). | PDF 5–6, Invariant cover and entropy. |
+| R33 | Luna | [Topological complexity of motion planning](https://arxiv.org/abs/math/0111197v1). | PDF 1–2, 6, Motion planners and Theorem 7. |
+| R34 | Luna | [Geometry of good sets in n-fold Cartesian product](https://arxiv.org/abs/math/0406571v1). | PDF 1–3, Good sets and the loop criterion, citing their reference 7. |
+| R35 | Luna | [Permutation graphs and unique games](https://arxiv.org/abs/1608.06661v1). | PDF 4, 12, Theorems 1 and 12. |
+| R36 | Luna | [Cohomological framework for contextual quantum computations](https://arxiv.org/abs/1602.04155v4). | PDF 19, 25, Theorems 4 and 8. |
 
 ## One work packet per source
 

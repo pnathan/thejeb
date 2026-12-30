@@ -1,0 +1,29 @@
+STE.Operational.R23.lower.{u_1} {X : Type u_1} (P : Setoid X) (S : Set X) : Set X
+'STE.Operational.R23.lower' does not depend on any axioms
+STE.Operational.R23.upper.{u_1} {X : Type u_1} (P : Setoid X) (S : Set X) : Set X
+'STE.Operational.R23.upper' does not depend on any axioms
+STE.Operational.R23.partitionTopology.{u_1} {X : Type u_1} (P : Setoid X) : TopologicalSpace X
+'STE.Operational.R23.partitionTopology' does not depend on any axioms
+STE.Operational.R23.lower_interior.{u_1} {X : Type u_1} (P : Setoid X) (S : Set X) :
+  STE.Operational.R23.lower P S = interior S
+'STE.Operational.R23.lower_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R23.upper_closure.{u_1} {X : Type u_1} (P : Setoid X) (S : Set X) :
+  STE.Operational.R23.upper P S = closure S
+'STE.Operational.R23.upper_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R23.refinement_iff.{u_1} {X : Type u_1} (P Q : Setoid X) :
+  P ≤ Q ↔ ∀ (S : Set X), STE.Operational.R23.lower Q S ⊆ STE.Operational.R23.lower P S
+'STE.Operational.R23.refinement_iff' does not depend on any axioms
+STE.Operational.R23.lower_action.{u_1, u_2} {X : Type u_1} {A : Type u_2} (P : Setoid X) (R : X → A → Prop) (a : A)
+  (x : X) : x ∈ STE.Operational.R23.lower P {y | R y a} ↔ a ∈ STE.Operational.answers R (STE.Operational.cell P x)
+'STE.Operational.R23.lower_action' depends on axioms: [propext, Quot.sound]
+STE.Operational.R23.sufficient_iff_cover.{u_1, u_2} {X : Type u_1} {A : Type u_2} (P : Setoid X) (R : X → A → Prop) :
+  STE.Operational.Sufficient R P ↔ ⋃ a, STE.Operational.R23.lower P {y | R y a} = Set.univ
+'STE.Operational.R23.sufficient_iff_cover' depends on axioms: [propext, Quot.sound]
+STE.Operational.R23.signature.{u_1, u_3} {X : Type u_1} {I : Type u_3} (S : I → Set X) : Setoid X
+'STE.Operational.R23.signature' does not depend on any axioms
+STE.Operational.R23.feasible_exact.{u_1, u_3} {X : Type u_1} {I : Type u_3} (S : I → Set X) (J : Set I) :
+  STE.Operational.R23.lower (STE.Operational.R23.signature S) (STE.partialFeasibilitySet S J) =
+      STE.partialFeasibilitySet S J ∧
+    STE.Operational.R23.upper (STE.Operational.R23.signature S) (STE.partialFeasibilitySet S J) =
+      STE.partialFeasibilitySet S J
+'STE.Operational.R23.feasible_exact' depends on axioms: [propext, Quot.sound]

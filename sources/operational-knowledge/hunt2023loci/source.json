@@ -1,0 +1,33 @@
+{
+  "work": "R22",
+  "bibkey": "hunt2023loci",
+  "title": "Reconciling Shannon and Scott with a Lattice of Computable Information",
+  "authors": "Sebastian Hunt, David Sands, Sandro Stucki",
+  "venue": "Proceedings of the ACM on Programming Languages, 7 (POPL), Article 68",
+  "year": 2023,
+  "doi": "10.1145/3571740",
+  "pages": 30,
+  "asset": "sources/operational-knowledge/hunt2023loci/original.pdf",
+  "private_asset": null,
+  "origin": "User upload 3571740.pdf",
+  "checked_location": "Article pp. 5–17, 19–25 and 27–28, particularly §§3.2–3.4, 3.8–3.9 and Definition 14",
+  "reuse": "Original unmodified. Copyright 2023 the authors. Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/",
+  "full_text_url": "https://dl.acm.org/doi/pdf/10.1145/3571740",
+  "landing_url": "https://doi.org/10.1145/3571740",
+  "version": "publisher",
+  "format": "PDF",
+  "sha256": "9f81d3b0657527ff55b0e71e6d757ff137aa02c337d9c29084fc354720df09b5",
+  "status": "selected passages checked, full inventory and independent review pending",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "comparison": "plans/operational-knowledge/OrderedKnowledge.md",
+  "lean_experiment": "plans/operational-knowledge/R22.lean",
+  "independent_review": null,
+  "cards": [
+    "OD.01",
+    "OD.02",
+    "OD.03",
+    "OD.04",
+    "OD.05"
+  ],
+  "lean_module": "lean/Ste/Operational/Literature/R22/OrderedKnowledge.lean"
+}

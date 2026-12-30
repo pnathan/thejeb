@@ -1,0 +1,31 @@
+{
+  "work": "R23",
+  "bibkey": "pawlak1982rough",
+  "title": "Rough Sets",
+  "authors": "Zdzisław Pawlak",
+  "venue": "International Journal of Computer & Information Sciences 11(5), 341–356",
+  "year": 1982,
+  "doi": "10.1007/BF01001956",
+  "pages": 16,
+  "asset": null,
+  "private_asset": "pawlak1982rough/original.pdf",
+  "origin": "Springer journal scan",
+  "full_text_url": "https://link.springer.com/content/pdf/10.1007/BF01001956.pdf",
+  "checked_location": "pp. 341–344, §§1–2.3. Visually checked pp. 342–344.",
+  "reuse": "Unmodified private working copy. No redistribution.",
+  "landing_url": "https://doi.org/10.1007/BF01001956",
+  "version": "publisher",
+  "format": "PDF",
+  "sha256": "493193df7fa4e0dc30d8cef4bb5b08c13d423778447aa2734b97813ab47ed1ce",
+  "status": "selected passages checked, full inventory and independent review pending",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "comparison": "plans/operational-knowledge/OrderedKnowledge.md",
+  "lean_experiment": "plans/operational-knowledge/R23.lean",
+  "independent_review": null,
+  "cards": [
+    "OD.06",
+    "OD.07",
+    "OD.08"
+  ],
+  "lean_module": "lean/Ste/Operational/Literature/R23/Approximation.lean"
+}

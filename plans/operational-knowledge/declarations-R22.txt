@@ -1,0 +1,60 @@
+STE.Operational.R22.cone.{u, w} {X : Type u} {D : Type w} [PartialOrder D] (f : X → D) (d : D) : Set X
+'STE.Operational.R22.cone' does not depend on any axioms
+STE.Operational.R22.mutual_iff.{u, w} {X : Type u} {D : Type w} [PartialOrder D] (f : X → D) (x y : X) :
+  y ∈ STE.Operational.R22.cone f (f x) ∧ x ∈ STE.Operational.R22.cone f (f y) ↔ (Setoid.ker f) x y
+'STE.Operational.R22.mutual_iff' does not depend on any axioms
+STE.Operational.R22.answers_grow.{u, v, w} {X : Type u} {A : Type v} {D : Type w} (R : X → A → Prop) [PartialOrder D]
+  (f : X → D) {d e : D} (h : d ≤ e) :
+  STE.Operational.answers R (STE.Operational.R22.cone f d) ⊆ STE.Operational.answers R (STE.Operational.R22.cone f e)
+'STE.Operational.R22.answers_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R22.exact_of_provisional.{u, v, w} {X : Type u} {A : Type v} {D : Type w} (R : X → A → Prop)
+  [PartialOrder D] (f : X → D) (h : ∀ (x : X), STE.Operational.Face R (STE.Operational.R22.cone f (f x))) :
+  STE.Operational.Sufficient R (Setoid.ker f)
+'STE.Operational.R22.exact_of_provisional' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R22.all_tasks_iff.{u, w, u_1} {X : Type u} {D : Type w} [PartialOrder D] (f : X → D) {E : Type u_1}
+  [PartialOrder E] (g : X → E) (x : X) :
+  STE.Operational.R22.cone g (g x) ⊆ STE.Operational.R22.cone f (f x) ↔
+    ∀ (T : X → Unit → Prop),
+      STE.Operational.Face T (STE.Operational.R22.cone f (f x)) →
+        STE.Operational.Face T (STE.Operational.R22.cone g (g x))
+'STE.Operational.R22.all_tasks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R22.cone_lub.{u, w, u_1} {X : Type u} {D : Type w} [PartialOrder D] (f : X → D) {ι : Type u_1}
+  (d : ι → D) {b : D} (h : IsLUB (Set.range d) b) : STE.Operational.R22.cone f b = ⋂ i, STE.Operational.R22.cone f (d i)
+'STE.Operational.R22.cone_lub' depends on axioms: [propext, Quot.sound]
+STE.Operational.R22.exact_does_not_imply_provisional :
+  STE.Operational.Sufficient (fun x a => x = a) (Setoid.ker id) ∧
+    ¬STE.Operational.Face (fun x a => x = a) (STE.Operational.R22.cone id 0)
+'STE.Operational.R22.exact_does_not_imply_provisional' depends on axioms: [propext, Quot.sound]
+STE.Operational.R22.safe_iff.{u, v} {X : Type u} {A : Type v} (R : X → A → Prop) (a : A) (K : Set X) :
+  a ∈ STE.Operational.answers R K ↔ {x | ¬R x a} ∩ K = ∅
+'STE.Operational.R22.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R22.compact_iff_finite_evidence.{u, v} {X : Type u} {A : Type v} (R : X → A → Prop) [TopologicalSpace X]
+  (a : A) :
+  IsCompact {x | ¬R x a} ↔
+    ∀ {ι : Type u} (K : ι → Set X),
+      (∀ (i : ι), IsClosed (K i)) →
+        a ∈ STE.Operational.answers R (⋂ i, K i) → ∃ s, a ∈ STE.Operational.answers R (⋂ i ∈ s, K i)
+'STE.Operational.R22.compact_iff_finite_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R22.stage_of_limit.{u, v, u_1} {X : Type u} {A : Type v} (R : X → A → Prop) [TopologicalSpace X] (a : A)
+  {ι : Type u_1} [Nonempty ι] (K : ι → Set X) (hc : IsCompact {x | ¬R x a}) (hk : ∀ (i : ι), IsClosed (K i))
+  (hd : Directed (fun x1 x2 => x1 ⊇ x2) K) (h : a ∈ STE.Operational.answers R (⋂ i, K i)) :
+  ∃ i, a ∈ STE.Operational.answers R (K i)
+'STE.Operational.R22.stage_of_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R22.operational_stage.{u, v, u_1} {X : Type u} {A : Type v} (R : X → A → Prop) [TopologicalSpace X]
+  {ι : Type u_1} [Nonempty ι] (K : ι → Set X) (hc : ∀ (b : A), IsCompact {x | ¬R x b}) (hk : ∀ (i : ι), IsClosed (K i))
+  (hd : Directed (fun x1 x2 => x1 ⊇ x2) K) (h : STE.Operational.Operational R (⋂ i, K i)) :
+  ∃ i, STE.Operational.Operational R (K i)
+'STE.Operational.R22.operational_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R22.certify_lub.{u, v, w, u_1} {X : Type u} {A : Type v} {D : Type w} (R : X → A → Prop)
+  [TopologicalSpace X] (a : A) [PartialOrder D] (f : X → D) {ι : Type u_1} [Nonempty ι] (d : ι → D)
+  (hd : Directed (fun x1 x2 => x1 ≤ x2) d) {b : D} (hb : IsLUB (Set.range d) b) (hc : IsCompact {x | ¬R x a})
+  (hk : ∀ (i : ι), IsClosed (STE.Operational.R22.cone f (d i))) :
+  a ∈ STE.Operational.answers R (STE.Operational.R22.cone f b) ↔
+    ∃ i, a ∈ STE.Operational.answers R (STE.Operational.R22.cone f (d i))
+'STE.Operational.R22.certify_lub' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R22.prefixWorlds (n : ℕ) : Set ℕ
+'STE.Operational.R22.prefixWorlds' does not depend on any axioms
+STE.Operational.R22.limit_only :
+  STE.Operational.Operational (fun x x_1 => x = 0) (⋂ n, STE.Operational.R22.prefixWorlds n) ∧
+    ∀ (n : ℕ), ¬STE.Operational.Face (fun x x_1 => x = 0) (STE.Operational.R22.prefixWorlds n)
+'STE.Operational.R22.limit_only' depends on axioms: [propext, Quot.sound]

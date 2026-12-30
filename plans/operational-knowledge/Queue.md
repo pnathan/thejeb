@@ -1,6 +1,6 @@
 # Unified proof queue and run record
 
-[Plan](README.md) · [All 391 cards](proof-queue.tsv) · [Evidence by card](checked.tsv) · [Source statements](source-claims.tsv) · [Annotated bibliography](../../annotated-bibliography.pdf)
+[Plan](README.md) · [All 498 cards](proof-queue.tsv) · [Evidence by card](checked.tsv) · [Source statements](source-claims.tsv) · [Annotated bibliography](../../annotated-bibliography.pdf)
 
 | Scope | Checked | Open | Total |
 |---|---:|---:|---:|
@@ -8,9 +8,11 @@
 | T cards | 60 | 53 | 113 |
 | L cards | 90 | 36 | 126 |
 | R02 comparisons and processes | 20 | 12 | 32 |
-| **All** | **257** | **134** | **391** |
+| Operators and data | 44 | 21 | 65 |
+| Vigneaux | 3 | 39 | 42 |
+| **All** | **304** | **194** | **498** |
 
-The [first run](Wave1.md) checked 86 original cards. This run adds 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The 23 source work orders have their own acceptance criteria. Their review remains pending.
+The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The latest run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). The 39 source work orders have their own acceptance criteria. Their review remains pending.
 
 ## What to read first
 
@@ -22,7 +24,7 @@ The [first run](Wave1.md) checked 86 original cards. This run adds 151 original 
 
 ## Dispatch
 
-The eight rows below have no outstanding card dependencies. The remaining 126 open cards each list the IDs they await. A coordinator still checks each signature and import before release. Prioritize the first two rows. Use separate files for the prefix-law and machine interfaces if working concurrently.
+22 cards have no outstanding dependencies. The other 172 open cards list the IDs they await. Start with V.04 for Sol, V.06 for Terra and OD.52 for Luna. Other ready cards are V.22, OD.45, OD.49, OD.56–62 and OD.64. See the linked plans for the new proof packets. The eight earlier ready cards remain below. Use separate files for the prefix-law and machine interfaces if working concurrently.
 
 | ID | Owner | First proof packet |
 |---|---|---|
@@ -45,12 +47,17 @@ Use Lean and Mathlib v4.32.0 from the pinned project. From the repository root r
 python3 plans/operational-knowledge/verify.py --lean
 ```
 
-The full default Lake build passed locally (2,299 jobs). The verifier reran the three reports byte for byte and checked file hashes, dependency closure, card status and the axiom lists. Without `--lean` it checks the saved reports and queue without recompilation. Existing warnings in other project modules remain. There is no remote CI result for this run.
+The full default Lake build passed locally (2,311 jobs). The verifier reran the eight reports byte for byte and checked file hashes, dependency closure, card status and the axiom lists. Without `--lean` it checks the saved reports and queue without recompilation. Existing warnings in other project modules remain. There is no remote CI result for this run.
 
 | Audit | Declarations | Output |
 |---|---:|---|
 | [First wave](Audit.lean) | 162 | [Types and axioms](declarations.txt) |
 | [Shannon readings](AuditR02.lean) | 19 | [Types and axioms](declarations-R02.txt) |
 | [Integrated additions](AuditNext.lean) | 378 | [Types and axioms](declarations-Next.txt) |
+| [Vigneaux](AuditR21.lean) | 6 | [Types and axioms](declarations-R21.txt) |
+| [Ordered knowledge](R22.lean) | 14 | [Types and axioms](declarations-R22.txt) |
+| [Rough approximations](R23.lean) | 10 | [Types and axioms](declarations-R23.txt) |
+| [Task profiles](TaskData.lean) | 11 | [Types and axioms](declarations-TaskData.txt) |
+| [Operator and data results](AuditOperators.lean) | 112 | [Types and axioms](declarations-Operators.txt) |
 
-All 559 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.
+All 712 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.

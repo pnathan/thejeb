@@ -1,0 +1,465 @@
+STE.Operational.TaskData.operatorTasks.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {Y : Type u_3} (f : T → X → Y)
+  (S : Set X) : Setoid T
+'STE.Operational.TaskData.operatorTasks' does not depend on any axioms
+STE.Operational.TaskData.operatorData.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {Y : Type u_3} (f : T → X → Y)
+  (D : Set T) : Setoid X
+'STE.Operational.TaskData.operatorData' does not depend on any axioms
+STE.Operational.TaskData.graphRelation.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {Y : Type u_3} (f : T → X → Y)
+  (t : T) (x : X) (y : Y) : Prop
+'STE.Operational.TaskData.graphRelation' does not depend on any axioms
+STE.Operational.TaskData.operatorTasks_eq_tasksOn.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  (f : T → X → Y) (S : Set X) :
+  STE.Operational.TaskData.operatorTasks f S =
+    STE.Operational.TaskData.tasksOn (STE.Operational.TaskData.graphRelation f) S
+'STE.Operational.TaskData.operatorTasks_eq_tasksOn' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.operatorData_eq_dataFor.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  (f : T → X → Y) (D : Set T) :
+  STE.Operational.TaskData.operatorData f D =
+    STE.Operational.TaskData.dataFor (STE.Operational.TaskData.graphRelation f) D
+'STE.Operational.TaskData.operatorData_eq_dataFor' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.compose.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3} {Z : Type u_4}
+  {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (ut : U × T) (x : X) : Z
+'STE.Operational.TaskData.compose' does not depend on any axioms
+STE.Operational.TaskData.post.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3} {Z : Type u_4}
+  {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (D : Set U) (t : T) (x : X) : ↑D → Z
+'STE.Operational.TaskData.post' does not depend on any axioms
+STE.Operational.TaskData.JointlySeparates.{u_3, u_4, u_5} {Y : Type u_3} {Z : Type u_4} {U : Type u_5} (g : U → Y → Z)
+  (D : Set U) : Prop
+'STE.Operational.TaskData.JointlySeparates' does not depend on any axioms
+STE.Operational.TaskData.tasks_post_le.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {Z : Type u_4} {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (D : Set U) (S : Set X) :
+  STE.Operational.TaskData.operatorTasks f S ≤
+    STE.Operational.TaskData.operatorTasks (STE.Operational.TaskData.post f g D) S
+'STE.Operational.TaskData.tasks_post_le' depends on axioms: [Quot.sound]
+STE.Operational.TaskData.data_post_le.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {Z : Type u_4} {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (D : Set U) (S : Set T) :
+  STE.Operational.TaskData.operatorData f S ≤
+    STE.Operational.TaskData.operatorData (STE.Operational.TaskData.post f g D) S
+'STE.Operational.TaskData.data_post_le' depends on axioms: [Quot.sound]
+STE.Operational.TaskData.tasks_post_eq.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {Z : Type u_4} {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (D : Set U) (S : Set X)
+  (hsep : STE.Operational.TaskData.JointlySeparates g D) :
+  STE.Operational.TaskData.operatorTasks f S =
+    STE.Operational.TaskData.operatorTasks (STE.Operational.TaskData.post f g D) S
+'STE.Operational.TaskData.tasks_post_eq' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.data_post_eq.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {Z : Type u_4} {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (D : Set U) (S : Set T)
+  (hsep : STE.Operational.TaskData.JointlySeparates g D) :
+  STE.Operational.TaskData.operatorData f S =
+    STE.Operational.TaskData.operatorData (STE.Operational.TaskData.post f g D) S
+'STE.Operational.TaskData.data_post_eq' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.jointlySeparates_of_injective.{u_3, u_4, u_5} {Y : Type u_3} {Z : Type u_4} {U : Type u_5}
+  (g : U → Y → Z) (D : Set U) {u : U} (hu : u ∈ D) (hg : Function.Injective (g u)) :
+  STE.Operational.TaskData.JointlySeparates g D
+'STE.Operational.TaskData.jointlySeparates_of_injective' does not depend on any axioms
+STE.Operational.TaskData.tasks_scope.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {Y : Type u_3} (f : T → X → Y)
+  {S S' : Set X} (h : S' ⊆ S) : STE.Operational.TaskData.operatorTasks f S ≤ STE.Operational.TaskData.operatorTasks f S'
+'STE.Operational.TaskData.tasks_scope' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.data_scope.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {Y : Type u_3} (f : T → X → Y)
+  {D D' : Set T} (h : D' ⊆ D) : STE.Operational.TaskData.operatorData f D ≤ STE.Operational.TaskData.operatorData f D'
+'STE.Operational.TaskData.data_scope' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.pre.{u_1, u_2, u_3, u_6} {T : Type u_1} {X : Type u_2} {Y : Type u_3} {W : Type u_6}
+  (f : T → X → Y) (h : W → X) (t : T) (w : W) : Y
+'STE.Operational.TaskData.pre' does not depend on any axioms
+STE.Operational.TaskData.tasks_pre_image.{u_1, u_2, u_3, u_6} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {W : Type u_6} (f : T → X → Y) (h : W → X) (S : Set W) :
+  STE.Operational.TaskData.operatorTasks (STE.Operational.TaskData.pre f h) S =
+    STE.Operational.TaskData.operatorTasks f (h '' S)
+'STE.Operational.TaskData.tasks_pre_image' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.data_pre.{u_1, u_2, u_3, u_6} {T : Type u_1} {X : Type u_2} {Y : Type u_3} {W : Type u_6}
+  (f : T → X → Y) (h : W → X) (D : Set T) :
+  STE.Operational.TaskData.operatorData (STE.Operational.TaskData.pre f h) D =
+    Setoid.comap h (STE.Operational.TaskData.operatorData f D)
+'STE.Operational.TaskData.data_pre' does not depend on any axioms
+STE.Operational.TaskData.data_compose_profile.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {Z : Type u_4} {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (D : Set U) (S : Set T) :
+  STE.Operational.TaskData.operatorData (STE.Operational.TaskData.compose f g) (D ×ˢ S) =
+    STE.Operational.TaskData.operatorData (STE.Operational.TaskData.post f g D) S
+'STE.Operational.TaskData.data_compose_profile' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.data_compose_le.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {Z : Type u_4} {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (D : Set U) (S : Set T) :
+  STE.Operational.TaskData.operatorData f S ≤
+    STE.Operational.TaskData.operatorData (STE.Operational.TaskData.compose f g) (D ×ˢ S)
+'STE.Operational.TaskData.data_compose_le' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.data_compose_eq.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {Z : Type u_4} {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (D : Set U) (S : Set T)
+  (hsep : STE.Operational.TaskData.JointlySeparates g D) :
+  STE.Operational.TaskData.operatorData f S =
+    STE.Operational.TaskData.operatorData (STE.Operational.TaskData.compose f g) (D ×ˢ S)
+'STE.Operational.TaskData.data_compose_eq' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.tasks_compose_fixed.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {Z : Type u_4} {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (u : U) (S : Set X) :
+  Setoid.comap (fun t => (u, t)) (STE.Operational.TaskData.operatorTasks (STE.Operational.TaskData.compose f g) S) =
+    STE.Operational.TaskData.operatorTasks (fun t x => g u (f t x)) S
+'STE.Operational.TaskData.tasks_compose_fixed' does not depend on any axioms
+STE.Operational.TaskData.tasks_compose_le.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {Z : Type u_4} {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (u : U) (S : Set X) :
+  STE.Operational.TaskData.operatorTasks f S ≤
+    Setoid.comap (fun t => (u, t)) (STE.Operational.TaskData.operatorTasks (STE.Operational.TaskData.compose f g) S)
+'STE.Operational.TaskData.tasks_compose_le' depends on axioms: [Quot.sound]
+STE.Operational.TaskData.tasks_compose_eq.{u_1, u_2, u_3, u_4, u_5} {T : Type u_1} {X : Type u_2} {Y : Type u_3}
+  {Z : Type u_4} {U : Type u_5} (f : T → X → Y) (g : U → Y → Z) (u : U) (S : Set X) (hg : Function.Injective (g u)) :
+  STE.Operational.TaskData.operatorTasks f S =
+    Setoid.comap (fun t => (u, t)) (STE.Operational.TaskData.operatorTasks (STE.Operational.TaskData.compose f g) S)
+'STE.Operational.TaskData.tasks_compose_eq' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.boolIdentity : Unit → (x : Bool) → Bool
+'STE.Operational.TaskData.boolIdentity' does not depend on any axioms
+STE.Operational.TaskData.boolConstant : Unit → Bool → Bool
+'STE.Operational.TaskData.boolConstant' does not depend on any axioms
+STE.Operational.TaskData.strict_postprocessing :
+  STE.Operational.TaskData.operatorData STE.Operational.TaskData.boolIdentity Set.univ <
+    STE.Operational.TaskData.operatorData
+      (STE.Operational.TaskData.compose STE.Operational.TaskData.boolIdentity STE.Operational.TaskData.boolConstant)
+      Set.univ
+'STE.Operational.TaskData.strict_postprocessing' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.jointMenuPartition.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) : Setoid (T × X)
+'STE.Operational.TaskData.jointMenuPartition' does not depend on any axioms
+STE.Operational.TaskData.canonicalMenuPartition.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) : Setoid (T × X)
+'STE.Operational.TaskData.canonicalMenuPartition' does not depend on any axioms
+STE.Operational.TaskData.canonical_preserves_menu.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (p : T × X) :
+  STE.Operational.answers (STE.Operational.TaskData.joint R)
+      (STE.Operational.cell (STE.Operational.TaskData.canonicalMenuPartition R) p) =
+    STE.Operational.TaskData.jointProfile R p
+'STE.Operational.TaskData.canonical_preserves_menu' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.canonical_refines_joint.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) :
+  STE.Operational.TaskData.canonicalMenuPartition R ≤ STE.Operational.TaskData.jointMenuPartition R
+'STE.Operational.TaskData.canonical_refines_joint' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.canonical_entropy_le.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) [Fintype T] [Fintype X] (μ : STE.Operational.Shannon.Law (T × X)) (P : Setoid T) (Q : Setoid X)
+  (h :
+    ∀ (p : T × X),
+      STE.Operational.answers (STE.Operational.TaskData.joint R) (STE.Operational.cell (P.prod Q) p) =
+        STE.Operational.TaskData.jointProfile R p) :
+  μ.H (STE.Operational.TaskData.canonicalMenuPartition R) ≤ μ.H (P.prod Q)
+'STE.Operational.TaskData.canonical_entropy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.menu_entropy_minimum.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) [Fintype T] [Fintype X] (μ : STE.Operational.Shannon.Law (T × X)) :
+  IsLeast
+    {c |
+      ∃ P Q,
+        (∀ (p : T × X),
+            STE.Operational.answers (STE.Operational.TaskData.joint R) (STE.Operational.cell (P.prod Q) p) =
+              STE.Operational.TaskData.jointProfile R p) ∧
+          c = μ.H (P.prod Q)}
+    (μ.H (STE.Operational.TaskData.canonicalMenuPartition R))
+'STE.Operational.TaskData.menu_entropy_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.joint_entropy_lower_bound.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) [Fintype T] [Fintype X] (μ : STE.Operational.Shannon.Law (T × X)) :
+  μ.H (STE.Operational.TaskData.jointMenuPartition R) ≤ μ.H (STE.Operational.TaskData.canonicalMenuPartition R)
+'STE.Operational.TaskData.joint_entropy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.menu_entropy_gap_cond.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) [Fintype T] [Fintype X] (μ : STE.Operational.Shannon.Law (T × X)) :
+  μ.H (STE.Operational.TaskData.canonicalMenuPartition R) - μ.H (STE.Operational.TaskData.jointMenuPartition R) =
+    μ.cond (STE.Operational.TaskData.jointMenuPartition R) (STE.Operational.TaskData.canonicalMenuPartition R)
+'STE.Operational.TaskData.menu_entropy_gap_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.menu_entropy_gap_rho.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) [Fintype T] [Fintype X] (μ : STE.Operational.Shannon.Law (T × X)) :
+  μ.H (STE.Operational.TaskData.canonicalMenuPartition R) - μ.H (STE.Operational.TaskData.jointMenuPartition R) =
+    μ.rho (STE.Operational.TaskData.canonicalMenuPartition R) (STE.Operational.TaskData.jointMenuPartition R)
+'STE.Operational.TaskData.menu_entropy_gap_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.menu_entropy_eq_iff.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) [Fintype T] [Fintype X] (μ : STE.Operational.Shannon.Law (T × X)) :
+  μ.H (STE.Operational.TaskData.canonicalMenuPartition R) = μ.H (STE.Operational.TaskData.jointMenuPartition R) ↔
+    STE.Operational.TaskData.canonicalMenuPartition R = STE.Operational.TaskData.jointMenuPartition R
+'STE.Operational.TaskData.menu_entropy_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.taskPolicy.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) (t : T) (f : X → A) : Prop
+'STE.Operational.TaskData.taskPolicy' does not depend on any axioms
+STE.Operational.TaskData.dataPolicy.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) (x : X) (f : T → A) : Prop
+'STE.Operational.TaskData.dataPolicy' does not depend on any axioms
+STE.Operational.TaskData.Safe.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) (P : Setoid T) (Q : Setoid X) : Prop
+'STE.Operational.TaskData.Safe' does not depend on any axioms
+STE.Operational.TaskData.safe_iff_blocks.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) [Nonempty A] (P : Setoid T) (Q : Setoid X) :
+  STE.Operational.TaskData.Safe R C P Q ↔
+    ∀ (t : T) (x : X), ∃ a, ∀ (s : T) (y : X), P t s → Q x y → (s, y) ∈ C → R s y a
+'STE.Operational.TaskData.safe_iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.task_alone.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) [Nonempty A] (P : Setoid T) :
+  STE.Operational.TaskData.Safe R C P ⊥ ↔ STE.Operational.Sufficient (STE.Operational.TaskData.taskPolicy R C) P
+'STE.Operational.TaskData.task_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.data_alone.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) [Nonempty A] (Q : Setoid X) :
+  STE.Operational.TaskData.Safe R C ⊥ Q ↔ STE.Operational.Sufficient (STE.Operational.TaskData.dataPolicy R C) Q
+'STE.Operational.TaskData.data_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.safe_refine.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) {P P' : Setoid T} {Q Q' : Setoid X} (hP : P' ≤ P) (hQ : Q' ≤ Q)
+  (h : STE.Operational.TaskData.Safe R C P Q) : STE.Operational.TaskData.Safe R C P' Q'
+'STE.Operational.TaskData.safe_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.one_sided_greatest.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) [Nonempty A] {m : Setoid T × Setoid X}
+  (hm : IsGreatest {pq | STE.Operational.TaskData.Safe R C pq.1 pq.2} m) :
+  IsGreatest {P | STE.Operational.Sufficient (STE.Operational.TaskData.taskPolicy R C) P} m.1 ∧
+    IsGreatest {Q | STE.Operational.Sufficient (STE.Operational.TaskData.dataPolicy R C) Q} m.2
+'STE.Operational.TaskData.one_sided_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.StarTest.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) : Prop
+'STE.Operational.TaskData.StarTest' does not depend on any axioms
+STE.Operational.TaskData.greatest_safe_iff.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) [Nonempty A] (hv : ∀ (t : T) (x : X), (t, x) ∈ C → ∃ a, R t x a) :
+  (∃ m, IsGreatest {pq | STE.Operational.TaskData.Safe R C pq.1 pq.2} m) ↔ STE.Operational.TaskData.StarTest R C
+'STE.Operational.TaskData.greatest_safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.Carrier.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) : Type (max 0 u_1 u_2)
+'STE.Operational.TaskIncidence.Carrier' does not depend on any axioms
+STE.Operational.TaskIncidence.taskObs.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) :
+  Setoid (STE.Operational.TaskIncidence.Carrier C)
+'STE.Operational.TaskIncidence.taskObs' does not depend on any axioms
+STE.Operational.TaskIncidence.dataObs.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) :
+  Setoid (STE.Operational.TaskIncidence.Carrier C)
+'STE.Operational.TaskIncidence.dataObs' does not depend on any axioms
+STE.Operational.TaskIncidence.realizedTasks.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) : Set T
+'STE.Operational.TaskIncidence.realizedTasks' does not depend on any axioms
+STE.Operational.TaskIncidence.realizedData.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) : Set X
+'STE.Operational.TaskIncidence.realizedData' does not depend on any axioms
+STE.Operational.TaskIncidence.joint_observation_eq_bot.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) :
+  STE.Operational.TaskIncidence.taskObs C ⊓ STE.Operational.TaskIncidence.dataObs C = ⊥
+'STE.Operational.TaskIncidence.joint_observation_eq_bot' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskIncidence.edgeCarrierEquiv.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) :
+  Quotient (STE.Operational.TaskIncidence.taskObs C ⊓ STE.Operational.TaskIncidence.dataObs C) ≃
+    STE.Operational.TaskIncidence.Carrier C
+'STE.Operational.TaskIncidence.edgeCarrierEquiv' depends on axioms: [Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.taskClassEquiv.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) :
+  Quotient (STE.Operational.TaskIncidence.taskObs C) ≃ { t // t ∈ STE.Operational.TaskIncidence.realizedTasks C }
+'STE.Operational.TaskIncidence.taskClassEquiv' depends on axioms: [Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.dataClassEquiv.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) :
+  Quotient (STE.Operational.TaskIncidence.dataObs C) ≃ { x // x ∈ STE.Operational.TaskIncidence.realizedData C }
+'STE.Operational.TaskIncidence.dataClassEquiv' depends on axioms: [Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.taskData_H0_equiv.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) :
+  (STE.Operational.Incidence.Common (STE.Operational.TaskIncidence.taskObs C)
+        (STE.Operational.TaskIncidence.dataObs C) →
+      ℚ) ≃ₗ[ℚ]
+    ↥(STE.Operational.Incidence.H0 (STE.Operational.TaskIncidence.taskObs C) (STE.Operational.TaskIncidence.dataObs C))
+'STE.Operational.TaskIncidence.taskData_H0_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.taskData_dimension_balance.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X))
+  [Fintype (STE.Operational.TaskIncidence.Carrier C)] :
+  Module.finrank ℚ
+          (STE.Operational.Incidence.H1 (STE.Operational.TaskIncidence.taskObs C)
+            (STE.Operational.TaskIncidence.dataObs C)) +
+        Nat.card { t // t ∈ STE.Operational.TaskIncidence.realizedTasks C } +
+      Nat.card { x // x ∈ STE.Operational.TaskIncidence.realizedData C } =
+    Nat.card (STE.Operational.TaskIncidence.Carrier C) +
+      Nat.card
+        (STE.Operational.Incidence.Common (STE.Operational.TaskIncidence.taskObs C)
+          (STE.Operational.TaskIncidence.dataObs C))
+'STE.Operational.TaskIncidence.taskData_dimension_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.edgeStatistic.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X))
+  (c : STE.Operational.TaskIncidence.Carrier C → ℚ) :
+  STE.Operational.Incidence.Edge (STE.Operational.TaskIncidence.taskObs C) (STE.Operational.TaskIncidence.dataObs C) → ℚ
+'STE.Operational.TaskIncidence.edgeStatistic' depends on axioms: [Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.edgeCarrierEquiv_mk.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X))
+  (p : STE.Operational.TaskIncidence.Carrier C) : (STE.Operational.TaskIncidence.edgeCarrierEquiv C) ⟦p⟧ = p
+'STE.Operational.TaskIncidence.edgeCarrierEquiv_mk' depends on axioms: [Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.taskClassEquiv_mk.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X))
+  (p : STE.Operational.TaskIncidence.Carrier C) : (STE.Operational.TaskIncidence.taskClassEquiv C) ⟦p⟧ = ⟨(↑p).1, ⋯⟩
+'STE.Operational.TaskIncidence.taskClassEquiv_mk' depends on axioms: [Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.dataClassEquiv_mk.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X))
+  (p : STE.Operational.TaskIncidence.Carrier C) : (STE.Operational.TaskIncidence.dataClassEquiv C) ⟦p⟧ = ⟨(↑p).2, ⋯⟩
+'STE.Operational.TaskIncidence.dataClassEquiv_mk' depends on axioms: [Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.rowColumnOnSupport.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X))
+  (c : STE.Operational.TaskIncidence.Carrier C → ℚ) : Prop
+'STE.Operational.TaskIncidence.rowColumnOnSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskIncidence.edge_class_zero_iff_rows_columns.{u_1, u_2} {T : Type u_1} {X : Type u_2}
+  (C : Set (T × X)) (c : STE.Operational.TaskIncidence.Carrier C → ℚ) :
+  Submodule.Quotient.mk (STE.Operational.TaskIncidence.edgeStatistic C c) = 0 ↔
+    STE.Operational.TaskIncidence.rowColumnOnSupport C c
+'STE.Operational.TaskIncidence.edge_class_zero_iff_rows_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+STE.Operational.TaskData.target.{u_1, u_2} {T : Type u_1} {X : Type u_2} (c : T → X → ℚ) (t : T) (x : X) (a : ℚ) : Prop
+'STE.Operational.TaskData.target' does not depend on any axioms
+STE.Operational.TaskData.LocalSum.{u_1, u_2} {T : Type u_1} {X : Type u_2} (c : T → X → ℚ) (P : Setoid T)
+  (Q : Setoid X) : Prop
+'STE.Operational.TaskData.LocalSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.fullTable.{u_3, u_4} (T : Type u_3) (X : Type u_4) : Set (T × X)
+'STE.Operational.TaskData.fullTable' does not depend on any axioms
+STE.Operational.TaskData.ZeroTargetClass.{u_1, u_2} {T : Type u_1} {X : Type u_2} (c : T → X → ℚ) : Prop
+'STE.Operational.TaskData.ZeroTargetClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.zero_target_iff.{u_1, u_2} {T : Type u_1} {X : Type u_2} (c : T → X → ℚ) [Nonempty T]
+  [Nonempty X] : STE.Operational.TaskData.ZeroTargetClass c ↔ ∃ u v, ∀ (t : T) (x : X), c t x = u t + v x
+'STE.Operational.TaskData.zero_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.local_sum_iff.{u_1, u_2} {T : Type u_1} {X : Type u_2} (c : T → X → ℚ) [Nonempty T]
+  [Nonempty X] (P : Setoid T) (Q : Setoid X) :
+  STE.Operational.TaskData.LocalSum c P Q ↔
+    STE.Operational.TaskData.ZeroTargetClass c ∧
+      ∀ (p : T × X),
+        STE.Operational.answers (STE.Operational.TaskData.joint (STE.Operational.TaskData.target c))
+            (STE.Operational.cell (P.prod Q) p) =
+          STE.Operational.TaskData.jointProfile (STE.Operational.TaskData.target c) p
+'STE.Operational.TaskData.local_sum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.local_cost_iff.{u_1, u_2} {T : Type u_1} {X : Type u_2} (c : T → X → ℚ) [Nonempty T]
+  [Nonempty X] [Fintype T] [Fintype X] (μ : STE.Operational.Shannon.Law (T × X)) (b : ℝ) :
+  (∃ P Q, STE.Operational.TaskData.LocalSum c P Q ∧ μ.H (P.prod Q) ≤ b) ↔
+    STE.Operational.TaskData.ZeroTargetClass c ∧
+      μ.H (STE.Operational.TaskData.canonicalMenuPartition (STE.Operational.TaskData.target c)) ≤ b
+'STE.Operational.TaskData.local_cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.countBits (t x : Bool) : ℚ
+'STE.Operational.TaskData.countBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.relabelBits (t x : Bool) : ℚ
+'STE.Operational.TaskData.relabelBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.same_information_different_outcomes :
+  STE.Operational.TaskData.jointMenuPartition (STE.Operational.TaskData.target STE.Operational.TaskData.countBits) =
+      STE.Operational.TaskData.jointMenuPartition
+        (STE.Operational.TaskData.target STE.Operational.TaskData.relabelBits) ∧
+    STE.Operational.TaskData.ZeroTargetClass STE.Operational.TaskData.countBits ∧
+      ¬STE.Operational.TaskData.ZeroTargetClass STE.Operational.TaskData.relabelBits
+'STE.Operational.TaskData.same_information_different_outcomes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+STE.Operational.TaskData.taskSlice.{u_1, u_2} {T : Type u_1} {X : Type u_2} (J : Setoid (T × X)) : Setoid T
+'STE.Operational.TaskData.taskSlice' does not depend on any axioms
+STE.Operational.TaskData.dataSlice.{u_1, u_2} {T : Type u_1} {X : Type u_2} (J : Setoid (T × X)) : Setoid X
+'STE.Operational.TaskData.dataSlice' does not depend on any axioms
+STE.Operational.TaskData.prod_le_joint_iff.{u_1, u_2} {T : Type u_1} {X : Type u_2} (P : Setoid T) (Q : Setoid X)
+  (J : Setoid (T × X)) :
+  P.prod Q ≤ J ↔ P ≤ STE.Operational.TaskData.taskSlice J ∧ Q ≤ STE.Operational.TaskData.dataSlice J
+'STE.Operational.TaskData.prod_le_joint_iff' does not depend on any axioms
+STE.Operational.TaskData.greatest_refining_pair.{u_1, u_2} {T : Type u_1} {X : Type u_2} (J : Setoid (T × X)) :
+  IsGreatest {pq | pq.1.prod pq.2 ≤ J} (STE.Operational.TaskData.taskSlice J, STE.Operational.TaskData.dataSlice J)
+'STE.Operational.TaskData.greatest_refining_pair' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.prod_mono.{u_1, u_2} {T : Type u_1} {X : Type u_2} {P P' : Setoid T} {Q Q' : Setoid X}
+  (hP : P ≤ P') (hQ : Q ≤ Q') : P.prod Q ≤ P'.prod Q'
+'STE.Operational.TaskData.prod_mono' does not depend on any axioms
+STE.Operational.TaskData.prod_le_prod_iff.{u_1, u_2} {T : Type u_1} {X : Type u_2} [Nonempty T] [Nonempty X]
+  (P P' : Setoid T) (Q Q' : Setoid X) : P.prod Q ≤ P'.prod Q' ↔ P ≤ P' ∧ Q ≤ Q'
+'STE.Operational.TaskData.prod_le_prod_iff' does not depend on any axioms
+STE.Operational.TaskData.productEmbedding.{u_1, u_2} {T : Type u_1} {X : Type u_2} [Nonempty T] [Nonempty X] :
+  Setoid T × Setoid X ↪o Setoid (T × X)
+'STE.Operational.TaskData.productEmbedding' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.prod_inf.{u_1, u_2} {T : Type u_1} {X : Type u_2} (P P' : Setoid T) (Q Q' : Setoid X) :
+  (P ⊓ P').prod (Q ⊓ Q') = P.prod Q ⊓ P'.prod Q'
+'STE.Operational.TaskData.prod_inf' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.prod_sup.{u_1, u_2} {T : Type u_1} {X : Type u_2} (P P' : Setoid T) (Q Q' : Setoid X) :
+  (P ⊔ P').prod (Q ⊔ Q') = P.prod Q ⊔ P'.prod Q'
+'STE.Operational.TaskData.prod_sup' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.product_observation.{u_1, u_2} {T : Type u_1} {X : Type u_2} (P : Setoid T) (Q : Setoid X) :
+  (Setoid.ker fun p => (⟦p.1⟧, ⟦p.2⟧)) = P.prod Q
+'STE.Operational.TaskData.product_observation' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.jointProfile.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (p : T × X) : Set A
+'STE.Operational.TaskData.jointProfile' does not depend on any axioms
+STE.Operational.TaskData.taskSlice_jointProfile.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) :
+  STE.Operational.TaskData.taskSlice (Setoid.ker (STE.Operational.TaskData.jointProfile R)) =
+    STE.Operational.TaskData.tasksOn R Set.univ
+'STE.Operational.TaskData.taskSlice_jointProfile' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.dataSlice_jointProfile.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) :
+  STE.Operational.TaskData.dataSlice (Setoid.ker (STE.Operational.TaskData.jointProfile R)) =
+    STE.Operational.TaskData.dataFor R Set.univ
+'STE.Operational.TaskData.dataSlice_jointProfile' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.preserve_product_menu.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (P : Setoid T) (Q : Setoid X) :
+  (∀ (p : T × X),
+      STE.Operational.answers (STE.Operational.TaskData.joint R) (STE.Operational.cell (P.prod Q) p) =
+        STE.Operational.TaskData.jointProfile R p) ↔
+    P ≤ STE.Operational.TaskData.tasksOn R Set.univ ∧ Q ≤ STE.Operational.TaskData.dataFor R Set.univ
+'STE.Operational.TaskData.preserve_product_menu' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.coarsest_preserving_pair.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) :
+  IsGreatest
+    {pq |
+      ∀ (p : T × X),
+        STE.Operational.answers (STE.Operational.TaskData.joint R) (STE.Operational.cell (pq.1.prod pq.2) p) =
+          STE.Operational.TaskData.jointProfile R p}
+    (STE.Operational.TaskData.tasksOn R Set.univ, STE.Operational.TaskData.dataFor R Set.univ)
+'STE.Operational.TaskData.coarsest_preserving_pair' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.menu.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (p : T × X) : Set A
+'STE.Operational.TaskData.menu' does not depend on any axioms
+STE.Operational.TaskData.supported.{u_1, u_2} {T : Type u_1} {X : Type u_2} (C : Set (T × X)) (P : Setoid T)
+  (Q : Setoid X) : Setoid ↑C
+'STE.Operational.TaskData.supported' does not depend on any axioms
+STE.Operational.TaskData.Preserves.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) (P : Setoid T) (Q : Setoid X) : Prop
+'STE.Operational.TaskData.Preserves' does not depend on any axioms
+STE.Operational.TaskData.Separates.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) (P : Setoid T) (Q : Setoid X) : Prop
+'STE.Operational.TaskData.Separates' does not depend on any axioms
+STE.Operational.TaskData.preserves_iff_separates.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) (P : Setoid T) (Q : Setoid X) :
+  STE.Operational.TaskData.Preserves R C P Q ↔ STE.Operational.TaskData.Separates R C P Q
+'STE.Operational.TaskData.preserves_iff_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.task_necessary.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) {P : Setoid T} {Q : Setoid X}
+  (h : STE.Operational.TaskData.Preserves R C P Q) {s t : T} {x : X} (hs : (s, x) ∈ C) (ht : (t, x) ∈ C)
+  (hne : STE.Operational.TaskData.menu R (s, x) ≠ STE.Operational.TaskData.menu R (t, x)) : ¬P s t
+'STE.Operational.TaskData.task_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.data_necessary.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) {P : Setoid T} {Q : Setoid X}
+  (h : STE.Operational.TaskData.Preserves R C P Q) {x y : X} {t : T} (hx : (t, x) ∈ C) (hy : (t, y) ∈ C)
+  (hne : STE.Operational.TaskData.menu R (t, x) ≠ STE.Operational.TaskData.menu R (t, y)) : ¬Q x y
+'STE.Operational.TaskData.data_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.taskSup.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) : Setoid T
+'STE.Operational.TaskData.taskSup' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.dataSup.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) : Setoid X
+'STE.Operational.TaskData.dataSup' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.greatest_iff.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) :
+  (∃ P Q,
+      STE.Operational.TaskData.Preserves R C P Q ∧
+        ∀ (P' : Setoid T) (Q' : Setoid X), STE.Operational.TaskData.Preserves R C P' Q' → P' ≤ P ∧ Q' ≤ Q) ↔
+    STE.Operational.TaskData.Preserves R C (STE.Operational.TaskData.taskSup R C) (STE.Operational.TaskData.dataSup R C)
+'STE.Operational.TaskData.greatest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.diagonalAnswer (t : Bool) : Bool → (a : Bool) → Prop
+'STE.Operational.TaskData.diagonalAnswer' does not depend on any axioms
+STE.Operational.TaskData.diagonalSupport : Set (Bool × Bool)
+'STE.Operational.TaskData.diagonalSupport' does not depend on any axioms
+STE.Operational.TaskData.diagonal_deterministic (t x : Bool) : ∃! a, STE.Operational.TaskData.diagonalAnswer t x a
+'STE.Operational.TaskData.diagonal_deterministic' does not depend on any axioms
+STE.Operational.TaskData.diagonal_task_forgotten :
+  STE.Operational.TaskData.Preserves STE.Operational.TaskData.diagonalAnswer STE.Operational.TaskData.diagonalSupport ⊤
+    ⊥
+'STE.Operational.TaskData.diagonal_task_forgotten' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.diagonal_data_forgotten :
+  STE.Operational.TaskData.Preserves STE.Operational.TaskData.diagonalAnswer STE.Operational.TaskData.diagonalSupport ⊥
+    ⊤
+'STE.Operational.TaskData.diagonal_data_forgotten' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.diagonal_both_forgotten_fails :
+  ¬STE.Operational.TaskData.Preserves STE.Operational.TaskData.diagonalAnswer STE.Operational.TaskData.diagonalSupport ⊤
+      ⊤
+'STE.Operational.TaskData.diagonal_both_forgotten_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.diagonal_no_greatest :
+  ¬∃ P Q,
+      STE.Operational.TaskData.Preserves STE.Operational.TaskData.diagonalAnswer
+          STE.Operational.TaskData.diagonalSupport P Q ∧
+        ∀ (P' Q' : Setoid Bool),
+          STE.Operational.TaskData.Preserves STE.Operational.TaskData.diagonalAnswer
+              STE.Operational.TaskData.diagonalSupport P' Q' →
+            P' ≤ P ∧ Q' ≤ Q
+'STE.Operational.TaskData.diagonal_no_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.HasCoarsest.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3} (R : T → X → A → Prop)
+  (C : Set (T × X)) : Prop
+'STE.Operational.TaskData.HasCoarsest' does not depend on any axioms
+STE.Operational.TaskData.neighborhoodPairs.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) (t : T) (x : X) : Set (T × X)
+'STE.Operational.TaskData.neighborhoodPairs' does not depend on any axioms
+STE.Operational.TaskData.star_iff_faces.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) :
+  STE.Operational.TaskData.StarTest R C ↔
+    ∀ (t : T) (x : X),
+      STE.Operational.Face (STE.Operational.TaskData.joint R) (STE.Operational.TaskData.neighborhoodPairs R C t x)
+'STE.Operational.TaskData.star_iff_faces' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.retain_pairs.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) {E : Set (T × X)} (he : E ⊆ C) (t : T) (x : X) :
+  E ∩ STE.Operational.TaskData.neighborhoodPairs R C t x ⊆ STE.Operational.TaskData.neighborhoodPairs R E t x
+'STE.Operational.TaskData.retain_pairs' depends on axioms: [propext, Quot.sound]
+STE.Operational.TaskData.finite_nonface.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) [TopologicalSpace A] [CompactSpace A]
+  (hcl : ∀ p ∈ C, IsClosed (STE.Operational.TaskData.menu R p))
+  (hn : ¬STE.Operational.Face (STE.Operational.TaskData.joint R) C) :
+  ∃ D ⊆ C, D.Finite ∧ ¬STE.Operational.Face (STE.Operational.TaskData.joint R) D
+'STE.Operational.TaskData.finite_nonface' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.finite_obstruction.{u_1, u_2, u_3} {T : Type u_1} {X : Type u_2} {A : Type u_3}
+  (R : T → X → A → Prop) (C : Set (T × X)) [Nonempty A] [TopologicalSpace A] [CompactSpace A]
+  (hv : ∀ (t : T) (x : X), (t, x) ∈ C → ∃ a, R t x a) (hcl : ∀ p ∈ C, IsClosed (STE.Operational.TaskData.menu R p)) :
+  ¬STE.Operational.TaskData.HasCoarsest R C ↔
+    ∃ D ⊆ C, D.Finite ∧ ∀ (E : Set (T × X)), D ⊆ E → E ⊆ C → ¬STE.Operational.TaskData.HasCoarsest R E
+'STE.Operational.TaskData.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

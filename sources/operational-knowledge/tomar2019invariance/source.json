@@ -1,0 +1,29 @@
+{
+  "work": "R32",
+  "bibkey": "tomar2019invariance",
+  "title": "Invariance Feedback Entropy of Uncertain Control Systems",
+  "authors": "Mahendra Singh Tomar and Matthias Rungger and Majid Zamani",
+  "venue": "arXiv:1706.05242v2",
+  "year": 2019,
+  "version": "v2",
+  "doi": "10.1109/TAC.2020.3038702",
+  "landing_url": "https://arxiv.org/abs/1706.05242v2",
+  "full_text_url": "https://arxiv.org/pdf/1706.05242v2",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "tomar2019invariance/preprint-v2.pdf",
+  "sha256": "3e60ac22b48e7aaf175369a986d6218fabc5378a1a22fd320cb38a42fc69b01b",
+  "pages": 29,
+  "format": "PDF",
+  "reuse": "Private working copy. No redistribution.",
+  "status": "selected passages checked, independent review pending",
+  "checked_location": "PDF 5–6, Invariant cover and entropy",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.49",
+    "OD.50",
+    "OD.51"
+  ],
+  "independent_review": null
+}

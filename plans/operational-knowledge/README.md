@@ -1,10 +1,18 @@
 # STE, Shannon’s information lattice and cohomology
 
-**257 of 391 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
+**304 of 498 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
 
-This is the working plan for STE, the information lattice and cohomology. The 359 original IDs and 32 Shannon tasks share one dependency graph. The 23 literature work orders track reading and translation separately. The current evidence covers finite models, examples and selected comparisons. Independent review and the process model remain open. Manuscript drafting is blocked.
+[Vigneaux · Shannon entropy as a class](Vigneaux.md) · [Operators, data and outcomes](OperatorData.md) · [Prior work and novelty](PriorArt.md)
+
+[Discussion transcript](Discussion.md) · The high-water mark, local sufficiency, global mismatch and compactness.
+
+[Ordered knowledge and rough sets](OrderedKnowledge.md) · R22–23 and the checked OD.01–08 comparisons.
+
+This is the working plan for STE, the information lattice and cohomology. The 359 original IDs, 32 Shannon tasks, 65 operator and data tasks and 42 Vigneaux tasks share one dependency graph. The 39 literature work orders track reading and translation separately. The current evidence covers finite models, examples and selected comparisons. Independent review and the process model remain open. Manuscript drafting is blocked.
 
 **What is the cohomology of information?** Start with a feasible set of worlds, restrict them to two observable scopes and form their information partitions. Can we recover the common information, the defect of the lattice inequality and an obstruction to conditional independence from one explicit complex? How do they change as we relax noisy evidence? A separate operational test asks when a local answer or fooling certificate remains valid even though no global choice works.
+
+**Which distinctions do the task and data need to retain for a prescribed outcome?** Let STE restrict their joint possibilities. Compare separate Shannon readings by refinement, then require either preservation of all options, one safe action per cell, or an implementation by local actions. OD.43 gives an exact entropy budget test for a full table with additive rational actions. OD.44 exhibits a reversible recoding that preserves the information partition but destroys that implementation. V.01–42 test the separate role of entropy as a conditioning cocycle. No equivalence of the two complexes is assumed.
 
 ## From Shannon to the current Lean results
 
@@ -15,17 +23,20 @@ This is the working plan for STE, the information lattice and cohomology. The 35
 | Identify cohomology | L79–93, L105–119 | Common statistics, additive separation, cycle rank and the weighted equality test are checked. See [Synthesis](../../lean/Ste/Operational/Synthesis.lean). |
 | Change observations or evidence | T70–93, L94–104, S105–111 | A functor to rational vector spaces, the four controls below and a noise transition are checked. |
 | Test the time model | R02.15–20 | A repeated bit exposes a separation issue. Deadline histories distinguish instantaneous recovery from shift invertibility. |
+| Price a structured outcome | OD.01–44 | The menu lattice, sparse-support controls, finite witnesses and additive budget criterion are checked. |
+| Compare to established results | OD.45–65 | Test predictive compression, invariant control, quotient graphs and recoding. |
+| Mechanize Vigneaux | V.01–42 | V.01–03 checked. Next prove functoriality, build the information structure and reduce the binary equation. |
 | Extend to processes | R02.21–32 | Start with prefix laws and machine composition. Check the model before claiming a metric on processes or its lattice operations. |
 
 The finite answer to the organizing question has two parts. In the incidence complex, H⁰ records statistics shared by the readings. H¹ measures joint statistics up to additive contributions from the individual readings. Its dimension counts independent cycles. With probabilities, a **specific class** in real H¹ and a **separate support test** together characterize equality in the entropy inequality. Equivalence to a published information-cohomology theory or a sheaf cohomology comparison still needs its own formal proof.
 
 | Work list | Scope | Next task | Further responsibilities |
 |---|---:|---|---|
-| [Sol](Sol.md) | 120 original cards | R02.21, prefix laws | Sections, entropy, policies, noise, weighted examples |
-| [Terra](Terra.md) | 113 original cards | R02.22, machine runs | Incidence, observation maps, conditioning, conflicts, Dowker complexes |
-| [Luna](Luna.md) | 126 original cards | L72, then R02.27 when released | Cohomology, functoriality, weighted class and action sheaf |
+| [Sol](Sol.md) | 120 original cards | V.04 and OD.45 | Sections, entropy, policies, noise, weighted examples |
+| [Terra](Terra.md) | 113 original cards | V.06 and OD.49 | Incidence, observation maps, conditioning, conflicts, Dowker complexes |
+| [Luna](Luna.md) | 126 original cards | OD.52 and OD.64 | Cohomology, functoriality, weighted class and action sheaf |
 | [Shannon comparison](R02.md) | 32 added cards | R02.21–32 | Process assumptions, independence, timing and separation |
-| [Primary sources](Sources.md) | 21 groups | Acquire originals and annotate | [23 starting work orders](source-proofs.tsv) with independent review |
+| [Primary sources](Sources.md) | R01–36 | Acquire originals and annotate | [39 work orders](source-proofs.tsv) with independent review |
 | [Source mechanization](Mechanization.md) | Expands by edition | Inventory before claiming coverage | [Per-statement ledger](source-claims.tsv) and proof packets up to full papers |
 
 The [original dispatch table](obligations.tsv) preserves 334 proof cards, four seed checks and 21 extensions. For new work use the [merged queue](proof-queue.tsv). The two extension modules, Comparison and Persistence, are required for their stronger Dowker, reconstruction and comparison claims. Stop at an audited library and bibliography.

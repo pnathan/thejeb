@@ -1,0 +1,29 @@
+{
+  "work": "R24",
+  "bibkey": "wille1995triadic",
+  "title": "The Basic Theorem of Triadic Concept Analysis",
+  "authors": "Rudolf Wille",
+  "venue": "Order 12, 149–158",
+  "year": 1995,
+  "version": "publisher",
+  "doi": "10.1007/BF01108624",
+  "landing_url": "https://doi.org/10.1007/BF01108624",
+  "full_text_url": "https://link.springer.com/content/pdf/10.1007/BF01108624.pdf",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "wille1995triadic/original.pdf",
+  "sha256": "d2b0093e0bea478eca5cb24168d160c9e18050f9cb4ea9b1de53e0c45725d9cd",
+  "pages": 10,
+  "format": "PDF",
+  "reuse": "Private working copy. No redistribution.",
+  "status": "selected passages checked, independent review pending",
+  "checked_location": "PDF 2, p. 150, Proposition 1 and preceding definitions",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.09",
+    "OD.10",
+    "OD.59"
+  ],
+  "independent_review": null
+}

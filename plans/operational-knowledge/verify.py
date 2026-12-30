@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -23,8 +24,8 @@ def audits(run):
     reports = {}
     if run:
         subprocess.run(["lake", "build"], cwd=ROOT / "lean", check=True)
-    for suffix in ("", "R02", "Next"):
-        source = HERE / f"Audit{suffix}.lean"
+    for suffix in ("", "R02", "Next", "R21", "R22", "R23", "TaskData", "Operators"):
+        source = HERE / (f"{suffix}.lean" if suffix in {"R22", "R23", "TaskData"} else f"Audit{suffix}.lean")
         output = HERE / ("declarations" + ("-" if suffix else "") + suffix + ".txt")
         text = output.read_text()
         if run:
@@ -42,7 +43,7 @@ def audits(run):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lean", action="store_true", help="Rebuild and reproduce all three reports")
+    parser.add_argument("--lean", action="store_true", help="Rebuild and reproduce all reports")
     opts = parser.parse_args()
     reports = audits(opts.lean)
     fixed, queue, checked = map(table, ("obligations.tsv", "proof-queue.tsv", "checked.tsv"))
@@ -54,7 +55,7 @@ def main():
             assert row["original_dependencies"] == fixed[i]["dependencies"], i
             assert all(row[k] == v for k, v in fixed[i].items() if k != "dependencies"), i
         else:
-            assert i.startswith("R02.") and set(row["sources"].split()) <= claims.keys(), i
+            assert i.startswith(("R02.", "OD.", "V.")) and set(row["sources"].split()) <= claims.keys(), i
         deps[i] = set(row["dependencies"].split()) - {"-"}
         assert deps[i] <= queue.keys(), i
         missing = deps[i] - checked.keys()
@@ -71,6 +72,23 @@ def main():
         assert names and set(names) <= reports.keys(), i
         observed = set().union(*(reports[n] for n in names))
         assert observed == set(record["axiom_union"].split()) - {"none"}, i
+    # Each operator and Vigneaux audit entry must appear in the queue.
+    used = {n for r in checked.values() for n in r["declarations"].split()}
+    for n in reports:
+        if n.startswith(("STE.Operational.Task", "STE.Operational.R21.",
+                         "STE.Operational.R22.", "STE.Operational.R23.")):
+            assert n in used, n
+    manifests = {}
+    for path in (ROOT / "sources/operational-knowledge").glob("*/source.json"):
+        record = json.loads(path.read_text())
+        manifests[record["work"]] = record
+    for key, claim in claims.items():
+        if not key.endswith(".comparison") and not key.startswith("R21.v4."):
+            continue
+        src = manifests[claim["work"]]
+        assert src["sha256"] == claim["asset_sha256"], key
+        consumers = {i for i, r in queue.items() if key in r["sources"].split()}
+        assert consumers and consumers == set(claim["consumer_ids"].split()), key
     done = set()
     while len(done) < len(queue):
         ready = {i for i, ds in deps.items() if ds <= done} - done

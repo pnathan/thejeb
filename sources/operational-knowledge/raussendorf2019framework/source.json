@@ -1,0 +1,28 @@
+{
+  "work": "R36",
+  "bibkey": "raussendorf2019framework",
+  "title": "Cohomological framework for contextual quantum computations",
+  "authors": "Robert Raussendorf",
+  "venue": "arXiv:1602.04155v4",
+  "year": 2019,
+  "version": "v4",
+  "doi": "10.26421/QIC19.13-14-4",
+  "landing_url": "https://arxiv.org/abs/1602.04155v4",
+  "full_text_url": "https://arxiv.org/pdf/1602.04155v4",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "raussendorf2019framework/preprint-v4.pdf",
+  "sha256": "45cc9499a271ad49a052271e58c77fdcfebb5fc65fb08d0a77c9be2a5a19b068",
+  "pages": 29,
+  "format": "PDF",
+  "reuse": "Private working copy. No redistribution.",
+  "status": "selected passages checked, independent review pending",
+  "checked_location": "PDF 19, 25, Theorems 4 and 8",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.44",
+    "OD.64"
+  ],
+  "independent_review": null
+}

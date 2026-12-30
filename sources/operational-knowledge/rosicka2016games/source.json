@@ -1,0 +1,33 @@
+{
+  "work": "R35",
+  "bibkey": "rosicka2016games",
+  "title": "Permutation graphs and unique games",
+  "authors": "Monika Rosicka and Simone Severini",
+  "venue": "arXiv:1608.06661v1",
+  "year": 2016,
+  "version": "v1",
+  "doi": null,
+  "landing_url": "https://arxiv.org/abs/1608.06661v1",
+  "full_text_url": "https://arxiv.org/pdf/1608.06661v1",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "rosicka2016games/preprint-v1.pdf",
+  "sha256": "b8b9b533b476d7e8791b3daa380fd9bf331c766090acb33fd32552af5b9ec12c",
+  "pages": 13,
+  "format": "PDF",
+  "reuse": "Private working copy. No redistribution.",
+  "status": "selected passages checked, independent review pending",
+  "checked_location": "PDF 4, 12, Theorems 1 and 12",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.40",
+    "OD.42",
+    "OD.52",
+    "OD.53",
+    "OD.54",
+    "OD.55",
+    "OD.65"
+  ],
+  "independent_review": null
+}

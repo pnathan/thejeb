@@ -1,0 +1,29 @@
+{
+  "work": "R25a",
+  "bibkey": "gratus2005geometryI",
+  "title": "A geometry of information, I: Nerves, posets and differential forms",
+  "authors": "Jonathan Gratus and Timothy Porter",
+  "venue": "Dagstuhl Seminar Proceedings 04351",
+  "year": 2005,
+  "version": "publisher",
+  "doi": "10.4230/DagSemProc.04351.6",
+  "landing_url": "https://doi.org/10.4230/DagSemProc.04351.6",
+  "full_text_url": "https://drops.dagstuhl.de/storage/16dagstuhl-seminar-proceedings/dsp-vol04351/DagSemProc.04351.6/DagSemProc.04351.6.pdf",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "gratus2005geometryI/original.pdf",
+  "sha256": "3051389bec8b691c22a3feda6ff96ab86176503a724910aa179ea3413e740fc5",
+  "pages": 28,
+  "format": "PDF",
+  "reuse": "Private working copy. No redistribution.",
+  "status": "selected passages checked, independent review pending",
+  "checked_location": "PDF 8, Dowker nerves",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.35",
+    "OD.36",
+    "OD.59"
+  ],
+  "independent_review": null
+}

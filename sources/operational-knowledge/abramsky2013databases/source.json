@@ -1,0 +1,28 @@
+{
+  "work": "R28",
+  "bibkey": "abramsky2013databases",
+  "title": "Relational Databases and Bell’s Theorem",
+  "authors": "Samson Abramsky",
+  "venue": "arXiv:1208.6416v2",
+  "year": 2013,
+  "version": "v2",
+  "doi": null,
+  "landing_url": "https://arxiv.org/abs/1208.6416v2",
+  "full_text_url": "https://arxiv.org/pdf/1208.6416v2",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "abramsky2013databases/preprint-v2.pdf",
+  "sha256": "e3262cbdc30e86252ef83f0bf1c55ed2f7d96982ce1c13d8c5fc1bcb92d9a73f",
+  "pages": 19,
+  "format": "PDF",
+  "reuse": "Private working copy. No redistribution.",
+  "status": "selected passages checked, independent review pending",
+  "checked_location": "PDF 5, Lossless joins",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.12",
+    "OD.30"
+  ],
+  "independent_review": null
+}

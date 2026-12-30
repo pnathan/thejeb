@@ -1,0 +1,28 @@
+{
+  "work": "R33",
+  "bibkey": "farber2001motion",
+  "title": "Topological complexity of motion planning",
+  "authors": "Michael Farber",
+  "venue": "arXiv:math/0111197v1",
+  "year": 2001,
+  "version": "v1",
+  "doi": "10.1007/s00454-002-0760-9",
+  "landing_url": "https://arxiv.org/abs/math/0111197v1",
+  "full_text_url": "https://arxiv.org/pdf/math/0111197v1",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "farber2001motion/preprint-v1.pdf",
+  "sha256": "9b7bb25af56df71f133c48c12343af3dc2d9a398f9684422e101fc779200d90a",
+  "pages": 11,
+  "format": "PDF",
+  "reuse": "Private working copy. No redistribution.",
+  "status": "selected passages checked, independent review pending",
+  "checked_location": "PDF 1–2, 6, Motion planners and Theorem 7",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.62",
+    "OD.63"
+  ],
+  "independent_review": null
+}

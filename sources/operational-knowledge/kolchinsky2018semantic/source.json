@@ -1,0 +1,27 @@
+{
+  "work": "R31",
+  "bibkey": "kolchinsky2018semantic",
+  "title": "Semantic information, autonomous agency, and nonequilibrium statistical physics",
+  "authors": "Artemy Kolchinsky and David H. Wolpert",
+  "venue": "arXiv:1806.08053v3",
+  "year": 2018,
+  "version": "v3",
+  "doi": "10.1098/rsfs.2018.0041",
+  "landing_url": "https://arxiv.org/abs/1806.08053v3",
+  "full_text_url": "https://arxiv.org/pdf/1806.08053v3",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "kolchinsky2018semantic/preprint-v3.pdf",
+  "sha256": "8d590babb3feead54ca778a7bb4bee986afcea44f29f140135235e93336bb2ff",
+  "pages": 19,
+  "format": "PDF",
+  "reuse": "Private working copy. No redistribution.",
+  "status": "selected passages checked, independent review pending",
+  "checked_location": "PDF 8–10, Equation 10 and food-location example",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.61"
+  ],
+  "independent_review": null
+}

@@ -17,6 +17,18 @@ import Ste.Operational.CrossRatio
 import Ste.Operational.NoiseExample
 import Ste.Operational.InformationFunctor
 import Ste.Operational.WeightedExamples
+import Ste.Operational.Literature.R21.FiniteLaw
+import Ste.Operational.Literature.R22.OrderedKnowledge
+import Ste.Operational.Literature.R23.Approximation
+import Ste.Operational.TaskData
+import Ste.Operational.TaskComposition
+import Ste.Operational.TaskCost
+import Ste.Operational.TaskFrontier
+import Ste.Operational.TaskIncidence
+import Ste.Operational.TaskProduct
+import Ste.Operational.TaskSupport
+import Ste.Operational.TaskWitness
+import Ste.Operational.TaskOutcome
 
 /-!
 Feasible observations, their common information and incidence cohomology.

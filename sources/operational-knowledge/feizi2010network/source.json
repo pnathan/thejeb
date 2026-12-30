@@ -1,0 +1,31 @@
+{
+  "work": "R26",
+  "bibkey": "feizi2010network",
+  "title": "On Network Functional Compression",
+  "authors": "Soheil Feizi and Muriel Médard",
+  "venue": "arXiv:1011.5496v2",
+  "year": 2010,
+  "version": "v2",
+  "doi": "10.1109/TIT.2014.2332464",
+  "landing_url": "https://arxiv.org/abs/1011.5496v2",
+  "full_text_url": "https://arxiv.org/pdf/1011.5496v2",
+  "retrieved": "2026-12-30",
+  "asset": null,
+  "private_asset": "feizi2010network/preprint-v2.pdf",
+  "sha256": "b8f88a2958df5c6f6f681da6330ee3d7f5ba5cfffe6438a7114ee464cbd4fa09",
+  "pages": 60,
+  "format": "PDF",
+  "reuse": "Private working copy. No redistribution.",
+  "status": "selected passages checked, independent review pending",
+  "checked_location": "PDF 22–23, Definitions 23–24, Example 25 and Figure 12",
+  "checked_on": "2026-12-30",
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
+  "cards": [
+    "OD.17",
+    "OD.28",
+    "OD.29",
+    "OD.30",
+    "OD.31"
+  ],
+  "independent_review": null
+}

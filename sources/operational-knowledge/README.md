@@ -1,6 +1,6 @@
 # Primary sources for STE and information
 
-The first pass checked the title or selected pages of 14 PDFs. Each linked record gives the edition, extent, SHA-256, provenance, storage location and reading status. Four newly acquired PDFs with attribution licenses are kept here unchanged. The uploaded Shannon reprint brings the inventory to 15 PDFs. Eight copies are in the private workspace under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
+The register now holds 31 verified PDF copies. Five attribution-licensed copies are stored here unchanged. Three were already available in the project. Twenty-three are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
 
 [Working annotations](../../papers/notes/operational-bibliography/first-wave.tex) · [Source claims](../../plans/operational-knowledge/source-claims.tsv) · [Full acquisition queue](../../plans/operational-knowledge/Sources.md)
 
@@ -21,6 +21,22 @@ The first pass checked the title or selected pages of 14 PDFs. Each linked recor
 | [R19 Gács and Körner](gacs1973common/source.json) | Private, author-hosted journal scan | p. 151, communicating classes |
 | [R20 Baudot and Bennequin](baudot2015homological/source.json) | [Journal PDF](baudot2015homological/original.pdf) | Locality and degree-one equation |
 | [R21 Vigneaux](vigneaux2021structures/source.json) | Private, arXiv v4 | Equation 17 and hypotheses of Theorem 1.3.2 |
+| [R22 Hunt, Sands & Stucki](hunt2023loci/source.json) | [Uploaded ACM article](hunt2023loci/original.pdf), CC BY 4.0 | Ordered kernels and the limit example. [STE comparison](../../plans/operational-knowledge/OrderedKnowledge.md) |
+| [R23 Pawlak](pawlak1982rough/source.json) | Private, Springer scan | pp. 342–344, lower and upper approximations in the partition topology |
+| [R24 Wille](wille1995triadic/source.json) | Private, Order 12, 149–158 | PDF 2, p. 150, Proposition 1 and preceding definitions |
+| [R25a Gratus](gratus2005geometryI/source.json) | Private, Dagstuhl Seminar Proceedings 04351 | PDF 8, Dowker nerves |
+| [R25b Gratus](gratus2005geometryII/source.json) | Private, Dagstuhl Seminar Proceedings 04351 | PDF 10–11, Definition 6, equations 16–17 |
+| [R26 Feizi](feizi2010network/source.json) | Private, arXiv:1011.5496v2 | PDF 22–23, Definitions 23–24, Example 25 and Figure 12 |
+| [R27 Basu](basu2022hypergraph/source.json) | Private, arXiv:2204.02586v2 | PDF 5–6, 10, Definition 5 and Example 7 |
+| [R28 Abramsky](abramsky2013databases/source.json) | Private, arXiv:1208.6416v2 | PDF 5, Lossless joins |
+| [R29 James](james2017trimming/source.json) | Private, arXiv:1702.01831v1 | PDF 1–4, Two-sided sufficient statistics |
+| [R30 Bertschinger](bertschinger2014unique/source.json) | Private, arXiv:1311.2852v2 | PDF 4–5, 10, Decision problems and channel comparison |
+| [R31 Kolchinsky](kolchinsky2018semantic/source.json) | Private, arXiv:1806.08053v3 | PDF 8–10, Equation 10 and food-location example |
+| [R32 Tomar](tomar2019invariance/source.json) | Private, arXiv:1706.05242v2 | PDF 5–6, Invariant cover and entropy |
+| [R33 Farber](farber2001motion/source.json) | Private, arXiv:math/0111197v1 | PDF 1–2, 6, Motion planners and Theorem 7 |
+| [R34 Kłopotowski](klopotowski2004good/source.json) | Private, arXiv:math/0406571v1 | PDF 1–3, Good sets and the loop criterion, citing their reference 7 |
+| [R35 Rosicka](rosicka2016games/source.json) | Private, arXiv:1608.06661v1 | PDF 4, 12, Theorems 1 and 12 |
+| [R36 Raussendorf](raussendorf2019framework/source.json) | Private, arXiv:1602.04155v4 | PDF 19, 25, Theorems 4 and 8 |
 
 Scans were checked visually for the key passages. OCR is a discovery aid. The corrected reprint of Shannon 1948 was excluded from the scan counts. The R02 reprint and journal record have different dates and page numbers. Cite the reprint page for every passage checked here. The journal layout is still unavailable.
 

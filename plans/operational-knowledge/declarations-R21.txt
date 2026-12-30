@@ -1,0 +1,18 @@
+STE.Operational.R21.Law.{u_1} (X : Type u_1) [Fintype X] : Type u_1
+'STE.Operational.R21.Law' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.push.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (p : STE.Operational.R21.Law X) (f : X → Y) : STE.Operational.R21.Law Y
+'STE.Operational.R21.Law.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.given.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (p : STE.Operational.R21.Law X) (f : X → Y) (y : Y) (h : 0 < (p.push f).w y) : STE.Operational.R21.Law X
+'STE.Operational.R21.Law.given' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.off_fiber.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (p : STE.Operational.R21.Law X) (f : X → Y) (y : Y) (h : 0 < (p.push f).w y) {x : X} (hx : f x ≠ y) :
+  (p.given f y h).w x = 0
+'STE.Operational.R21.Law.off_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.act.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y] (f : X → Y)
+  (g : STE.Operational.R21.Law X → ℝ) (p : STE.Operational.R21.Law X) : ℝ
+'STE.Operational.R21.Law.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.act_const.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (f : X → Y) (k : ℝ) (p : STE.Operational.R21.Law X) : STE.Operational.R21.Law.act f (fun x => k) p = k
+'STE.Operational.R21.Law.act_const' depends on axioms: [propext, Classical.choice, Quot.sound]
