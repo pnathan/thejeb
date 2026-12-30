@@ -67,6 +67,18 @@ The candidate test has reward difference equal to the sign of the sum of the coo
 
 These are values of one test. They do not certify a maximum. To attack the proposed example, search for a pair of rewards whose normalized gain grows with $r$ or $m$. To refute detection, one needs a sequence of balanced models with a certified **upper** bound on the best normalized gain tending to zero. A poor choice of test is insufficient.
 
+## What a single shared threshold can already detect
+
+**Lean checked.** Fix any score $h:B\to[0,1]$. Write $U(a)=\langle p_a,h\rangle$ and $V(a)=\langle q_c,h\rangle$. Compare the score with a sure payoff $t$ in every component. The gain $G_t$ is piecewise affine with knots among the values of $U$ and $V$. Its exact trapezoidal average on $[0,1]$ is
+
+$$\frac{1}{2}\mathbb E_a[(U(a)-V(a))^2].$$
+
+The [quadrature proof](../../lean/Ste/Operational/SharedDecision/Quadrature.lean) splits at each knot and evaluates $\max(x,t)$ on the resulting intervals. The [threshold proof](../../lean/Ste/Operational/SharedDecision/Threshold.lean) uses calibration to cancel the cross term. At least one knot or endpoint attains the average or better.
+
+**Qualitative detection.** If $D>0$, some single name $b$ and some single threshold $t$ give positive gain for the task “bet on $b$ or take $t$”. Each name singles out one outcome within a component. Other copies contribute zero mass there. If every such indicator had zero prediction change, the joint and conditional product tables would agree. Thus [shared binary sufficiency](../../lean/Ste/Operational/SharedDecision/Detection.lean) is equivalent to $D=0$, equivalently full compatible support and vanishing log-mass class. No balance hypothesis is needed. The size of this witness relative to $D/\sqrt r$ remains open.
+
+[Checked statements and axioms](declarations-Thresholds.txt) · [Transpose and row span](../../lean/Ste/Operational/SharedDecision/Transpose.lean) · [Optimal gain](../../lean/Ste/Operational/SharedDecision/Binary.lean)
+
 ## Lean proof packets outside the 498-card queue
 
 | ID | Obligation | Depends on |
@@ -82,4 +94,4 @@ These are values of one test. They do not certify a maximum. To attack the propo
 | SD9 | Sum the axis bounds by orthogonality. Compare the result with the entropy lower bound, and check $D$ tends to zero with $h$. | SD8, row_pinsker |
 | SD10 | Audit the two quantified propositions separately. Revise or abandon the conjecture if a counterexample survives Lean. | SD6, SD9 |
 
-The immediate priorities are SD2 and SD7. They allow falsification attempts on the decision and information sides independently. These packets are proposed work and do not change the count of open cards.
+SD1–3 are checked in Lean. Next test the projection estimate in SD4 and the example family in SD7 independently. These packets are tracked separately from the 498 cards.

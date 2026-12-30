@@ -1,0 +1,72 @@
+STE.Operational.SharedDecision.Model.gain_le_value (M : STE.Operational.SharedDecision.Model) (f : Bool → M.B → ℝ)
+  (π : Quotient M.P → Bool) : M.gain f π ≤ M.value f
+'STE.Operational.SharedDecision.Model.gain_le_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.value_eq_max (M : STE.Operational.SharedDecision.Model) (f : Bool → M.B → ℝ) :
+  M.value f =
+    ∑ a, M.law.blockMass M.P a * max (M.fine (f false) a) (M.fine (f true) a) -
+      ∑ a, M.law.blockMass M.P a * max (M.coarse (f false) a) (M.coarse (f true) a)
+'STE.Operational.SharedDecision.Model.value_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.calibrated (M : STE.Operational.SharedDecision.Model) (h : M.B → ℝ) :
+  ∑ a, M.law.blockMass M.P a * M.coarse h a = ∑ a, M.law.blockMass M.P a * M.fine h a
+'STE.Operational.SharedDecision.Model.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.value_eq_abs (M : STE.Operational.SharedDecision.Model) (f : Bool → M.B → ℝ) :
+  M.value f =
+    (∑ a, M.law.blockMass M.P a * |M.fine (f false) a - M.fine (f true) a| -
+        ∑ a, M.law.blockMass M.P a * |M.coarse (f false) a - M.coarse (f true) a|) /
+      2
+'STE.Operational.SharedDecision.Model.value_eq_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.changeMap_apply (M : STE.Operational.SharedDecision.Model) (h : M.B → ℝ)
+  (a : Quotient M.P) : M.changeMap h a = ∑ b, h b * M.shift a b
+'STE.Operational.SharedDecision.Model.changeMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.transpose_pairing (M : STE.Operational.SharedDecision.Model) (h : M.B → ℝ)
+  (g : Quotient M.P → ℝ) : ∑ a, g a * M.changeMap h a = ∑ b, M.transpose g b * h b
+'STE.Operational.SharedDecision.Model.transpose_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.range_transpose (M : STE.Operational.SharedDecision.Model) :
+  M.transpose.range = M.directions
+'STE.Operational.SharedDecision.Model.range_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.rank_eq (M : STE.Operational.SharedDecision.Model) :
+  M.rank = Module.finrank ℝ ↥M.transpose.range
+'STE.Operational.SharedDecision.Model.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.quadrature (s : Finset ℝ) (l u : ℝ) (h : l ≤ u) :
+  ∃ A,
+    (∀ (g : ℝ → ℝ), ∃ t ∈ insert l (insert u s), t ∈ Set.Icc l u ∧ A g ≤ (u - l) * g t) ∧
+      ∀ (x : ℝ),
+        x ∈ s ∨ x ≤ l ∨ u ≤ x →
+          (A fun t => max x t) =
+            STE.Operational.SharedDecision.primitive x u - STE.Operational.SharedDecision.primitive x l
+'STE.Operational.SharedDecision.quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.cross_moment (M : STE.Operational.SharedDecision.Model) (h : M.B → ℝ) :
+  ∑ a, M.law.blockMass M.P a * (M.coarse h a * M.coarse h a) = ∑ a, M.law.blockMass M.P a * (M.coarse h a * M.fine h a)
+'STE.Operational.SharedDecision.Model.cross_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.value_task (M : STE.Operational.SharedDecision.Model) (h : M.B → ℝ) :
+  (fun t => M.value (M.task h t)) =
+    (∑ a, M.law.blockMass M.P a • fun t => max (M.fine h a) t) -
+      ∑ a, M.law.blockMass M.P a • fun t => max (M.coarse h a) t
+'STE.Operational.SharedDecision.Model.value_task' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.threshold_average (M : STE.Operational.SharedDecision.Model) (h : M.B → ℝ)
+  (hh : ∀ (b : M.B), h b ∈ Set.Icc 0 1) (A : (ℝ → ℝ) →ₗ[ℝ] ℝ)
+  (he :
+    ∀ x ∈ M.knots h,
+      (A fun t => max x t) =
+        STE.Operational.SharedDecision.primitive x 1 - STE.Operational.SharedDecision.primitive x 0) :
+  (A fun t => M.value (M.task h t)) = M.energy h / 2
+'STE.Operational.SharedDecision.Model.threshold_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.exists_threshold (M : STE.Operational.SharedDecision.Model) (h : M.B → ℝ)
+  (hh : ∀ (b : M.B), h b ∈ Set.Icc 0 1) :
+  ∃ t ∈ insert 0 (insert 1 (M.knots h)), t ∈ Set.Icc 0 1 ∧ M.energy h / 2 ≤ M.value (M.task h t)
+'STE.Operational.SharedDecision.Model.exists_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.indicator_mem (M : STE.Operational.SharedDecision.Model) (b j : M.B) :
+  M.indicator b j ∈ Set.Icc 0 1
+'STE.Operational.SharedDecision.Model.indicator_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.shift_zero_iff (M : STE.Operational.SharedDecision.Model) :
+  (∀ (a : Quotient M.P) (b : M.B), M.shift a b = 0) ↔ M.defect = 0
+'STE.Operational.SharedDecision.Model.shift_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.exists_name_test (M : STE.Operational.SharedDecision.Model) (hd : M.defect ≠ 0) :
+  ∃ b, ∃ t ∈ insert 0 (insert 1 (M.knots (M.indicator b))), t ∈ Set.Icc 0 1 ∧ 0 < M.value (M.task (M.indicator b) t)
+'STE.Operational.SharedDecision.Model.exists_name_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.sufficient_iff_defect (M : STE.Operational.SharedDecision.Model) :
+  M.sufficient ↔ M.defect = 0
+'STE.Operational.SharedDecision.Model.sufficient_iff_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.SharedDecision.Model.sufficient_iff_class (M : STE.Operational.SharedDecision.Model) :
+  M.sufficient ↔ STE.Operational.Incidence.Full M.P M.Q ∧ M.law.logClass M.P M.Q = 0
+'STE.Operational.SharedDecision.Model.sufficient_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]

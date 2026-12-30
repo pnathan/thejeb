@@ -35,7 +35,7 @@ Run `python3 plans/operational-knowledge/open_cards.py` to group the live queue.
 | OD · 15 | 9 | 6 | Prediction 4, control 3, frontier 3, translations 2, local sections 2, reward 1 |
 | V · 27 | 4 | 23 | Low degrees and entropy class 6, binary uniqueness 4, paths and rigidity 6, components and classification 5, resolutions 4, comparison 2 |
 
-The [shared decision conjecture](SharedDecision.md) and proposed SD1–10 proof packets are outside these counts. The upper bound and zero-gain control are checked. The two conjectured inequalities are open.
+The [shared decision conjecture](SharedDecision.md) and its SD1–10 proof packets are outside these counts. SD1–3 and the qualitative criterion for a shared binary test are checked. The two conjectured inequalities are open.
 
 ## Dispatch
 
@@ -82,6 +82,7 @@ The full default Lake build passed locally with the decision results and channel
 | [Local and global decisions](AuditSufficiency.lean) | 56 | [Types and axioms](declarations-Sufficiency.txt) |
 | [R51 channel comparison](AuditChannels.lean) | 31 | [Types and axioms](declarations-Channels.txt) |
 | [Shared decision bounds](AuditShared.lean) | 2 | [Types and axioms](declarations-Shared.txt) |
+| [Shared thresholds and qualitative detection](AuditThresholds.lean) | 18 | [Types and axioms](declarations-Thresholds.txt) |
 
 The [decision comparisons](DecisionSufficiency.md) add 87 declarations to the audits. They cover all finite action menus for a known coarsening, a sharp local tolerance, an expected value bound, and the limitation of binary comparisons for unrelated channels. These are supplementary results outside the original card counts.
 
@@ -91,4 +92,4 @@ The contexts audit contains 91 declarations for 17 existing cards and 51 additio
 
 The R39 audit is a separate literature comparison. It includes a policy reduction at any budget, the four-world example and a curvature test. It leaves the card counts unchanged. See the [reading note](Lazarev.md).
 
-All 1,005 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.
+All 1,023 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.
