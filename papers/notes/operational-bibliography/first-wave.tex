@@ -427,3 +427,53 @@ a density matrix from the full contextual entropy profile. They seek a
 minimizing maximal context and use binary projection tests. For Shannon's
 lattice, ask how small a family of labeled partitions determines a finite
 law or a task cost. The triangle shows why the available contexts matter.
+
+\paragraph{R47. \citet{yu2019conditionalcorrelations}, arXiv v2, §§2--3.}
+Definition~3 defines conditional maximal correlation by optimizing conditional
+Pearson correlation over square-integrable functions of $(X,U)$ and $(Y,U)$.
+Theorem~2, Eq.~(4), rewrites it as the supremum of the square root of the ratio
+of explained conditional variance to total conditional variance, using
+$\mathbb E[f(X,U)\mid Y,U]$. This makes conditional expectation the operative
+$L^2$ map. For finite discrete $X,Y$, Theorem~4 (PDF p.~6) identifies the
+conditional maximal correlation with the essential supremum over positive-mass
+$U$ strata of the second singular value of the matrix with entries
+$P(x,y\mid u)/\sqrt{P(x\mid u)P(y\mid u)}$. Theorem~5 (p.~7) says it is zero
+iff $X$ and $Y$ are conditionally independent given $U$; in finite alphabets,
+value one is equivalent to positive conditional G\'acs--K\"orner common
+information. Within each positive-mass $U$ stratum, R19 identifies that common variable
+with the connected-component label, so the value-one case can be tested by
+stratumwise support-graph connectivity. Theorem~7 (p.~8) gives max tensorization when coordinate pairs are
+conditionally independent given $U$. The classical unconditional singular-value
+result and tensorization are attributed to R\'enyi and Witsenhausen in the
+references; this preprint supplies conditional extensions and useful formulas.
+For finite Lean work, first define the centered $L^2$ space on the positive
+support of each conditioning stratum and the conditional-expectation operator.
+The zero-norm iff factorization result and finite normalized-matrix identity
+are plausible targets. The supremum/singular-value theorem and tensorization
+need a finite spectral theory interface; null strata must be excluded explicitly.
+
+R47 also defines the information-correlation function $C_\beta(X;Y)$ as the
+minimum $I(X,Y;W)$ over kernels with $\rho_m(X;Y\mid W)\leq\beta$
+(Definition~6, PDF p.~11). Proposition~1 (PDF p.~12) gives a finite auxiliary
+bound $|W|\leq|X||Y|$, monotonicity, endpoint values at Wyner and G\'acs--K\"orner
+common information, and additivity across i.i.d. pairs. This makes explicit how
+an auxiliary variable generates a reduction in residual dependence and how its
+information cost is bounded by the chosen correlation threshold.
+
+\paragraph{R48. \citet{yu2017generalizedcommon}, arXiv v3, §IV, PDF pp.~5--6,
+16--17.} The paper defines approximate common information
+$C_\beta(X;Y)=\inf I(XY;U)$ over auxiliary-variable kernels satisfying
+$\rho_m(X;Y\mid U)\leq\beta$ (Definition~8). Definition~9 introduces the
+asymptotic exact counterpart. For finite alphabets, Lemma~15 gives an auxiliary
+alphabet bound $|U|\leq |X||Y|+1$, monotonicity in $\beta$, and endpoint
+identities: $C_0$ is Wyner common information, while the left limit at $1$
+is G\'acs--K\"orner common information. The same lemma records that the common
+information vanishes once the unconditional maximal correlation is at most
+$\beta$. This is a primary construction linking a functional-analytic dependence
+measure to an information budget, though its full rate and extraction results
+in §§V--VI are asymptotic and not near-term finite Lean targets. A useful
+finite priority is to express $I(XY;U)$ using the existing entropy chain rule
+and verify its decomposition for finite auxiliary laws; then treat the
+conditional-maximal-correlation constraint as a separate operator predicate.
+The endpoint GK object is the deterministic common statistic already studied
+in R19, but it is not identical to an arbitrary supported-pair statistic.

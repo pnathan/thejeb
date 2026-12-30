@@ -1,6 +1,6 @@
 # Primary sources for STE and information
 
-The register now holds 42 verified PDF copies across 41 records. Eight attribution-licensed copies are stored here unchanged. Three were already available in the project. Thirty-one, including the R38 preprint and R43–46, are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
+The register now holds 44 verified PDF copies across 43 records. Eight attribution-licensed copies are stored here unchanged. Three were already available in the project. Thirty-three, including the R38 preprint and R43–48, are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
 
 [Working annotations](../../papers/notes/operational-bibliography/first-wave.tex) · [Source claims](../../plans/operational-knowledge/source-claims.tsv) · [Full acquisition queue](../../plans/operational-knowledge/Sources.md)
 
@@ -49,6 +49,8 @@ The [R39 reference register](../../plans/operational-knowledge/Lazarev-reference
 | [R44 Constantin 2015](constantin2015sheaf/source.json) | Private, arXiv v1 DPhil thesis | §§2.2.1–3, printed pp. 22–28 (PDF pp. 36–42); §7.2, Definition 7.2.3, printed pp. 128–129 (PDF pp. 142–143). |
 | [R45 Edward Hermann Haeusler et al.](haeusler2025horizontal/source.json) | Private, arXiv v5 | Definitions 12 and 23, PDF pp. 31–32 and 49. Theorem 21, p. 58. |
 | [R46 Constantin and Döring](constantin2012contextual/source.json) | Private, arXiv v1 | Abstract, p. 1. Reconstruction of quantum states, pp. 2–4. |
+| [R47 Yu 2019](yu2019conditionalcorrelations/source.json) | Private, arXiv v2 | Theorems 2, 4, 5 and 7, PDF pp. 3–8; Definition 6 and Propositions 1–2, PDF pp. 11–12. |
+| [R48 Yu, Li & Chen 2017](yu2017generalizedcommon/source.json) | Private, arXiv v3 | Definitions 8–9 and Lemma 15, PDF p. 16; common-information extraction results, §§V–VI. |
 
 Scans were checked visually for the key passages. OCR is a discovery aid. The corrected reprint of Shannon 1948 was excluded from the scan counts. The R02 reprint and journal record have different dates and page numbers. Cite the reprint page for every passage checked here. The journal layout is still unavailable.
 

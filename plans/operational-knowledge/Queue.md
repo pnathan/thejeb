@@ -9,10 +9,10 @@
 | L cards | 90 | 36 | 126 |
 | R02 comparisons and processes | 23 | 9 | 32 |
 | Operators and data | 50 | 15 | 65 |
-| Vigneaux | 13 | 29 | 42 |
-| **All** | **323** | **175** | **498** |
+| Vigneaux | 15 | 27 | 42 |
+| **All** | **325** | **173** | **498** |
 
-The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The previous run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). A later run added 17 cards across R02.21–23, OD.52–55, OD.64–65, V.04–09 and V.17–18. V.10–11 now cover action composition and pullbacks. A [separate comparison](Reading43.md) treats action costs, extension counts and empirical models. The 49 source work orders have their own acceptance criteria. Their review remains pending.
+The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The previous run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). A later run added 17 cards across R02.21–23, OD.52–55, OD.64–65, V.04–09 and V.17–18. V.10–13 cover action composition, pullbacks and measurability. A [separate comparison](Reading43.md) treats action costs, extension counts and empirical models. The 49 source work orders have their own acceptance criteria. Their review remains pending.
 
 ## What to read first
 
@@ -24,13 +24,13 @@ The [first run](Wave1.md) checked 86 original cards. The second run added 151 or
 
 ## Dispatch
 
-22 cards are ready. The other 153 open cards list their missing dependencies. The new priorities are below. Also available are R02.31, OD.45, OD.49, OD.56–62, V.22, V.26 and V.37.
+22 cards are ready. The other 151 open cards list their missing dependencies. The new priorities are below. Also available are R02.31, OD.45, OD.49, OD.56–62, V.22, V.26 and V.37.
 
 | ID | Owner | First proof packet |
 |---|---|---|
 | R02.24 | Terra | Define exact, almost-sure and bounded-delay recovery for initialized machines. State the coupling explicitly. |
 | R02.25 | Sol | Add stationarity before deriving entropy-rate convergence from block subadditivity. |
-| V.12 | Terra | Prove coordinate measurability on the positive-event branch and separate the zero branch. |
+| V.14 | Luna | Define natural measurable cochains through degree two. |
 | L72 | Luna | Split mass on a nonempty vertex support with a delta function. Compare with the checked normalized-lift obstruction. |
 | L52 | Luna | Define the cone operator on a full simplex and handle a repeated least vertex. |
 | T11 | Terra | Define feasible rectangle actions and prove the membership criterion. |
@@ -62,10 +62,10 @@ The full default Lake build passed locally with the new action laws. The verifie
 | [Operator and data results](AuditOperators.lean) | 112 | [Types and axioms](declarations-Operators.txt) |
 | [Evidence and action](AuditR39.lean) | 20 | [Types and axioms](declarations-R39.txt) |
 | [Contexts, processes and action costs](AuditContexts.lean) | 142 | [Types and axioms](declarations-Contexts.txt) |
-| [Conditioning actions](AuditOperators2.lean) | 12 | [Types and axioms](declarations-Operators2.txt) |
+| [Conditioning actions](AuditOperators2.lean) | 26 | [Types and axioms](declarations-Operators2.txt) |
 
 The contexts audit contains 91 declarations for 17 existing cards and 51 additional definitions and results, including the section-count bounds, conditional policy cost, parity example and unchanged joint entropy. The 51 are supplemental and do not inflate the card count.
 
 The R39 audit is a separate literature comparison. It includes a policy reduction at any budget, the four-world example and a curvature test. It leaves the card counts unchanged. See the [reading note](Lazarev.md).
 
-All 886 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.
+All 900 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.

@@ -52,3 +52,47 @@ STE.Operational.R21.Adapted.action_pull.{u, v} {O : Type u} [PartialOrder O] {I 
   (Q : STE.Operational.R21.Adapted I) {a b c : O} (hab : a ≤ b) (hbc : b ≤ c) (k : ↑(Q.laws b) → ℝ) (p : ↑(Q.laws a)) :
   Q.action ⋯ (fun q => k (Q.marginal hab q)) p = Q.action hbc k (Q.marginal hab p)
 'STE.Operational.R21.Adapted.action_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.lawMeasurableSpace.{u_1} {X : Type u_1} [Fintype X] :
+  MeasurableSpace (STE.Operational.R21.Law X)
+'STE.Operational.R21.Law.lawMeasurableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.measurable_weights.{u_1} {X : Type u_1} [Fintype X] : Measurable STE.Operational.R21.Law.w
+'STE.Operational.R21.Law.measurable_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.measurable_weight.{u_1} {X : Type u_1} [Fintype X] (x : X) : Measurable fun p => p.w x
+'STE.Operational.R21.Law.measurable_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.measurable_push_weight.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y]
+  [DecidableEq Y] (f : X → Y) (y : Y) : Measurable fun p => (p.push f).w y
+'STE.Operational.R21.Law.measurable_push_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.measurable_push.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (f : X → Y) : Measurable fun p => p.push f
+'STE.Operational.R21.Law.measurable_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.positive.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (f : X → Y) (y : Y) : Set (STE.Operational.R21.Law X)
+'STE.Operational.R21.Law.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.measurable_positive.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y]
+  [DecidableEq Y] (f : X → Y) (y : Y) : MeasurableSet (STE.Operational.R21.Law.positive f y)
+'STE.Operational.R21.Law.measurable_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.conditional.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (f : X → Y) (y : Y) (p : ↑(STE.Operational.R21.Law.positive f y)) : STE.Operational.R21.Law X
+'STE.Operational.R21.Law.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.conditional_measurable.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y]
+  [DecidableEq Y] (f : X → Y) (y : Y) : Measurable (STE.Operational.R21.Law.conditional f y)
+'STE.Operational.R21.Law.conditional_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.positiveEvent.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b)
+  (y : I.Outcome b) : Set ↑(Q.laws a)
+'STE.Operational.R21.Adapted.positiveEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.measurable_positiveEvent.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b)
+  (y : I.Outcome b) : MeasurableSet (Q.positiveEvent h y)
+'STE.Operational.R21.Adapted.measurable_positiveEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.conditional.{u, v} {O : Type u} [PartialOrder O] {I : STE.Operational.R21.FiniteStructure O}
+  (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b) (y : I.Outcome b) (p : ↑(Q.positiveEvent h y)) : ↑(Q.laws a)
+'STE.Operational.R21.Adapted.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.conditional_measurable.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b)
+  (y : I.Outcome b) : Measurable (Q.conditional h y)
+'STE.Operational.R21.Adapted.conditional_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.action_measurable.{u, v} {O : Type u} [PartialOrder O]
+  {I : STE.Operational.R21.FiniteStructure O} (Q : STE.Operational.R21.Adapted I) {a b : O} (h : a ≤ b)
+  (k : ↑(Q.laws a) → ℝ) (hk : Measurable k) : Measurable (Q.action h k)
+'STE.Operational.R21.Adapted.action_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
