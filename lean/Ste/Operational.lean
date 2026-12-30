@@ -41,6 +41,7 @@ import Ste.Operational.Literature.R47.Prediction
 import Ste.Operational.Literature.R47.Stability
 import Ste.Operational.Literature.R47.Calibration
 import Ste.Operational.Literature.R47.Decision
+import Ste.Operational.Literature.R47.Sufficiency
 import Ste.Operational.Recoding
 
 /-!

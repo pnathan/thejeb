@@ -1,0 +1,285 @@
+STE.Operational.Shannon.Law.loss_pinsker {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (h : 0 < u → 0 < v) :
+  3 * (u - v) ^ 2 ≤ 2 * (u + 2 * v) * STE.Operational.Shannon.Law.loss u v
+'STE.Operational.Shannon.Law.loss_pinsker' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.rowTV.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω)
+  (a : Quotient P) : ℝ
+'STE.Operational.Shannon.Law.rowTV' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.rowTV_nonneg.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) : 0 ≤ μ.rowTV P Q a
+'STE.Operational.Shannon.Law.rowTV_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.rowTV_le_one.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) : μ.rowTV P Q a ≤ 1
+'STE.Operational.Shannon.Law.rowTV_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predict_gap_le_tv.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) (f : Quotient Q → ℝ) (hf : ∀ (b : Quotient Q), f b ∈ Set.Icc 0 1) :
+  |(μ.predict P Q) f a - (μ.predictCommon P Q) f a| ≤ μ.rowTV P Q a
+'STE.Operational.Shannon.Law.predict_gap_le_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.separatingPayoff.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) (b : Quotient Q) : ℝ
+'STE.Operational.Shannon.Law.separatingPayoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.separatingPayoff_mem.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) (b : Quotient Q) : μ.separatingPayoff P Q a b ∈ Set.Icc 0 1
+'STE.Operational.Shannon.Law.separatingPayoff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.separatingPayoff_gap.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) :
+  (μ.predict P Q) (μ.separatingPayoff P Q a) a - (μ.predictCommon P Q) (μ.separatingPayoff P Q a) a = μ.rowTV P Q a
+'STE.Operational.Shannon.Law.separatingPayoff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.rowTV_le_iff.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) (ε : ℝ) :
+  μ.rowTV P Q a ≤ ε ↔
+    ∀ (f : Quotient Q → ℝ),
+      (∀ (b : Quotient Q), f b ∈ Set.Icc 0 1) → |(μ.predict P Q) f a - (μ.predictCommon P Q) f a| ≤ ε
+'STE.Operational.Shannon.Law.rowTV_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.rowLoss.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) : ℝ
+'STE.Operational.Shannon.Law.rowLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.rowLoss_nonneg.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) : 0 ≤ μ.rowLoss P Q a
+'STE.Operational.Shannon.Law.rowLoss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.rowLoss_sum.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : ∑ a, μ.rowLoss P Q a = μ.conditionalInfo P Q
+'STE.Operational.Shannon.Law.rowLoss_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.row_pinsker.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) : 2 * μ.blockMass P a * μ.rowTV P Q a ^ 2 ≤ μ.rowLoss P Q a
+'STE.Operational.Shannon.Law.row_pinsker' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.tv_energy.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : ∑ a, μ.blockMass P a * μ.rowTV P Q a ^ 2 ≤ μ.conditionalInfo P Q / 2
+'STE.Operational.Shannon.Law.tv_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.tv_average.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : ∑ a, μ.blockMass P a * μ.rowTV P Q a ≤ √(μ.conditionalInfo P Q / 2)
+'STE.Operational.Shannon.Law.tv_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.payoff_energy.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (f : Quotient P → Quotient Q → ℝ) (hf : ∀ (a : Quotient P) (b : Quotient Q), f a b ∈ Set.Icc 0 1) :
+  ∑ a, μ.blockMass P a * ((μ.predict P Q) (f a) a - (μ.predictCommon P Q) (f a) a) ^ 2 ≤ μ.conditionalInfo P Q / 2
+'STE.Operational.Shannon.Law.payoff_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.bad_mass.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (ε : ℝ) (hε : 0 ≤ ε) (bad : Finset (Quotient P)) (hbad : ∀ a ∈ bad, ε ≤ μ.rowTV P Q a) :
+  (∑ a ∈ bad, μ.blockMass P a) * ε ^ 2 ≤ μ.conditionalInfo P Q / 2
+'STE.Operational.Shannon.Law.bad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.margin_competitor_optimal.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ) (a : Quotient P) (ε : ℝ)
+  (winner competitor : A) (winner_error : |(μ.predictCommon P Q) (f winner) a - (μ.predict P Q) (f winner) a| ≤ ε)
+  (competitor_error : |(μ.predictCommon P Q) (f competitor) a - (μ.predict P Q) (f competitor) a| ≤ ε)
+  (margin : 2 * ε ≤ (μ.predictCommon P Q) (f winner) a - (μ.predictCommon P Q) (f competitor) a) :
+  (μ.predict P Q) (f competitor) a ≤ (μ.predict P Q) (f winner) a
+'STE.Operational.Shannon.Law.margin_competitor_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.margin_selects_optimal.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ) (a : Quotient P) (ε : ℝ) (winner : A)
+  (error : ∀ (action : A), |(μ.predictCommon P Q) (f action) a - (μ.predict P Q) (f action) a| ≤ ε)
+  (margin :
+    ∀ (competitor : A),
+      competitor ≠ winner → 2 * ε ≤ (μ.predictCommon P Q) (f winner) a - (μ.predictCommon P Q) (f competitor) a)
+  (competitor : A) : (μ.predict P Q) (f competitor) a ≤ (μ.predict P Q) (f winner) a
+'STE.Operational.Shannon.Law.margin_selects_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.common_winner_regret.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ) (a : Quotient P) (ε : ℝ)
+  (winner competitor : A) (winner_error : |(μ.predictCommon P Q) (f winner) a - (μ.predict P Q) (f winner) a| ≤ ε)
+  (competitor_error : |(μ.predictCommon P Q) (f competitor) a - (μ.predict P Q) (f competitor) a| ≤ ε)
+  (wins : (μ.predictCommon P Q) (f competitor) a ≤ (μ.predictCommon P Q) (f winner) a) :
+  (μ.predict P Q) (f competitor) a - (μ.predict P Q) (f winner) a ≤ 2 * ε
+'STE.Operational.Shannon.Law.common_winner_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.common_winner_uniform_regret.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ) (a : Quotient P) (ε : ℝ) (winner : A)
+  (error : ∀ (action : A), |(μ.predictCommon P Q) (f action) a - (μ.predict P Q) (f action) a| ≤ ε)
+  (wins : ∀ (competitor : A), (μ.predictCommon P Q) (f competitor) a ≤ (μ.predictCommon P Q) (f winner) a)
+  (competitor : A) : (μ.predict P Q) (f competitor) a - (μ.predict P Q) (f winner) a ≤ 2 * ε
+'STE.Operational.Shannon.Law.common_winner_uniform_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.common_reference_column.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (b : Quotient Q) : ∑ a, μ.reference P Q a b = μ.blockMass Q b
+'STE.Operational.Shannon.Law.common_reference_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.common_joint_zero.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) {a : Quotient P} {b : Quotient Q}
+  (h : STE.Operational.Incidence.commonLabel P Q (Sum.inl a) ≠ STE.Operational.Incidence.commonLabel P Q (Sum.inr b)) :
+  μ.jointMass P Q a b = 0
+'STE.Operational.Shannon.Law.common_joint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.common_reference_zero.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) {a : Quotient P} {b : Quotient Q}
+  (h : STE.Operational.Incidence.commonLabel P Q (Sum.inl a) ≠ STE.Operational.Incidence.commonLabel P Q (Sum.inr b)) :
+  μ.reference P Q a b = 0
+'STE.Operational.Shannon.Law.common_reference_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.common_predicted_value.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ)
+  (s : STE.Operational.Incidence.Common P Q → A) :
+  ∑ a, μ.blockMass P a * (μ.predictCommon P Q) (f (s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a)))) a =
+    ∑ b, μ.blockMass Q b * f (s (STE.Operational.Incidence.commonLabel P Q (Sum.inr b))) b
+'STE.Operational.Shannon.Law.common_predicted_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.common_actual_value.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ)
+  (s : STE.Operational.Incidence.Common P Q → A) :
+  ∑ a, μ.blockMass P a * (μ.predict P Q) (f (s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a)))) a =
+    ∑ b, μ.blockMass Q b * f (s (STE.Operational.Incidence.commonLabel P Q (Sum.inr b))) b
+'STE.Operational.Shannon.Law.common_actual_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.common_calibrated.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ)
+  (s : STE.Operational.Incidence.Common P Q → A) :
+  ∑ a, μ.blockMass P a * (μ.predictCommon P Q) (f (s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a)))) a =
+    ∑ a, μ.blockMass P a * (μ.predict P Q) (f (s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a)))) a
+'STE.Operational.Shannon.Law.common_calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.tv_zero_iff_class.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : (∀ (a : Quotient P), μ.rowTV P Q a = 0) ↔ STE.Operational.Incidence.Full P Q ∧ μ.logClass P Q = 0
+'STE.Operational.Shannon.Law.tv_zero_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.policyValue.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ) (π : Quotient P → A) : ℝ
+'STE.Operational.Shannon.Law.policyValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.margin_tv.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ)
+  (hf : ∀ (i : A) (b : Quotient Q), f i b ∈ Set.Icc 0 1) (a : Quotient P) (winner : A)
+  (margin :
+    ∀ (i : A), i ≠ winner → 2 * μ.rowTV P Q a ≤ (μ.predictCommon P Q) (f winner) a - (μ.predictCommon P Q) (f i) a)
+  (i : A) : (μ.predict P Q) (f i) a ≤ (μ.predict P Q) (f winner) a
+'STE.Operational.Shannon.Law.margin_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.margin_rowLoss.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ)
+  (hf : ∀ (i : A) (b : Quotient Q), f i b ∈ Set.Icc 0 1) (a : Quotient P) (winner : A) (γ : ℝ) (hγ : 0 ≤ γ)
+  (margin : ∀ (i : A), i ≠ winner → γ ≤ (μ.predictCommon P Q) (f winner) a - (μ.predictCommon P Q) (f i) a)
+  (budget : 2 * μ.rowLoss P Q a ≤ μ.blockMass P a * γ ^ 2) (i : A) :
+  (μ.predict P Q) (f i) a ≤ (μ.predict P Q) (f winner) a
+'STE.Operational.Shannon.Law.margin_rowLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.reversal_mass.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ)
+  (hf : ∀ (i : A) (b : Quotient Q), f i b ∈ Set.Icc 0 1) (γ : ℝ) (hγ : 0 ≤ γ) (bad : Finset (Quotient P))
+  (flips :
+    ∀ a ∈ bad,
+      ∃ i j,
+        γ ≤ (μ.predictCommon P Q) (f i) a - (μ.predictCommon P Q) (f j) a ∧
+          (μ.predict P Q) (f i) a < (μ.predict P Q) (f j) a) :
+  (∑ a ∈ bad, μ.blockMass P a) * γ ^ 2 ≤ 2 * μ.conditionalInfo P Q
+'STE.Operational.Shannon.Law.reversal_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.policy_gain_le_tv.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ)
+  (hf : ∀ (i : A) (b : Quotient Q), f i b ∈ Set.Icc 0 1) (π : Quotient P → A)
+  (s : STE.Operational.Incidence.Common P Q → A)
+  (wins :
+    ∀ (a : Quotient P),
+      (μ.predictCommon P Q) (f (π a)) a ≤
+        (μ.predictCommon P Q) (f (s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a)))) a) :
+  (μ.policyValue P Q f π - μ.policyValue P Q f fun a => s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a))) ≤
+    ∑ a, μ.blockMass P a * μ.rowTV P Q a
+'STE.Operational.Shannon.Law.policy_gain_le_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.policy_gain_le_info.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ)
+  (hf : ∀ (i : A) (b : Quotient Q), f i b ∈ Set.Icc 0 1) (π : Quotient P → A)
+  (s : STE.Operational.Incidence.Common P Q → A)
+  (wins :
+    ∀ (a : Quotient P) (i : A),
+      (μ.predictCommon P Q) (f i) a ≤
+        (μ.predictCommon P Q) (f (s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a)))) a) :
+  (μ.policyValue P Q f π - μ.policyValue P Q f fun a => s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a))) ≤
+    √(μ.conditionalInfo P Q / 2)
+'STE.Operational.Shannon.Law.policy_gain_le_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.policy_gain_le_slack.{u_1, u_2} {Ω : Type u_1} {A : Type u_2} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) (f : A → Quotient Q → ℝ)
+  (hf : ∀ (i : A) (b : Quotient Q), f i b ∈ Set.Icc 0 1) (π : Quotient P → A)
+  (s : STE.Operational.Incidence.Common P Q → A)
+  (wins :
+    ∀ (a : Quotient P) (i : A),
+      (μ.predictCommon P Q) (f i) a ≤
+        (μ.predictCommon P Q) (f (s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a)))) a) :
+  (μ.policyValue P Q f π - μ.policyValue P Q f fun a => s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a))) ≤
+    √((μ.H P + μ.H Q - (μ.H (P ⊓ Q) + μ.H (P ⊔ Q))) / 2)
+'STE.Operational.Shannon.Law.policy_gain_le_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predictCommon_const.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (c : ℝ) : ((μ.predictCommon P Q) fun x => c) = fun x => c
+'STE.Operational.Shannon.Law.predictCommon_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predict_mem_unit.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) (f : Quotient Q → ℝ) (hf : ∀ (b : Quotient Q), f b ∈ Set.Icc 0 1) :
+  (μ.predict P Q) f a ∈ Set.Icc 0 1
+'STE.Operational.Shannon.Law.predict_mem_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predictCommon_mem_unit.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) (f : Quotient Q → ℝ) (hf : ∀ (b : Quotient Q), f b ∈ Set.Icc 0 1) :
+  (μ.predictCommon P Q) f a ∈ Set.Icc 0 1
+'STE.Operational.Shannon.Law.predictCommon_mem_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.two_action_reversal.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) (h : 0 < μ.rowTV P Q a) :
+  ∃ f c,
+    (∀ (b : Quotient Q), f b ∈ Set.Icc 0 1) ∧
+      c ∈ Set.Icc 0 1 ∧
+        0 < μ.rowTV P Q a / 2 ∧
+          (μ.predictCommon P Q) (fun x => c) a - (μ.predictCommon P Q) f a = μ.rowTV P Q a / 2 ∧
+            (μ.predict P Q) f a - (μ.predict P Q) (fun x => c) a = μ.rowTV P Q a / 2
+'STE.Operational.Shannon.Law.two_action_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.commonMean.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (f : Quotient Q → ℝ) (c : STE.Operational.Incidence.Common P Q) : ℝ
+'STE.Operational.Shannon.Law.commonMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.commonMean_apply.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (f : Quotient Q → ℝ) (a : Quotient P) :
+  μ.commonMean P Q f (STE.Operational.Incidence.commonLabel P Q (Sum.inl a)) = (μ.predictCommon P Q) f a
+'STE.Operational.Shannon.Law.commonMean_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.binaryCommon.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (f : Bool → Quotient Q → ℝ) (c : STE.Operational.Incidence.Common P Q) : Bool
+'STE.Operational.Shannon.Law.binaryCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.binaryCommon_best.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (f : Bool → Quotient Q → ℝ) (a : Quotient P) (i : Bool) :
+  (μ.predictCommon P Q) (f i) a ≤
+    (μ.predictCommon P Q) (f (μ.binaryCommon P Q f (STE.Operational.Incidence.commonLabel P Q (Sum.inl a)))) a
+'STE.Operational.Shannon.Law.binaryCommon_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.binaryCommon_dominates.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (f : Bool → Quotient Q → ℝ) (s : STE.Operational.Incidence.Common P Q → Bool) :
+  (μ.policyValue P Q f fun a => s (STE.Operational.Incidence.commonLabel P Q (Sum.inl a))) ≤
+    μ.policyValue P Q f fun a => μ.binaryCommon P Q f (STE.Operational.Incidence.commonLabel P Q (Sum.inl a))
+'STE.Operational.Shannon.Law.binaryCommon_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.binary_gain_witness.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) (ha : 0 < μ.rowTV P Q a) :
+  ∃ g π,
+    (∀ (i : Bool) (b : Quotient Q), g i b ∈ Set.Icc 0 1) ∧
+      ∀ (s : STE.Operational.Incidence.Common P Q → Bool),
+        μ.blockMass P a * (μ.rowTV P Q a / 2) ≤
+          μ.policyValue P Q g π - μ.policyValue P Q g fun x => s (STE.Operational.Incidence.commonLabel P Q (Sum.inl x))
+'STE.Operational.Shannon.Law.binary_gain_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.binarySufficient.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : Prop
+'STE.Operational.Shannon.Law.binarySufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.binarySufficient_iff_class.{u_1} {Ω : Type u_1} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) :
+  μ.binarySufficient P Q ↔ STE.Operational.Incidence.Full P Q ∧ μ.logClass P Q = 0
+'STE.Operational.Shannon.Law.binarySufficient_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.binarySufficient_iff_entropy.{u_1} {Ω : Type u_1} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) :
+  μ.binarySufficient P Q ↔ μ.H (P ⊓ Q) + μ.H (P ⊔ Q) = μ.H P + μ.H Q
+'STE.Operational.Shannon.Law.binarySufficient_iff_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.finiteSufficient.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : Prop
+'STE.Operational.Shannon.Law.finiteSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.finiteSufficient_iff_binary.{u_1} {Ω : Type u_1} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) : μ.finiteSufficient P Q ↔ μ.binarySufficient P Q
+'STE.Operational.Shannon.Law.finiteSufficient_iff_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.finiteSufficient_iff_info.{u_1} {Ω : Type u_1} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) : μ.finiteSufficient P Q ↔ μ.conditionalInfo P Q = 0
+'STE.Operational.Shannon.Law.finiteSufficient_iff_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.finiteSufficient_iff_class.{u_1} {Ω : Type u_1} [Fintype Ω]
+  (μ : STE.Operational.Shannon.Law Ω) (P Q : Setoid Ω) :
+  μ.finiteSufficient P Q ↔ STE.Operational.Incidence.Full P Q ∧ μ.logClass P Q = 0
+'STE.Operational.Shannon.Law.finiteSufficient_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.scope_decision_bridge.{u_2, u_3} {V : Type u_2} {A : V → Type u_3} (T : Set ((v : V) → A v))
+  [Fintype ↑T] (ν : STE.Operational.Shannon.Law ↑T) (U W : Set V) :
+  STE.Observation.PairGlues T U W ∧ ν.logClass (STE.Observation.obs T U) (STE.Observation.obs T W) = 0 ↔
+    STE.Observation.obs T U ⊔ STE.Observation.obs T W = STE.Observation.obs T (U ∩ W) ∧
+      ν.finiteSufficient (STE.Observation.obs T U) (STE.Observation.obs T W)
+'STE.Operational.Shannon.Law.scope_decision_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.InformationExamples.same_support_different_value :
+  STE.Operational.InformationExamples.uniform.finiteSufficient
+      (STE.Operational.InformationExamples.P STE.Operational.InformationExamples.square)
+      (STE.Operational.InformationExamples.Q STE.Operational.InformationExamples.square) ∧
+    ¬STE.Operational.InformationExamples.biased.binarySufficient
+        (STE.Operational.InformationExamples.P STE.Operational.InformationExamples.square)
+        (STE.Operational.InformationExamples.Q STE.Operational.InformationExamples.square)
+'STE.Operational.InformationExamples.same_support_different_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+STE.Operational.InformationExamples.zero_class_insufficient
+  (μ : STE.Operational.Shannon.Law ↑STE.Operational.InformationExamples.path) :
+  μ.logClass (STE.Operational.InformationExamples.P STE.Operational.InformationExamples.path)
+        (STE.Operational.InformationExamples.Q STE.Operational.InformationExamples.path) =
+      0 ∧
+    ¬μ.binarySufficient (STE.Operational.InformationExamples.P STE.Operational.InformationExamples.path)
+        (STE.Operational.InformationExamples.Q STE.Operational.InformationExamples.path)
+'STE.Operational.InformationExamples.zero_class_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.InformationExamples.sufficient_without_scope_gluing
+  (μ : STE.Operational.Shannon.Law ↑STE.Operational.InformationExamples.diagonal) :
+  μ.finiteSufficient (STE.Operational.InformationExamples.P STE.Operational.InformationExamples.diagonal)
+      (STE.Operational.InformationExamples.Q STE.Operational.InformationExamples.diagonal) ∧
+    ¬STE.Observation.PairGlues STE.Operational.InformationExamples.diagonal STE.Operational.InformationExamples.left
+        STE.Operational.InformationExamples.right
+'STE.Operational.InformationExamples.sufficient_without_scope_gluing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
