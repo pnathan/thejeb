@@ -48,14 +48,31 @@ The sum becomes $P_x\sqcap P_y$ and the product becomes
 $P_x\sqcup P_y$. The proofs of \texttt{sum\_universal} and
 \texttt{product\_universal} make the quantifiers over third readings explicit.
 
-Figure~2 (pp.~182--183) gives $z=x+y\bmod 2$ on bits. The formal example
-checks the failure of distributivity. A further local test shows that
-every pair permits all four outcomes, although the triple $(0,0,1)$
-is impossible. Each pair has incidence $H^1$ of dimension one over
-$\mathbb Q$. These support calculations leave the process metric open.
-Section~4 explicitly distinguishes reversible translations that permit
-delay from those requiring instantaneous recovery. A formal model of
-time is needed to compare these two groups.
+The quotient reading realizes every partition. The relative complement
+proof chooses one fine block over each coarse block. Figure~1 is
+checked as a cube of eight coordinate readings on the full three-bit
+support. Figure~2 (pp.~182--183) sets $z=x+y\bmod 2$. The three pairs
+witness nondistributivity and nonunique complements. Nonmodularity uses
+a separate example. Every pair permits all four outcomes, although
+the triple $(0,0,1)$ is impossible. Each pair has incidence $H^1$ of
+dimension one over $\mathbb Q$. This last calculation is our extension.
+
+For a strictly positive law on finitely many worlds, the formal
+distance is a metric on partitions. It is invariant under reversible
+recodings, and every Cauchy sequence eventually stabilizes. There is
+an important limit to this comparison with \S2. For any fixed finite
+ensemble of paths, prefix distance divided by length tends to zero.
+Even a repeated fair bit has zero distance per symbol from a silent
+stream, which cannot recover the bit. The lemma
+\texttt{fair\_bit\_example} concerns exact recovery. The admissible
+processes and translation rules still require a separate comparison.
+
+Section~4 distinguishes translations permitting delay from those
+requiring instantaneous recovery. For two-sided streams we check
+that permutations preserving all past observations in both directions
+form a subgroup. A unit shift fails this test on binary streams.
+The history construction allows unbounded memory and time-dependent
+alphabets. A finite-state interpretation remains open.
 
 \paragraph{R18a and R18b. \citet{shannon1948july,shannon1948october}.}
 The July scan introduces the entropy characterization in Theorem~2 on
@@ -63,16 +80,16 @@ p.~393 (PDF 15). The immediate starting point for the finite library is
 property~5 on p.~395 (PDF 17). The conditional quantity $H_x(y)$
 averages the entropy of each conditional distribution using the mass of
 the conditioning event. Substitution of the conditional probabilities
-gives $H(x,y)=H(x)+H_x(y)$. Cards T94--100 call for a separate proof
-on the subtype of each realized observation class. For a strictly positive
-law on feasible worlds, every such class has positive mass, even when a
-pair of classes has no intersection. The proof must handle these missing
-pairs when it returns to the product of the two alphabets. We plan to
-take natural logarithms and record the scaling to bits explicitly.
+gives $H(x,y)=H(x)+H_x(y)$. For strictly positive weights on a finite support, the checked
+\texttt{fiberLaw} normalizes the law on each realized block.
+\texttt{conditional\_by\_blocks} identifies the block average with
+the world average, and \texttt{conditional\_chain\_rule} verifies the
+formula in nats. An explicit change of units to bits remains to be
+checked.
 The October continuation opens on p.~623 (PDF 1) with Part~III on
 continuous signals. Its limiting arguments lie outside the finite proof.
-Both scans retain the original pagination. The chain rule and the
-characterization of entropy remain separate open source obligations.
+Both scans retain the original pagination. The characterization of
+entropy in Theorem~2 remains an open source obligation.
 
 \paragraph{R19. \citet{gacs1973common}, p.~151 (PDF 3).}
 Definition~5 uses alternating positive-probability pairs to partition the
@@ -95,12 +112,15 @@ The support graph and block decomposition on pp.~5--6 give a useful
 dictionary for the deterministic common variable. Proposition~13
 compares its entropy with mutual information. Remark~5 locates equality
 in a rank-one condition on each probability block. Proposition~14 states
-the entropy lattice inequality. The distinction between support and
-weights suggests a check on the four-cell square. The uniform table and
-a table with rows $(3/8,1/8)$ and $(1/8,3/8)$ have the same graph.
-The proposed independence test should distinguish them. This example
-is queued for S105--108. The checked \texttt{H1\_rankSlack} concerns
-the number of blocks, so changing masses is invisible to it.
+the entropy lattice inequality. On the finite support,
+\texttt{entropy\_lattice\_inequality} and \texttt{info\_zero} give the
+inequality and the cellwise equality test. Our additional check
+\texttt{conditional\_info\_bridge} separates two requirements for
+equality. All cells in a common component must be occupied and the real
+class of log joint masses must vanish. The uniform square and the table
+with rows $(3/8,1/8)$ and $(1/8,3/8)$ both have one independent cycle.
+Only the uniform law attains equality. On the three-cell path the class
+vanishes for every positive law but the gap is strict.
 Proposition~22 addresses alignment for an entropic distance. Our
 \texttt{joint\_distance\_H1} uses the merge-count distance of
 \texttt{STE.PartitionRank}. Any correspondence between these

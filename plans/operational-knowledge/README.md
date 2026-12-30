@@ -1,40 +1,52 @@
 # STE, Shannon’s information lattice and cohomology
 
-**[Shannon reprint and Figure 2](R02.md)** · 19 additional declarations checked separately from the fixed queue.
+**257 of 391 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
 
-
-**[First wave built locally](Wave1.md) · [86 checked cards](checked.tsv) · no manuscript.** Baseline `pnathan/thejeb` at `83af18b42e7fa00706203c4b807c75730e06a38f`. Lean and Mathlib v4.32.0. The tables preserve the original plan. See the linked ledger for actual Lean coverage. Task names are proposed declaration stems, not citations.
+This is the working plan for STE, the information lattice and cohomology. The 359 original IDs and 32 Shannon tasks share one dependency graph. The 23 literature work orders track reading and translation separately. The current evidence covers finite models, examples and selected comparisons. Independent review and the process model remain open. Manuscript drafting is blocked.
 
 **What is the cohomology of information?** Start with a feasible set of worlds, restrict them to two observable scopes and form their information partitions. Can we recover the common information, the defect of the lattice inequality and an obstruction to conditional independence from one explicit complex? How do they change as we relax noisy evidence? A separate operational test asks when a local answer or fooling certificate remains valid even though no global choice works.
 
-| Queue | Size | First assignment | Further responsibilities |
+## From Shannon to the current Lean results
+
+| Milestone | Cards in the same queue | Result or next decision |
+|---|---|---|
+| Recover information | R02.01–10, S65–75, T55–69 | Readings up to reversible recoding give partitions. STE sections realize their quotients. Both binary figures and the complement and modularity examples are checked. |
+| Measure information | R02.11–14, S76–104, T94–103 | Entropy in nats, recovery, metric laws, finite completion and conditioning on realized blocks are checked. |
+| Identify cohomology | L79–93, L105–119 | Common statistics, additive separation, cycle rank and the weighted equality test are checked. See [Synthesis](../../lean/Ste/Operational/Synthesis.lean). |
+| Change observations or evidence | T70–93, L94–104, S105–111 | A functor to rational vector spaces, the four controls below and a noise transition are checked. |
+| Test the time model | R02.15–20 | A repeated bit exposes a separation issue. Deadline histories distinguish instantaneous recovery from shift invertibility. |
+| Extend to processes | R02.21–32 | Start with prefix laws and machine composition. Check the model before claiming a metric on processes or its lattice operations. |
+
+The finite answer to the organizing question has two parts. In the incidence complex, H⁰ records statistics shared by the readings. H¹ measures joint statistics up to additive contributions from the individual readings. Its dimension counts independent cycles. With probabilities, a **specific class** in real H¹ and a **separate support test** together characterize equality in the entropy inequality. Equivalence to a published information-cohomology theory or a sheaf cohomology comparison still needs its own formal proof.
+
+| Work list | Scope | Next task | Further responsibilities |
 |---|---:|---|---|
-| [Sol](Sol.md) | 120 cards | S00–01, then S02–11 | Sections, entropy, conditional independence, policies, noise, weighted examples |
-| [Terra](Terra.md) | 113 cards | T00–01, then T55 once ready | Incidence, observation maps, conditioning, conflicts, certificates, Dowker complexes |
-| [Luna](Luna.md) | 126 cards | L00–06 | Information cohomology, functoriality, weighted class, action sheaf, simplicial computations |
-| [Dispatch table](obligations.tsv) | 359 cards | Filter by wave and owner | 334 proof cards, four seed checks and 21 extensions |
+| [Sol](Sol.md) | 120 original cards | R02.21, prefix laws | Sections, entropy, policies, noise, weighted examples |
+| [Terra](Terra.md) | 113 original cards | R02.22, machine runs | Incidence, observation maps, conditioning, conflicts, Dowker complexes |
+| [Luna](Luna.md) | 126 original cards | L72, then R02.27 when released | Cohomology, functoriality, weighted class and action sheaf |
+| [Shannon comparison](R02.md) | 32 added cards | R02.21–32 | Process assumptions, independence, timing and separation |
 | [Primary sources](Sources.md) | 21 groups | Acquire originals and annotate | [23 starting work orders](source-proofs.tsv) with independent review |
 | [Source mechanization](Mechanization.md) | Expands by edition | Inventory before claiming coverage | [Per-statement ledger](source-claims.tsv) and proof packets up to full papers |
 
-The fixed queue has 338 core cards. Source proofs add to this count once the originals have been read. The two extension modules, Comparison and Persistence, are required for their stronger Dowker, reconstruction and comparison claims. The diagrams of information cohomology in L94–104 are core. Stop at an audited library and bibliography.
+The [original dispatch table](obligations.tsv) preserves 334 proof cards, four seed checks and 21 extensions. For new work use the [merged queue](proof-queue.tsv). The two extension modules, Comparison and Persistence, are required for their stronger Dowker, reconstruction and comparison claims. Stop at an audited library and bibliography.
 
-## The first research milestone
+## Finite milestone and its hypotheses
 
-The starting points in [the existing STE paper](../../papers/papers/ste-cohomology.tex) are the sections on feasibility, the Shannon partition rank and the effect of coefficient choice. Check their definitions in the library before dispatch. The counting rank already in `Ste.PartitionRank` counts merges. It is different from probabilistic entropy. The following describe the targets. Only results in the linked checks have build evidence.
+The starting points in [the existing STE paper](../../papers/papers/ste-cohomology.tex) are the sections on feasibility, the Shannon partition rank and the effect of coefficient choice. Check their definitions in the library before dispatch. The counting rank already in `Ste.PartitionRank` counts merges. It is different from probabilistic entropy. The exact signatures are in the [audit reports](Queue.md).
 
-**1. From feasible sets to the lattice (S65–75, T55–69).** Write X for the feasible worlds T, P and Q for equality on U and W. Each observation quotient should be naturally equivalent to the set of genuine local sections. In Lean's refinement order J = P ⊓ Q is the joint observation on U ∪ W and K = P ⊔ Q is the finest common deterministic factor. Always compare K with O, equality on U ∩ W. They can differ even on a two-world table. Keep possible extension, unique extension and agreement of arbitrary sections separate.
+**1. From feasible sets to the lattice (S65–75, T55–69).** Write X for the feasible worlds T, P and Q for equality on U and W. Each observation quotient is naturally equivalent to the set of genuine local sections. In Lean's refinement order J = P ⊓ Q is the joint observation on U ∪ W and K = P ⊔ Q is the finest common deterministic factor. Always compare K with O, equality on U ∩ W. They can differ even on a two-world table. Keep possible extension, unique extension and agreement of arbitrary sections separate.
 
-**2. From the lattice to cohomology (L79–93).** Use the bipartite incidence graph G with vertices X/P ⊕ X/Q and one edge per inhabited joint cell X/J, irrespective of how many worlds realize it. For a field F use vertex functions → edge functions with differential right minus left. Write b for block count. Target these identifications first over ℚ.
+**2. From the lattice to cohomology (L79–93).** Use the bipartite incidence graph G with vertices X/P ⊕ X/Q and one edge per inhabited joint cell X/J, irrespective of how many worlds realize it. For a field F use vertex functions → edge functions with differential right minus left. Write b for block count. The first identifications are over ℚ.
 
 - H⁰(G) ≃ functions on X/K. A statistic computable from either observation factors through the common label.
 - H¹(G) ≃ joint statistics modulo sums of two separate statistics. A specified class vanishes exactly when the statistic is additively separable on the observed support.
-- For finite X, dim H¹ + b(P) + b(Q) = b(J) + b(K). Hence the counting rank slack should equal dim H¹, and the extra rank distance through J should equal twice that dimension. L93 must express the count in terms of STE sections.
+- For finite X, dim H¹ + b(P) + b(Q) = b(J) + b(K). Hence the counting rank slack equals dim H¹, and the extra rank distance through J equals twice that dimension. L93 expresses the count in terms of STE sections.
 
-**3. Add a law on the very same support (S76–104, T94–103, L105–119).** Use a strictly positive law on the finite feasible carrier. Remove zero-mass worlds explicitly before applying these statements to a smaller support. Let H be Shannon entropy in nats, C(P,Q) the mean entropy of Q conditioned on P, and I the mean edge log ratio in S86–87. Prove the chain rule from conditioning, then target
+**3. Add a law on the very same support (S76–104, T94–103, L105–119).** Use a strictly positive law on the finite feasible carrier. Remove zero-mass worlds explicitly before applying these statements to a smaller support. Let H be Shannon entropy in nats, C(P,Q) the mean entropy of Q conditioned on P, and I the mean edge log ratio in S86–87. The chain rule from conditioning gives
 
 `H(P) + H(Q) − H(J) − H(K) = I(P;Q given K) = C(K,Q) − C(P,Q) ≥ 0.`
 
-Write Full when every left and right vertex pair with the same K-label forms an edge. Let λ be the specific real H¹ class of the function log pJ on occupied cells. The proposed bridge separates missing cells from dependence among their weights.
+Write Full when every left and right vertex pair with the same K-label forms an edge. Let λ be the specific real H¹ class of the function log pJ on occupied cells. The checked bridge separates missing cells from dependence among their weights.
 
 | Target | Cards |
 |---|---|
@@ -43,11 +55,11 @@ Write Full when every left and right vertex pair with the same K-label forms an 
 | PairGlues ∧ λ = 0 ↔ K = O ∧ I = 0 | L116 |
 | Assuming K = O, conditioning on P saves no more entropy of Q than conditioning on K iff PairGlues and λ = 0 | L117–119 |
 
-Prove the difficult direction by factoring log mass into vertex terms, exponentiating to get the four-cell product identity, and summing inside each component. Check the entropy equality criterion separately on **all** pairs so missing cells cannot disappear from the proof. Reserve any identification with the information cohomology of R20–21 for checked source comparisons. T101 alone gives a finite conditioning equation.
+One proof proceeds by factoring log mass into vertex terms, exponentiating to get the four-cell product identity, and summing inside each component. The entropy equality criterion is checked separately on **all** pairs so missing cells cannot disappear from the proof. Reserve any identification with the information cohomology of R20–21 for checked source comparisons. T101 alone gives a finite conditioning equation.
 
-**4. Vary the observations and the evidence (T70–78, L94–104, T91–93).** A map preserving both equivalence relations induces a graph map. Pullback reverses it in cohomology. At fixed evidence, enlarging the scopes sends cohomology forward. At fixed scopes, loosening the noise budget sends cohomology backward. Prove the commuting square and assemble a functor on the product order. This gives an explicit persistence question about which classes survive. No sheaf condition on this index category or general monotonicity of Betti numbers is assumed.
+**4. Vary the observations and the evidence (T70–78, L94–104, T91–93).** A map preserving both equivalence relations induces a graph map. Pullback reverses it in cohomology. At fixed evidence, enlarging the scopes sends cohomology forward. At fixed scopes, loosening the noise budget sends cohomology backward. The commuting square gives a functor on the product order. This gives an explicit persistence question about which classes survive. No sheaf condition on this index category or general monotonicity of Betti numbers is assumed.
 
-**Controls to prove before interpreting a class** (T79–93, S105–111). Take two disjoint singleton scopes on Boolean coordinates. Each row is a prediction for verification.
+**Checked controls** (T79–93, S105–111). Take two disjoint singleton scopes on Boolean coordinates. For each row use the law on the indicated support.
 
 | Feasible support | dim H¹ over ℚ | PairGlues | Real λ | I given K |
 |---|---:|---|---|---|
@@ -56,7 +68,7 @@ Prove the difficult direction by factoring log mass into vertex terms, exponenti
 | Full square, uniform | 1 | Yes | Zero | Zero |
 | Full square, masses 3/8, 1/8, 1/8, 3/8 | 1 | Yes | Nonzero | Positive |
 
-A single predicate that rules out 11 at budget zero and admits it at budget one tests the whole diagram. The square's alternating class should die on restriction to the three-cell table. Knowing the first coordinate should still answer the first-coordinate query at either budget. This is the first test of useful local information under noise. The larger action and fooling-set tests below ask which conclusions extend beyond deterministic queries.
+A single predicate that rules out 11 at budget zero and admits it at budget one tests the whole diagram. The square’s 11-indicator class dies on restriction to the three-cell table. Reading the first scope still answers the first-coordinate query at either budget, while a constant answer fails. This is the first test of useful local information under noise. The larger action and fooling-set tests below ask which conclusions extend beyond deterministic queries.
 
 ## Mathematical contract to freeze before dispatch
 
@@ -96,9 +108,9 @@ Given any supported lift f of constant mass one, target the class [d f] in H¹(K
 
 ## Dispatch and integration
 
-One file owner at a time. One card per request, or two consecutive elementary cards after a clean build. No worker should receive all 359 cards as a single task. Do not ask workers to edit the top-level import list, shared bibliography, dependencies or other lanes. The coordinator owns those files, the status ledger, and source reconciliation. Workers can use the existing checkout. Queue Lake builds through one coordinator per workspace to avoid conflicting writes to shared caches.
+One file owner at a time. One card per request, or two consecutive elementary cards after a clean build. Dispatch one small proof packet at a time. Do not ask workers to edit the top-level import list, shared bibliography, dependencies or other lanes. The coordinator owns those files, the status ledger, and source reconciliation. Workers can use the existing checkout. Queue Lake builds through one coordinator per workspace to avoid conflicting writes to shared caches.
 
-The table gives **earliest possible waves**, not global barriers. Modules in a wave are independent after their prerequisites finish. A row can start when all prerequisite modules are released. Within each module follow its queue order, including lettered subcards. Release a module after all its cards compile and the coordinator checks its interface. The TSV gives finer dependencies, but workers must import a complete released module, not a half-written file.
+The table preserves the **original wave schedule**. The merged queue records revised prerequisites and actual file paths. Modules in a wave are independent after their prerequisites finish. A row can start when all prerequisite modules are released. Within each module follow its queue order, including lettered subcards. Release a module after all its cards compile and the coordinator checks its interface. The TSV gives finer dependencies, but workers must import a complete released module, not a half-written file.
 
 | Wave | Module | Owner | Cards | Requires released modules |
 |---:|---|---|---:|---|
@@ -164,14 +176,14 @@ Track progress in a coordinator-owned ledger with fields `id, status, signature,
 ### Existing assets and recovery
 
 - Baseline declarations include `STE.partialFeasibilitySet` in `Ste.Basic`, `Ste.HellyConsistency` (fixed family), `STE.gluesOn_iff_nonempty_inter` in `Ste.LocalGluing`, `Ste.RepresentationBounds`, `Ste.VariablePresheaf`, `Ste.InfoTopology` and `Ste.HyperFrame`. Inspect `STE` namespaces with #check. Prefer reuse over duplicate APIs.
-- Prior standalone files were checked in the previous session. They are outside Git and need revalidation. The companion handoff archive includes byte-for-byte copies in `seeds/`. For this workspace the originals live in `/workspace/scratch/`. If neither source exists, mark the port blocked and recover the recorded artifact. Other lanes can continue. Do not substitute empty modules.
+- Both Lean seeds were ported and rechecked in the first wave. The companion handoff archive includes byte-for-byte copies in `seeds/`. For this workspace the originals live in `/workspace/scratch/`. If neither source exists, mark the port blocked and recover the recorded artifact. Other lanes can continue. Do not substitute empty modules.
 - `ObservationLattice.lean` SHA-256 `ff8cab1f8fc86993b286626eec264ee83dc4e9287f9cc8677b22aba98701f61b`.
 - `FoolingThreshold.lean` SHA-256 `88e683a35a956679dd04d90b59f84763a6e187d2c7df27485d7a170c0c6f6510`.
 - `local_actions.py` SHA-256 `2be190c4b6c5a3cc40cdc1435a2962d123ab75c6100c61122219e141ff29907f`. Optional SymPy sanity check only. Its computations do not discharge Lean cards.
 
 ### Validation and hard stop
 
-Run from `lean/`. Use the pinned version with Lake on PATH. This workspace had it in `/workspace/scratch/lean-4.32.0-linux/bin`. On a fresh machine restore the pinned toolchain and fetch the Mathlib cache with `lake exe cache get` as needed, preserving `lake-manifest.json`. Use `lake build Ste.Operational.Basic` as the first example target once the corresponding file exists. On each card run `lake env lean Ste/Operational/<Module>.lean` after its imports are built, then `lake build Ste.Operational.<Module>` for release. These are future commands, not reported runs.
+Run from `lean/`. Use the pinned version with Lake on PATH. This workspace had it in `/workspace/scratch/lean-4.32.0-linux/bin`. On a fresh machine restore the pinned toolchain and fetch the Mathlib cache with `lake exe cache get` as needed, preserving `lake-manifest.json`. Use `lake build Ste.Operational.Basic` as the first example target once the corresponding file exists. On each card run `lake env lean Ste/Operational/<Module>.lean` after its imports are built, then `lake build Ste.Operational.<Module>` for release. See [the run record](Queue.md) for the checked targets.
 
 0. **Information gate.** Check T69, L83, L86, L90–93, S88–89, S101–104, T100–103, L104, L115–119 and all four control rows plus T91–93. Verify that the hypotheses on X, probabilities, coefficients and the overlap occur in the actual statements. Failures must be recorded and the affected target revised before release.
 1. **Type and proof gate.** All core cards have complete declarations. Record the actual statement with #check and #print axioms for each public result, including both seed ports. Permit only ordinary Lean logical foundations such as propext, Classical.choice and Quot.sound. Reject sorryAx, custom axioms, admitted goals, compiler-trust shortcuts and any unrecorded assumption. No native_decide as evidence. Inspect dependencies, not just a text scan. A build exit code alone is insufficient.

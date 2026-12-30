@@ -1,6 +1,6 @@
 # First Lean build and source register
 
-Based on `83af18b42e7fa00706203c4b807c75730e06a38f` plus the working tree. File hashes in [checked.tsv](checked.tsv) identify the nine Lean modules. The 86 checked cards comprise all 45 wave-one cards, 26 wave-two cards and 15 wave-three cards. The remaining 273 fixed cards and the expanding source queue are open. Compilation and axiom checks precede independent review.
+Based on `83af18b42e7fa00706203c4b807c75730e06a38f` plus the working tree. File hashes in [checked.tsv](checked.tsv) identify the nine Lean modules. The 86 checked cards comprise all 45 wave-one cards, 26 wave-two cards and 15 wave-three cards. At that point 273 fixed cards remained. See [the merged run record](Queue.md) for current totals. Compilation and axiom checks precede independent review.
 
 ## What the first computation measures
 
@@ -33,6 +33,6 @@ lake env lean ../plans/operational-knowledge/Audit.lean
 
 All three passed locally. [The resulting signatures and axiom reports](declarations.txt) cover 158 public declarations from the new modules and four baseline declarations. The only axioms observed were propext, Classical.choice and Quot.sound. Existing warnings in baseline files remain. This is a local build with a Mathlib cache. CI and independent review are pending.
 
-## Next mathematical test
+## Follow-up
 
-Use the [source register](../../sources/operational-knowledge/README.md) and [working bibliography](../../annotated-bibliography.pdf) for the exact editions. The key open question is what changes with probability weights on fixed support. Give the full square two laws, uniform and biased, then compare the same counting dimension with the proposed real log-mass class. The missing-cell example separately tests whether a zero class suffices. Prioritize S76–89 and T94–103, then S90–104 and L105–116. No entropy equality, comparison to a published information cohomology theory or full-paper mechanization is claimed here.
+The [next run](Queue.md) checked the weighted square, missing-cell and diagonal tests proposed here. The [source register](../../sources/operational-knowledge/README.md) and [working bibliography](../../annotated-bibliography.pdf) give the editions and outstanding reviews.

@@ -15,7 +15,7 @@ in CI on every push to `main`); papers are written in LaTeX and built.
 
 - [Full Lean plan and work assignments](plans/operational-knowledge/README.md)
 - [Shannon’s lattice theory of information](plans/operational-knowledge/R02.md)
-- [First-wave results](plans/operational-knowledge/Wave1.md) and [proof queue](plans/operational-knowledge/obligations.tsv)
+- [Current results and next proofs](plans/operational-knowledge/Queue.md) and [merged proof queue](plans/operational-knowledge/proof-queue.tsv)
 - [Original sources and acquisition status](sources/operational-knowledge/README.md)
 
 ## Layout

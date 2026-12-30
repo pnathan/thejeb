@@ -2,7 +2,7 @@
 
 [Shared signatures, dispatch protocol and proof gates](README.md) · [Source register](Sources.md)
 
-These rows record the plan. See [checked cards](checked.tsv) for build status. Follow the wave table in the README for cross-module order. See also the [source proof queue](source-proofs.tsv). Work down a released module in table order. If an external module is pending, take a ready module or source packet. Within each row the ID is stable and the declaration stem is provisional. Only the coordinator edits shared files. A source ID is a reading assignment, never a proof premise.
+These rows preserve the original assignments. Use the [merged queue](proof-queue.tsv) for active dependencies, Shannon cards and actual Lean files. See [checked cards](checked.tsv) for build evidence. See also the [source proof queue](source-proofs.tsv). Work down a released module in table order. If an external module is pending, take a ready module or source packet. Within each row the ID is stable and the declaration stem is provisional. Only the coordinator edits shared files. A source ID is a reading assignment, never a proof premise.
 
 ## Graph
 
