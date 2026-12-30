@@ -14,7 +14,6 @@ in CI on every push to `main`); papers are written in LaTeX and built.
 ## STE and Shannon research plan
 
 - [Theorem index, interactive dependency graph and regeneration](tools/theorems/README.md)
-
 - [Vigneaux and Shannon entropy in degree one](plans/operational-knowledge/Vigneaux.md) · [Operators, data and outcomes](plans/operational-knowledge/OperatorData.md) · [Prior work](plans/operational-knowledge/PriorArt.md)
 - [Full Lean plan and work assignments](plans/operational-knowledge/README.md)
 - [Shannon’s lattice theory of information](plans/operational-knowledge/R02.md)

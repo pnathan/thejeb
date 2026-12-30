@@ -2,6 +2,23 @@
 
 **First pass: 2026-12-30.** Two versioned, freely available primary papers provide the strongest direct match found for the finite-law information work. Their private PDFs and hashes are recorded in the R47/R48 source manifests. The key comparison is not “entropy equals an operator norm”: entropy budgets and maximal correlation measure different things. R47 supplies the conditional-expectation/operator bridge; R48 constrains an information budget by that dependence measure.
 
+## What Lean establishes
+
+Let $P,Q$ be readings of one finite world set with strictly positive weights. Write $C=P\sqcup Q$ for their greatest common abstraction in the project's refinement order. A payoff $f$ assigns a real number to each $Q$ outcome. Compare two ways to predict it after observing $P=a$.
+
+* `predict` takes the conditional expectation given $a$, using the joint masses.
+* `predictCommon` retains only the component $C(a)$, averaging over all $Q$ outcomes in that component with their marginal weights.
+
+[Prediction.lean](../../lean/Ste/Operational/Literature/R47/Prediction.lean) proves that the first map preserves constants. Reversing the two readings gives its adjoint for the probability-weighted pairings. It also proves the following three tests equivalent to **equality of the two linear maps on every payoff**.
+
+1. Conditional mutual information given $C$ is zero.
+2. Every compatible pair of outcomes is occupied and the real incidence class of the log masses vanishes.
+3. The Shannon inequality is tight, $H(P)+H(Q)=H(P\sqcap Q)+H(C)$.
+
+Testing indicators of single $Q$ outcomes recovers the whole conditional distribution. This explains why knowing the common label suffices even when $P$ and $Q$ each contain additional distinctions. For example, if a payoff depends only on $Q$, observing the extra part of $P$ cannot change its conditional mean in this equality case. Requiring accuracy for just one payoff is weaker.
+
+[Audit and axioms](declarations-Prediction.txt) · [Dependency graph](../../tools/theorems/README.md). The result uses the finite incidence complex. The Vigneaux classification, the operator norm and the singular-value theorem below remain open here.
+
 ## R47 — Lei Yu, “On Conditional Correlations”
 
 arXiv:1811.03918v2, 20 pp. Theorem 2, Eq. (4), PDF pp. 3–4, writes conditional maximal correlation as

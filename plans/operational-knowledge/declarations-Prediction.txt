@@ -1,0 +1,63 @@
+STE.Operational.Shannon.singletonReading.{u_1} {Ω : Type u_1} (x y : Ω) : Bool
+'STE.Operational.Shannon.singletonReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.singleton_entropy.{u_1} {Ω : Type u_1} [Fintype Ω] (p : STE.Operational.Shannon.Law Ω) (x : Ω) :
+  p.H (Setoid.ker (STE.Operational.Shannon.singletonReading x)) = Real.binEntropy (p.w x)
+'STE.Operational.Shannon.singleton_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.binEntropy_eq_iff {r s : ℝ} (hr : r ∈ Set.Icc 0 1) (hs : s ∈ Set.Icc 0 1) :
+  Real.binEntropy r = Real.binEntropy s ↔ r = s ∨ r = 1 - s
+'STE.Operational.Shannon.binEntropy_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.reconstruct_weights.{u_1} {Ω : Type u_1} [Fintype Ω] (hcard : 3 ≤ Fintype.card Ω)
+  (p q : STE.Operational.Shannon.Law Ω)
+  (h :
+    ∀ (x : Ω),
+      p.H (Setoid.ker (STE.Operational.Shannon.singletonReading x)) =
+        q.H (Setoid.ker (STE.Operational.Shannon.singletonReading x)))
+  (x : Ω) : p.w x = q.w x
+'STE.Operational.Shannon.reconstruct_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.reconstruct_law.{u_1} {Ω : Type u_1} [Fintype Ω] (hcard : 3 ≤ Fintype.card Ω)
+  (p q : STE.Operational.Shannon.Law Ω)
+  (h :
+    ∀ (x : Ω),
+      p.H (Setoid.ker (STE.Operational.Shannon.singletonReading x)) =
+        q.H (Setoid.ker (STE.Operational.Shannon.singletonReading x))) :
+  p = q
+'STE.Operational.Shannon.reconstruct_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.twoWorldLaw (r : ℝ) (h₀ : 0 < r) (h₁ : r < 1) : STE.Operational.Shannon.Law Bool
+'STE.Operational.Shannon.twoWorldLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.two_world_swap (r : ℝ) (h₀ : 0 < r) (h₁ : r < 1) (hne : r ≠ 1 - r) :
+  have p := STE.Operational.Shannon.twoWorldLaw r h₀ h₁;
+  have q := STE.Operational.Shannon.twoWorldLaw (1 - r) ⋯ ⋯;
+  p ≠ q ∧
+    ∀ (x : Bool),
+      p.H (Setoid.ker (STE.Operational.Shannon.singletonReading x)) =
+        q.H (Setoid.ker (STE.Operational.Shannon.singletonReading x))
+'STE.Operational.Shannon.two_world_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predict.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : (Quotient Q → ℝ) →ₗ[ℝ] Quotient P → ℝ
+'STE.Operational.Shannon.Law.predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predict_const.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (c : ℝ) : ((μ.predict P Q) fun x => c) = fun x => c
+'STE.Operational.Shannon.Law.predict_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.jointMass_swap.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (a : Quotient P) (b : Quotient Q) : μ.jointMass P Q a b = μ.jointMass Q P b a
+'STE.Operational.Shannon.Law.jointMass_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predict_adjoint.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (f : Quotient Q → ℝ) (g : Quotient P → ℝ) :
+  ∑ a, μ.blockMass P a * ((μ.predict P Q) f a * g a) = ∑ b, μ.blockMass Q b * (f b * (μ.predict Q P) g b)
+'STE.Operational.Shannon.Law.predict_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predictCommon.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : (Quotient Q → ℝ) →ₗ[ℝ] Quotient P → ℝ
+'STE.Operational.Shannon.Law.predictCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predictCommon_apply.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) (f : Quotient Q → ℝ) (a : Quotient P) :
+  (μ.predictCommon P Q) f a = ∑ b, μ.reference P Q a b / μ.blockMass P a * f b
+'STE.Operational.Shannon.Law.predictCommon_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predict_eq_iff_info.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : μ.predict P Q = μ.predictCommon P Q ↔ μ.conditionalInfo P Q = 0
+'STE.Operational.Shannon.Law.predict_eq_iff_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predict_eq_iff_class.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : μ.predict P Q = μ.predictCommon P Q ↔ STE.Operational.Incidence.Full P Q ∧ μ.logClass P Q = 0
+'STE.Operational.Shannon.Law.predict_eq_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Law.predict_eq_iff_entropy.{u_1} {Ω : Type u_1} [Fintype Ω] (μ : STE.Operational.Shannon.Law Ω)
+  (P Q : Setoid Ω) : μ.predict P Q = μ.predictCommon P Q ↔ μ.H (P ⊓ Q) + μ.H (P ⊔ Q) = μ.H P + μ.H Q
+'STE.Operational.Shannon.Law.predict_eq_iff_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]

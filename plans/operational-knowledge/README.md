@@ -1,8 +1,8 @@
 # STE, Shannon’s information lattice and cohomology
 
 **325 of 498 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
-[Theorem graph and index](../../tools/theorems/README.md) · Compiled proof references, reverse links and shortest paths.
 
+[Theorem graph and index](../../tools/theorems/README.md) · Compiled proof references, reverse links and shortest paths.
 
 [Vigneaux · Shannon entropy as a class](Vigneaux.md) · [Operators, data and outcomes](OperatorData.md) · [Prior work and novelty](PriorArt.md)
 
@@ -12,9 +12,9 @@
 
 [Evidence and action](Lazarev.md) · R38–42, the [52 references](Lazarev-references.tsv) and a [Lean budget reduction](../../lean/Ste/Operational/Literature/R39/Checks.lean) for tasks with a required statistic.
 
-[Local information and extension](Reading43.md) · R43–46, the checked policy cost bounds, triangle and [Lean audit](AuditContexts.lean).
+[Local information and extension](Reading43.md) · R43–46, the checked singleton reconstruction, policy cost bounds, triangle and [Lean audit](AuditContexts.lean).
 
-[Conditional expectation and common information](OperatorReading.md) · R47–48 and possible finite operator tests.
+[Conditional expectation and common information](OperatorReading.md) · R47–48, the checked finite prediction criterion and open norm questions.
 
 This is the working plan for STE, the information lattice and cohomology. The 359 original IDs, 32 Shannon tasks, 65 operator and data tasks and 42 Vigneaux tasks share one dependency graph. The 49 literature work orders track reading and translation separately. The current evidence covers finite models, examples and selected comparisons. Independent review and the process model remain open. Manuscript drafting is blocked.
 

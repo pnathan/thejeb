@@ -63,9 +63,12 @@ The full default Lake build passed locally with the new action laws. The verifie
 | [Evidence and action](AuditR39.lean) | 20 | [Types and axioms](declarations-R39.txt) |
 | [Contexts, processes and action costs](AuditContexts.lean) | 142 | [Types and axioms](declarations-Contexts.txt) |
 | [Conditioning actions](AuditOperators2.lean) | 26 | [Types and axioms](declarations-Operators2.txt) |
+| [Reconstruction and prediction](AuditPrediction.lean) | 16 | [Types and axioms](declarations-Prediction.txt) |
+
+The last 16 declarations cover two supplementary comparisons. [Labeled singleton tests](Reading43.md) recover a positive finite law on at least three worlds. [Prediction](OperatorReading.md) compares two linear maps on payoffs, linking equality of the maps to the Shannon lattice and the incidence class. Both comparisons sit outside the 498 scheduled cards.
 
 The contexts audit contains 91 declarations for 17 existing cards and 51 additional definitions and results, including the section-count bounds, conditional policy cost, parity example and unchanged joint entropy. The 51 are supplemental and do not inflate the card count.
 
 The R39 audit is a separate literature comparison. It includes a policy reduction at any budget, the four-world example and a curvature test. It leaves the card counts unchanged. See the [reading note](Lazarev.md).
 
-All 900 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.
+All 916 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.

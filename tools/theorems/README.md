@@ -7,7 +7,7 @@ Choose a successful build for the revision of interest. Download the `theorem-gr
 ## Maintaining it
 
 1. Write the proof and import its module through `Ste` or `TidesExe`. Use the existing [audit process](../../plans/operational-knowledge/Queue.md) for work tied to proof cards.
-2. Push to `work`, `main`, `codex`, or a `research/**` branch, or open a pull request. The Lean workflow generates a new graph for that checkout. It fails on omitted tracked Lean modules, unresolved project edges, conflicting duplicate records, or missing declarations referenced by the queue and saved audits.
+2. Push to `work`, `main`, `codex`, or a `research/**` branch, or open a pull request. The Lean workflow generates a new graph for that checkout. It rejects edits to graph inputs during a build. It also fails on omitted tracked Lean modules, unresolved project edges, conflicting duplicate records, or missing declarations referenced by the queue and saved audits.
 3. Update the research plan by hand when an interpretation, a literature comparison or a dispatch prerequisite changes. No one needs to transcribe theorem edges. Generated files live under the ignored `build/theorems/` directory.
 
 To recreate any compatible checkout locally with its pinned Lean and Mathlib versions, run from the repository root

@@ -17,6 +17,17 @@ PLAN = ROOT / "plans/operational-knowledge"
 OUT = ROOT / "build/theorems"
 
 
+def inputs():
+    # Other writers can finish proofs while a local build is running. Never
+    # pair an old .olean with the hash (or commit URL) of a newer source.
+    paths = [*LEAN.glob("*.lean"), *(LEAN / "Ste").rglob("*.lean"),
+             LEAN / "lean-toolchain", LEAN / "lakefile.toml", LEAN / "lake-manifest.json",
+             PLAN / "proof-queue.tsv", *PLAN.glob("declarations*.txt"),
+             HERE / "Extract.lean", HERE / "viewer.html"]
+    return (subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT),
+            {path: hashlib.sha256(path.read_bytes()).digest() for path in paths})
+
+
 def extract():
     subprocess.run(["lake", "build"], cwd=LEAN, check=True)
     with tempfile.TemporaryDirectory() as temp:
@@ -137,7 +148,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    write(enrich(extract()), args.check)
+    before = inputs()
+    graph = enrich(extract())
+    if inputs() != before:
+        raise SystemExit("Graph inputs changed mid-build. Rerun after the edits finish.")
+    write(graph, args.check)
 
 
 def write(data, check=False):
