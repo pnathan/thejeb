@@ -477,3 +477,50 @@ and verify its decomposition for finite auxiliary laws; then treat the
 conditional-maximal-correlation constraint as a separate operator predicate.
 The endpoint GK object is the deterministic common statistic already studied
 in R19, but it is not identical to an arbitrary supported-pair statistic.
+
+\paragraph{R49. \citet{reid2011informationdivergencerisk}, JMLR 12 (2011),
+printed pp.~749--750 (PDF pp.~19--20), 768 (PDF p.~38), 770--771 (PDF
+pp.~40--41), 794 (PDF p.~64).} Theorem~8 identifies the statistical
+information of a binary task under proper loss with Bregman information.
+The statistical information is the reduction in Bayes risk from prior to
+posterior. Theorem~9 relates this reduction to an $f$-divergence of the two
+class-conditional laws. Theorem~25 gives a tight pointwise bound from
+cost-sensitive classification regret to proper-surrogate regret. In Section~7.2,
+Theorem~31 and Corollary~32 strengthen Pinsker's inequality. Appendix~E
+uses $V=2\sup_A|P(A)-Q(A)|$ and states $D(P\Vert Q)\geq V^2/2$.
+With our convention $V=2\,\mathrm{TV}$ this gives
+$D\geq2\,\mathrm{TV}^2$. The Lean comparison proves the finite conditional
+bound with an independent scalar estimate in \texttt{loss\_pinsker}.
+For payoffs between zero and one, \texttt{policy\_gain\_le\_info} then
+bounds the expected advantage of a finer reading. The full proper-loss
+representation and the optimal divergence bounds remain open here.
+
+\paragraph{R50. \citet{xu2017informationtheoreticgeneralization}, arXiv v2,
+Lemma~1 and Theorem~1, PDF pp.~3--4.} A randomized learner observes an
+i.i.d. sample $S\sim\mu^n$. If every loss $\ell(w,Z)$ is
+$\sigma$-sub-Gaussian under $\mu$, the expected population-minus-empirical
+risk is at most $\sqrt{2\sigma^2 I(S;W)/n}$. Taking
+$\sigma=(b-a)/2$ for losses in $[a,b]$ yields
+$(b-a)\sqrt{I(S;W)/(2n)}$. Theorem~2 instead uses information about the
+vector of empirical risks. The sampling and expectation hypotheses matter.
+Neither formula directly certifies an individual decision. An independent
+finite-sample specialization would require an i.i.d. product law and the
+sub-Gaussian estimate. The current local guarantee uses conditional laws
+at a fixed observation.
+
+\paragraph{R51. \citet{bertschinger2014blackwell}, arXiv v1,
+pp.~3--10.} Theorem~4 compares the informativeness of channels by
+postprocessing and by performance on decision problems. Proposition~9
+identifies the binary-action order with inclusion of zonotopes. In
+Example~18 a channel with four outputs simulates every binary test of a
+three-output channel. No single stochastic postprocessing matrix converts
+the first channel to the second. The Lean comparison constructs the
+simulator and rounds a randomized binary rule to a deterministic one.
+For a uniform input and reward one for avoiding the true state, three
+actions allow the second channel to attain one while the first is bounded
+by $5/6$. This finite comparison isolates the role of the action menu.
+Proposition~16 gives a lattice for two input states. Theorem~19 shows
+that the general order can lack meets and joins above two input states.
+Those geometric results remain separate mechanization targets.
+Shannon's partition lattice concerns deterministic observations of one
+fixed world set.

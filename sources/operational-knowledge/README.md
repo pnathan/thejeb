@@ -1,6 +1,6 @@
 # Primary sources for STE and information
 
-The register now holds 44 verified PDF copies across 43 records. Eight attribution-licensed copies are stored here unchanged. Three were already available in the project. Thirty-three, including the R38 preprint and R43–48, are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
+The register now holds 47 verified PDF copies across 46 records. Eight attribution-licensed copies are stored here unchanged. Three were already available in the project. Thirty-six, including the R38 preprint and R43–51, are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
 
 [Working annotations](../../papers/notes/operational-bibliography/first-wave.tex) · [Source claims](../../plans/operational-knowledge/source-claims.tsv) · [Full acquisition queue](../../plans/operational-knowledge/Sources.md)
 
@@ -51,6 +51,9 @@ The [R39 reference register](../../plans/operational-knowledge/Lazarev-reference
 | [R46 Constantin and Döring](constantin2012contextual/source.json) | Private, arXiv v1 | Abstract, p. 1. Reconstruction of quantum states, pp. 2–4. |
 | [R47 Yu 2019](yu2019conditionalcorrelations/source.json) | Private, arXiv v2 | Theorems 2, 4, 5 and 7, PDF pp. 3–8; Definition 6 and Propositions 1–2, PDF pp. 11–12. |
 | [R48 Yu, Li & Chen 2017](yu2017generalizedcommon/source.json) | Private, arXiv v3 | Definitions 8–9 and Lemma 15, PDF p. 16; common-information extraction results, §§V–VI. |
+| [R49 Reid & Williamson 2011](reidwilliamson2011binary/source.json) | Private, JMLR journal PDF | Theorems 8–9, printed pp. 749–750; Theorem 25, p. 768; Pinsker Appendix E, p. 794; Theorem 31/Corollary 32, pp. 770–771. |
+| [R50 Xu & Raginsky 2017](xuraginsky2017generalization/source.json) | Private, arXiv v2 | Lemma 1 and Theorem 1, PDF pp. 3–4. Specialize the sub-Gaussian bound to bounded losses. |
+| [R51 Bertschinger & Rauh](bertschinger2014blackwell/source.json) | Private, arXiv v1 | [Binary decisions and channel simulation](../../plans/operational-knowledge/DecisionSufficiency.md), pp. 6–10. |
 
 Scans were checked visually for the key passages. OCR is a discovery aid. The corrected reprint of Shannon 1948 was excluded from the scan counts. The R02 reprint and journal record have different dates and page numbers. Cite the reprint page for every passage checked here. The journal layout is still unavailable.
 

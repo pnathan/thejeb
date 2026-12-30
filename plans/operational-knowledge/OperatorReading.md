@@ -2,6 +2,8 @@
 
 **First pass: 2026-12-30.** Two versioned, freely available primary papers provide the strongest direct match found for the finite-law information work. Their private PDFs and hashes are recorded in the R47/R48 source manifests. The key comparison is not “entropy equals an operator norm”: entropy budgets and maximal correlation measure different things. R47 supplies the conditional-expectation/operator bridge; R48 constrains an information budget by that dependence measure.
 
+[Decision sufficiency](DecisionSufficiency.md) gives the quantitative bound and the exact test for a finite menu. [Quantitative reading](QuantitativeReading.md) covers R49–50.
+
 ## What Lean establishes
 
 Let $P,Q$ be readings of one finite world set with strictly positive weights. Write $C=P\sqcup Q$ for their greatest common abstraction in the project's refinement order. A payoff $f$ assigns a real number to each $Q$ outcome. Compare two ways to predict it after observing $P=a$.

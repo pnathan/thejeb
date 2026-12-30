@@ -13,6 +13,7 @@ in CI on every push to `main`); papers are written in LaTeX and built.
 
 ## STE and Shannon research plan
 
+- [When does common information suffice for a decision?](plans/operational-knowledge/DecisionSufficiency.md)
 - [Theorem index, interactive dependency graph and regeneration](tools/theorems/README.md)
 - [Vigneaux and Shannon entropy in degree one](plans/operational-knowledge/Vigneaux.md) · [Operators, data and outcomes](plans/operational-knowledge/OperatorData.md) · [Prior work](plans/operational-knowledge/PriorArt.md)
 - [Full Lean plan and work assignments](plans/operational-knowledge/README.md)

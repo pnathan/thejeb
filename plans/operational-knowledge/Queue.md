@@ -12,7 +12,7 @@
 | Vigneaux | 15 | 27 | 42 |
 | **All** | **325** | **173** | **498** |
 
-The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The previous run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). A later run added 17 cards across R02.21–23, OD.52–55, OD.64–65, V.04–09 and V.17–18. V.10–13 cover action composition, pullbacks and measurability. A [separate comparison](Reading43.md) treats action costs, extension counts and empirical models. The 51 source work orders have their own acceptance criteria. Their review remains pending.
+The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The previous run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). A later run added 17 cards across R02.21–23, OD.52–55, OD.64–65, V.04–09 and V.17–18. V.10–13 cover action composition, pullbacks and measurability. A [separate comparison](Reading43.md) treats action costs, extension counts and empirical models. The 54 source work orders have their own acceptance criteria. Their review remains pending.
 
 ## What to read first
 
@@ -48,7 +48,7 @@ Use Lean and Mathlib v4.32.0 from the pinned project. From the repository root r
 python3 plans/operational-knowledge/verify.py --lean
 ```
 
-The full default Lake build passed locally with the new action laws. The verifier checks reports byte for byte as well as file hashes, dependency closure, card status and the axiom lists. Without `--lean` it checks the saved reports and queue without recompilation. Existing warnings in other project modules remain. There is no remote CI result for this run.
+The full default Lake build passed locally with the decision results and channel comparison. The verifier checks reports byte for byte as well as file hashes, dependency closure, card status and the axiom lists. Without `--lean` it checks the saved reports and queue without recompilation. Existing warnings in other project modules remain. There is no remote CI result for this run.
 
 | Audit | Declarations | Output |
 |---|---:|---|
@@ -64,11 +64,15 @@ The full default Lake build passed locally with the new action laws. The verifie
 | [Contexts, processes and action costs](AuditContexts.lean) | 142 | [Types and axioms](declarations-Contexts.txt) |
 | [Conditioning actions](AuditOperators2.lean) | 26 | [Types and axioms](declarations-Operators2.txt) |
 | [Reconstruction and prediction](AuditPrediction.lean) | 16 | [Types and axioms](declarations-Prediction.txt) |
+| [Local and global decisions](AuditSufficiency.lean) | 56 | [Types and axioms](declarations-Sufficiency.txt) |
+| [R51 channel comparison](AuditChannels.lean) | 31 | [Types and axioms](declarations-Channels.txt) |
 
-The last 16 declarations cover two supplementary comparisons. [Labeled singleton tests](Reading43.md) recover a positive finite law on at least three worlds. [Prediction](OperatorReading.md) compares two linear maps on payoffs, linking equality of the maps to the Shannon lattice and the incidence class. Both comparisons sit outside the 498 scheduled cards.
+The [decision comparisons](DecisionSufficiency.md) add 87 declarations to the audits. They cover all finite action menus for a known coarsening, a sharp local tolerance, an expected value bound, and the limitation of binary comparisons for unrelated channels. These are supplementary results outside the original card counts.
+
+The 16 declarations in the prediction audit cover two supplementary comparisons. [Labeled singleton tests](Reading43.md) recover a positive finite law on at least three worlds. [Prediction](OperatorReading.md) compares two linear maps on payoffs, linking equality of the maps to the Shannon lattice and the incidence class. Both comparisons sit outside the 498 scheduled cards.
 
 The contexts audit contains 91 declarations for 17 existing cards and 51 additional definitions and results, including the section-count bounds, conditional policy cost, parity example and unchanged joint entropy. The 51 are supplemental and do not inflate the card count.
 
 The R39 audit is a separate literature comparison. It includes a policy reduction at any budget, the four-world example and a curvature test. It leaves the card counts unchanged. See the [reading note](Lazarev.md).
 
-All 916 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.
+All 1,003 reported declarations use subsets of `propext`, `Classical.choice` and `Quot.sound`. The audits check the formal statements. They cannot certify that a translation captures the author's intended model. Keep source review, comparison to published cohomology complexes and manuscript approval separate.

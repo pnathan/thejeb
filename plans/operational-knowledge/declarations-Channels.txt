@@ -1,0 +1,103 @@
+STE.Operational.R51.Channel.{u_1, u_2} (S : Type u_1) (Y : Type u_2) : Type (max u_1 u_2)
+'STE.Operational.R51.Channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.Stochastic.{u_1, u_2} {S : Type u_1} {Y : Type u_2} [Fintype Y]
+  (κ : STE.Operational.R51.Channel S Y) : Prop
+'STE.Operational.R51.Stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.Postprocesses.{u_1, u_2, u_3} {S : Type u_1} {Y : Type u_2} {Z : Type u_3} [Fintype Y] [Fintype Z]
+  (κ : STE.Operational.R51.Channel S Y) (μ : STE.Operational.R51.Channel S Z) : Prop
+'STE.Operational.R51.Postprocesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.testValue.{u_1, u_2} {S : Type u_1} {Y : Type u_2} [Fintype Y] (κ : STE.Operational.R51.Channel S Y)
+  (test : Y → ℝ) (s : S) : ℝ
+'STE.Operational.R51.testValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.BinaryTest.{u_1} {Y : Type u_1} (t : Y → ℝ) : Prop
+'STE.Operational.R51.BinaryTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.kappa : STE.Operational.R51.Channel (Fin 3) (Fin 4)
+'STE.Operational.R51.kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.mu : STE.Operational.R51.Channel (Fin 3) (Fin 3)
+'STE.Operational.R51.mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.kappa_stochastic : STE.Operational.R51.Stochastic STE.Operational.R51.kappa
+'STE.Operational.R51.kappa_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.mu_stochastic : STE.Operational.R51.Stochastic STE.Operational.R51.mu
+'STE.Operational.R51.mu_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.no_stochastic_postprocessing :
+  ¬STE.Operational.R51.Postprocesses STE.Operational.R51.kappa STE.Operational.R51.mu
+'STE.Operational.R51.no_stochastic_postprocessing' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.sharedValue (t : Fin 3 → ℝ) : ℝ
+'STE.Operational.R51.sharedValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.simulator (t : Fin 3 → ℝ) : Fin 4 → ℝ
+'STE.Operational.R51.simulator' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.shared_bounds (t : Fin 3 → ℝ) (ht : STE.Operational.R51.BinaryTest t) :
+  0 ≤ STE.Operational.R51.sharedValue t ∧
+    STE.Operational.R51.sharedValue t ≤ 1 ∧
+      0 ≤ t 0 + t 1 - STE.Operational.R51.sharedValue t ∧
+        t 0 + t 1 - STE.Operational.R51.sharedValue t ≤ 1 ∧
+          0 ≤ t 0 + t 2 - STE.Operational.R51.sharedValue t ∧
+            t 0 + t 2 - STE.Operational.R51.sharedValue t ≤ 1 ∧
+              0 ≤ t 1 + t 2 - STE.Operational.R51.sharedValue t ∧ t 1 + t 2 - STE.Operational.R51.sharedValue t ≤ 1
+'STE.Operational.R51.shared_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.simulator_valid (t : Fin 3 → ℝ) (ht : STE.Operational.R51.BinaryTest t) :
+  STE.Operational.R51.BinaryTest (STE.Operational.R51.simulator t)
+'STE.Operational.R51.simulator_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.simulator_matches (t : Fin 3 → ℝ) (i : Fin 3) :
+  STE.Operational.R51.testValue STE.Operational.R51.kappa (STE.Operational.R51.simulator t) i =
+    STE.Operational.R51.testValue STE.Operational.R51.mu t i
+'STE.Operational.R51.simulator_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.all_binary_tests_simulable (t : Fin 3 → ℝ) :
+  STE.Operational.R51.BinaryTest t →
+    ∃ u,
+      STE.Operational.R51.BinaryTest u ∧
+        ∀ (i : Fin 3),
+          STE.Operational.R51.testValue STE.Operational.R51.kappa u i =
+            STE.Operational.R51.testValue STE.Operational.R51.mu t i
+'STE.Operational.R51.all_binary_tests_simulable' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.differentReward (state action : Fin 3) : ℝ
+'STE.Operational.R51.differentReward' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.uniformValue.{u_1} {Y : Type u_1} [Fintype Y] (κ : STE.Operational.R51.Channel (Fin 3) Y)
+  (d : Y → Fin 3) : ℝ
+'STE.Operational.R51.uniformValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.missingState : Fin 3 → Fin 3
+'STE.Operational.R51.missingState' depends on axioms: [propext]
+STE.Operational.R51.mu_value_one :
+  STE.Operational.R51.uniformValue STE.Operational.R51.mu STE.Operational.R51.missingState = 1
+'STE.Operational.R51.mu_value_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.reward_le_one (i j : Fin 3) : STE.Operational.R51.differentReward i j ≤ 1
+'STE.Operational.R51.reward_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.shared_reward_sum (j : Fin 3) :
+  STE.Operational.R51.differentReward 0 j + STE.Operational.R51.differentReward 1 j +
+      STE.Operational.R51.differentReward 2 j =
+    2
+'STE.Operational.R51.shared_reward_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.kappa_value_le (d : Fin 4 → Fin 3) :
+  STE.Operational.R51.uniformValue STE.Operational.R51.kappa d ≤ 5 / 6
+'STE.Operational.R51.kappa_value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.three_action_gap :
+  ∃ d,
+    STE.Operational.R51.uniformValue STE.Operational.R51.mu d = 1 ∧
+      ∀ (e : Fin 4 → Fin 3), STE.Operational.R51.uniformValue STE.Operational.R51.kappa e ≤ 5 / 6
+'STE.Operational.R51.three_action_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.indicatorTest.{u_2} {Y : Type u_2} (s : Y → Bool) (y : Y) : ℝ
+'STE.Operational.R51.indicatorTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.indicatorTest_valid.{u_2} {Y : Type u_2} (s : Y → Bool) :
+  STE.Operational.R51.BinaryTest (STE.Operational.R51.indicatorTest s)
+'STE.Operational.R51.indicatorTest_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.binaryReward.{u_1, u_2} {S : Type u_1} {Y : Type u_2} [Fintype S] [Fintype Y] (p : S → ℝ)
+  (r : S → Bool → ℝ) (K : STE.Operational.R51.Channel S Y) (t : Y → ℝ) : ℝ
+'STE.Operational.R51.binaryReward' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.outputGain.{u_1, u_2} {S : Type u_1} {Y : Type u_2} [Fintype S] (p : S → ℝ) (r : S → Bool → ℝ)
+  (K : STE.Operational.R51.Channel S Y) (y : Y) : ℝ
+'STE.Operational.R51.outputGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.binaryReward_expand.{u_1, u_2} {S : Type u_1} {Y : Type u_2} [Fintype S] [Fintype Y] (p : S → ℝ)
+  (r : S → Bool → ℝ) (K : STE.Operational.R51.Channel S Y) (t : Y → ℝ) :
+  STE.Operational.R51.binaryReward p r K t = ∑ x, p x * r x false + ∑ y, t y * STE.Operational.R51.outputGain p r K y
+'STE.Operational.R51.binaryReward_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.deterministic_rounding.{u_1, u_2} {S : Type u_1} {Y : Type u_2} [Fintype S] [Fintype Y] (p : S → ℝ)
+  (r : S → Bool → ℝ) (K : STE.Operational.R51.Channel S Y) (t : Y → ℝ) (ht : STE.Operational.R51.BinaryTest t) :
+  ∃ s,
+    STE.Operational.R51.binaryReward p r K t ≤
+      STE.Operational.R51.binaryReward p r K (STE.Operational.R51.indicatorTest s)
+'STE.Operational.R51.deterministic_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R51.kappa_binary_dominates (prior : Fin 3 → ℝ) (rwd : Fin 3 → Bool → ℝ) (rule : Fin 3 → Bool) :
+  ∃ s,
+    STE.Operational.R51.binaryReward prior rwd STE.Operational.R51.mu (STE.Operational.R51.indicatorTest rule) ≤
+      STE.Operational.R51.binaryReward prior rwd STE.Operational.R51.kappa (STE.Operational.R51.indicatorTest s)
+'STE.Operational.R51.kappa_binary_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
