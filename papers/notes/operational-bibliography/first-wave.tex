@@ -369,3 +369,61 @@ with additivity. The transformed surprisal $u(x)$ must have
 $x u(x)\to 0$ at zero. Track that endpoint before extending any
 positive-law proof to empty cells. R37, \S2.2, references 20--21,
 led to R41 and R42.
+
+\clearpage
+\section*{Extensions, information and local decisions}
+
+\paragraph{R43. \citet{saraiva2026semanticentropy}, v2, pp.~4--11.}
+A compressed proof leaves several possible choices of where to discharge an
+assumption. Fix a witness of closure failure. Which choices can vary without
+affecting that witness? For the free selectors $F$, each with a nonempty
+domain $D_s$, Definition~1 and Proposition~1 give
+\[
+  H_{\rm sem}(D)=\log_2|\Gamma(E)|=
+  \log_2\left(\prod_{s\in F}|D_s|\right)=\sum_{s\in F}\log_2|D_s|.
+\]
+Restrictions in this presheaf are projections, so every combination of
+free choices is a section. Theorem~1 uses the collapse-propagation
+and frontier assumptions. The density argument in Theorem~2 needs
+the entropy to lie within $O(\log m)$ bits of the input length.
+Theorem~3 concerns quantum verification.
+
+\emph{STE comparison.} Count extensions of a realized reading inside
+the feasible world set. The Lean lemma \texttt{Extensions.free\_choices}
+recovers the formula in nats given a bijection with the product.
+For correlated choices, \texttt{scope\_balance} bounds the remaining
+Shannon entropy by the expected log count. Equality requires uniform
+weights within each observed cell. These checks leave the proof-specific
+and quantum results open.
+
+\paragraph{R44. \citet{constantin2015sheaf}, v1, Chapters~2 and~7.}
+Section~2.2 (printed pp.~22--28, PDF pp.~36--42) describes local
+distributions on assignments. Equation~(2.2.2) requires their marginals
+to agree on shared measurements. A joint distribution extending them
+gives a hidden-variable realization. For the equivalence with
+factorizable models see \citet[Theorem~8.1]{abramsky2011sheaf}.
+The triangle in \citet[pp.~8--9]{abramsky2012cohomology} requires
+opposite bits on each edge. Our Lean check \texttt{Triangle.parity}
+classifies all eight choices of equality or inequality for fair
+binary pairs. Local entropies coincide throughout, while the parity
+of the number of inequality edges decides whether a joint law exists.
+
+Definition~7.2.3 (printed p.~128, PDF p.~142) assigns to each commutative
+context the Shannon entropy of its projection probabilities. Refining a
+context increases entropy weakly. Appendix~A tests a different question,
+subadditivity at entangled contexts. The analogue for STE is to ask which
+information inequalities depend on a particular product structure.
+
+\paragraph{R45. \citet{haeusler2025horizontal}, v5, pp.~31--32, 49, 58.}
+R43 reference~9. Definition~12 specifies the colored graph and ancestor
+data of a dag-like derivability structure. Definition~23 imposes validity
+conditions. Theorem~21 concerns preservation under a restricted collection
+of compression rules. Test which assignments respect these conditions
+before interpreting a free product as the set of valid derivations.
+
+\paragraph{R46. \citet{constantin2012contextual}, v1, pp.~1--4.}
+R44 reference~54. In dimension at least three, the authors reconstruct
+a density matrix from the full contextual entropy profile. They seek a
+minimizing maximal context and use binary projection tests. For Shannon's
+lattice, ask how small a family of labeled partitions determines a finite
+law or a task cost. The triangle shows why the available contexts matter.

@@ -30,6 +30,11 @@ import Ste.Operational.TaskProduct
 import Ste.Operational.TaskSupport
 import Ste.Operational.TaskWitness
 import Ste.Operational.TaskOutcome
+import Ste.Operational.Literature.R02.Machine
+import Ste.Operational.Literature.R21.Adapted
+import Ste.Operational.Literature.R43.Local
+import Ste.Operational.Literature.R44.Triangle
+import Ste.Operational.Recoding
 
 /-!
 Feasible observations, their common information and incidence cohomology.

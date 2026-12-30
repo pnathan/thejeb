@@ -2,7 +2,7 @@
 
 [Shared signatures, dispatch protocol and proof gates](README.md) · [Source register](Sources.md)
 
-**Current work** — OD.52 quotient targets and OD.64 recoding. OD.37–40 are checked. Take V.10 when released. See [Vigneaux](Vigneaux.md) and [operators and data](OperatorData.md).
+**Current work** — V.10 action composition and OD.62 local constancy. OD.52–55 and OD.64–65 are checked. See [Vigneaux](Vigneaux.md) and [operators and data](OperatorData.md).
 
 These rows preserve the original assignments. Use the [merged queue](proof-queue.tsv) for active dependencies, Shannon cards and actual Lean files. See [checked cards](checked.tsv) for build evidence. See also the [source proof queue](source-proofs.tsv). Work down a released module in table order. If an external module is pending, take a ready module or source packet. Within each row the ID is stable and the declaration stem is provisional. Only the coordinator edits shared files. A source ID is a reading assignment, never a proof premise.
 

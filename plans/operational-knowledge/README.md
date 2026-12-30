@@ -1,6 +1,6 @@
 # STE, Shannon’s information lattice and cohomology
 
-**304 of 498 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
+**321 of 498 proof cards checked locally** · [Merged queue](proof-queue.tsv) · [Progress and next proofs](Queue.md) · [Lean evidence](checked.tsv) · [Shannon passages](R02.md)
 
 [Vigneaux · Shannon entropy as a class](Vigneaux.md) · [Operators, data and outcomes](OperatorData.md) · [Prior work and novelty](PriorArt.md)
 
@@ -10,7 +10,9 @@
 
 [Evidence and action](Lazarev.md) · R38–42, the [52 references](Lazarev-references.tsv) and a [Lean budget reduction](../../lean/Ste/Operational/Literature/R39/Checks.lean) for tasks with a required statistic.
 
-This is the working plan for STE, the information lattice and cohomology. The 359 original IDs, 32 Shannon tasks, 65 operator and data tasks and 42 Vigneaux tasks share one dependency graph. The 45 literature work orders track reading and translation separately. The current evidence covers finite models, examples and selected comparisons. Independent review and the process model remain open. Manuscript drafting is blocked.
+[Local information and extension](Reading43.md) · R43–46, the checked policy cost bounds, triangle and [Lean audit](AuditContexts.lean).
+
+This is the working plan for STE, the information lattice and cohomology. The 359 original IDs, 32 Shannon tasks, 65 operator and data tasks and 42 Vigneaux tasks share one dependency graph. The 49 literature work orders track reading and translation separately. The current evidence covers finite models, examples and selected comparisons. Independent review and the process model remain open. Manuscript drafting is blocked.
 
 **What is the cohomology of information?** Start with a feasible set of worlds, restrict them to two observable scopes and form their information partitions. Can we recover the common information, the defect of the lattice inequality and an obstruction to conditional independence from one explicit complex? How do they change as we relax noisy evidence? A separate operational test asks when a local answer or fooling certificate remains valid even though no global choice works.
 
@@ -26,19 +28,19 @@ This is the working plan for STE, the information lattice and cohomology. The 35
 | Change observations or evidence | T70–93, L94–104, S105–111 | A functor to rational vector spaces, the four controls below and a noise transition are checked. |
 | Test the time model | R02.15–20 | A repeated bit exposes a separation issue. Deadline histories distinguish instantaneous recovery from shift invertibility. |
 | Price a structured outcome | OD.01–44 | The menu lattice, sparse-support controls, finite witnesses and additive budget criterion are checked. |
-| Compare to established results | OD.45–65 | Test predictive compression, invariant control, quotient graphs and recoding. |
-| Mechanize Vigneaux | V.01–42 | V.01–03 checked. Next prove functoriality, build the information structure and reduce the binary equation. |
-| Extend to processes | R02.21–32 | Start with prefix laws and machine composition. Check the model before claiming a metric on processes or its lattice operations. |
+| Compare to established results | OD.45–65 | OD.52–55 and OD.64–65 checked. Next compare predictive compression and invariant control. |
+| Mechanize Vigneaux | V.01–42 | V.01–09 and V.17–18 checked. Next prove the action and measurability laws. |
+| Extend to processes | R02.21–32 | R02.21–23 checked. Specify inverse and delay conventions next. Check the model before claiming a metric on processes or its lattice operations. |
 
 The finite answer to the organizing question has two parts. In the incidence complex, H⁰ records statistics shared by the readings. H¹ measures joint statistics up to additive contributions from the individual readings. Its dimension counts independent cycles. With probabilities, a **specific class** in real H¹ and a **separate support test** together characterize equality in the entropy inequality. Equivalence to a published information-cohomology theory or a sheaf cohomology comparison still needs its own formal proof.
 
 | Work list | Scope | Next task | Further responsibilities |
 |---|---:|---|---|
-| [Sol](Sol.md) | 120 original cards | V.04 and OD.45 | Sections, entropy, policies, noise, weighted examples |
-| [Terra](Terra.md) | 113 original cards | V.06 and OD.49 | Incidence, observation maps, conditioning, conflicts, Dowker complexes |
-| [Luna](Luna.md) | 126 original cards | OD.52 and OD.64 | Cohomology, functoriality, weighted class and action sheaf |
-| [Shannon comparison](R02.md) | 32 added cards | R02.21–32 | Process assumptions, independence, timing and separation |
-| [Primary sources](Sources.md) | R01–42 | Acquire originals and annotate | [45 work orders](source-proofs.tsv) with independent review |
+| [Sol](Sol.md) | 120 original cards | R02.25 and OD.45 | Sections, entropy, policies, noise, weighted examples |
+| [Terra](Terra.md) | 113 original cards | V.12 and R02.24 | Incidence, observation maps, conditioning, conflicts, Dowker complexes |
+| [Luna](Luna.md) | 126 original cards | V.10 and OD.62 | Cohomology, functoriality, weighted class and action sheaf |
+| [Shannon comparison](R02.md) | 32 added cards | R02.24–32 | Process assumptions, independence, timing and separation |
+| [Primary sources](Sources.md) | R01–46 | Acquire originals and annotate | [49 work orders](source-proofs.tsv) with independent review |
 | [Source mechanization](Mechanization.md) | Expands by edition | Inventory before claiming coverage | [Per-statement ledger](source-claims.tsv) and proof packets up to full papers |
 
 The [original dispatch table](obligations.tsv) preserves 334 proof cards, four seed checks and 21 extensions. For new work use the [merged queue](proof-queue.tsv). The two extension modules, Comparison and Persistence, are required for their stronger Dowker, reconstruction and comparison claims. Stop at an audited library and bibliography.

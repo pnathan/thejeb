@@ -17,9 +17,9 @@
   "format": "PDF",
   "reuse": "Existing repository asset. Check rights before further distribution.",
   "status": "copy checked at listed locations",
-  "checked_location": "title page",
+  "checked_location": "Triangle example, pp. 8–9, and discussion of false positives.",
   "checked_on": "2026-12-30",
-  "annotation": null,
+  "annotation": "papers/notes/operational-bibliography/first-wave.tex",
   "cards": [
     "L25",
     "L31"

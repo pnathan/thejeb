@@ -24,7 +24,7 @@ def audits(run):
     reports = {}
     if run:
         subprocess.run(["lake", "build"], cwd=ROOT / "lean", check=True)
-    for suffix in ("", "R02", "Next", "R21", "R22", "R23", "TaskData", "Operators", "R39"):
+    for suffix in ("", "R02", "Next", "R21", "R22", "R23", "TaskData", "Operators", "R39", "Contexts"):
         source = HERE / (f"{suffix}.lean" if suffix in {"R22", "R23", "TaskData"} else f"Audit{suffix}.lean")
         output = HERE / ("declarations" + ("-" if suffix else "") + suffix + ".txt")
         text = output.read_text()

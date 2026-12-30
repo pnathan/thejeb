@@ -1,5 +1,7 @@
 work	owner	reviewer	related_cards	first_extraction	boundary_check	status
 R01	Sol	Terra	S02 S65	Translate the cited feasibility definitions into indexed intersections and prove membership and restriction equivalences.	Record domain assumptions on ideality and truth.	passage notes, review pending
+R43	Luna	Sol	-	Read §§2–5 and record the selector-product presheaf, semantic-entropy count and CP/NF scope. Compare with the STE relation-complex obstruction.	Use R45 for DLDS definitions. Test constrained extensions separately.	selected passages annotated, review pending
+R44	Luna	Sol	-	Read §§2.2.1–3 and 7.2. Record events/distributions, marginal compatibility, global extension, and contextual entropy.	Trace global extension to R16 and contextual entropy to R46.	selected passages annotated, review pending
 R02	Sol	Terra	R02.01–32 S68 T64 L91 S89	Translate functional dependence into refinement and prove both universal properties in the original order.	Track the published distance and distinguish the counting variant.	finite comparisons checked, process targets and review open
 R03	Sol	Terra	T69 S102 L116	Extract the exact reconstruction and independence statements and reconcile all partitions and laws.	Check full support, zero probabilities and the quantifiers in each direction.	finite specialization checked, source review pending
 R04	Terra	Luna	T13 T14	Recover the original two-party monochromatic rectangle lemma under the source model.	Separate the product extension and its hypotheses.	retrieval attempted, no PDF
@@ -44,3 +46,5 @@ R39	Luna	Sol	OD.20 V.04	Compare Proposition 3.3 with the required statistic in j
 R40	Sol	Terra	-	Translate incomplete distributions into reference measures on finite sets.	Keep singleton normalization and the partial disjoint sum.	historical comparison, mechanization deferred
 R41	Terra	Luna	-	Compare the dilation equation with homogeneity of the generalized mean.	Keep the order range for incomplete distributions explicit.	historical comparison, mechanization deferred
 R42	Terra	Luna	-	Test the complete-law endpoint condition on transformed surprisals.	Positive-law formulas need an endpoint argument for zero weights.	historical comparison, mechanization deferred
+R45	Luna	Sol	-	Separate the data of a DLDS from its validity constraints.	Test whether independent selectors preserve validity before using a product of counts.	selected passages annotated, independent review pending
+R46	Luna	Sol	-	Trace reconstruction from the full context profile, including the binary projection tests.	Compare the dimension assumption and the available contexts with a sparse classical cover.	selected passages annotated, independent review pending

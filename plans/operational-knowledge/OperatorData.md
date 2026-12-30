@@ -1,6 +1,6 @@
 # Which distinctions make an outcome possible?
 
-**STE supplies feasible pairs. Shannon orders the readings. The rule for combining actions determines which outcomes those readings can realize.** The [merged queue](proof-queue.tsv) contains OD.01–65. OD.01–44 have local Lean checks. The [literature comparison](PriorArt.md) records where to expect prior art.
+**STE supplies feasible pairs. Shannon orders the readings. The rule for combining actions determines which outcomes those readings can realize.** The [merged queue](proof-queue.tsv) contains OD.01–65. OD.01–44, OD.52–55 and OD.64–65 have local Lean checks. The [literature comparison](PriorArt.md) records where to expect prior art.
 
 ## The smallest example
 
@@ -13,7 +13,7 @@ A task holder sees a bit t. A data holder sees a bit x. Each contributes a ratio
 
 Swapping the labels 1 and 2 preserves the partition of the four worlds. Both targets identify exactly the same pairs of worlds and therefore have equal entropy under any fixed law. The first target is achieved by contributing each bit. For an additive table, the sums of the two diagonals must agree. In the second they are 1 and 4. Even perfect separate readings cannot repair that discrepancy. A joint decoder allowed to apply the final swap would change the task.
 
-[OD.44](../../lean/Ste/Operational/TaskOutcome.lean) checks equality of the target partitions and the two different class tests. This isolates the **action law** as part of the problem. OD.64–65 ask which recodings preserve every such implementation.
+[OD.44](../../lean/Ste/Operational/TaskOutcome.lean) checks equality of the target partitions and the two different class tests. This isolates the **action law** as part of the problem. [OD.64–65](../../lean/Ste/Operational/Recoding.lean) prove that a rational recoding preserves all additive two-by-two tables exactly when it is affine. A nonzero slope also reflects implementability.
 
 ## Three different tests
 
@@ -43,15 +43,17 @@ For each task t, collect tasks s for which one policy, seeing the datum exactly,
 
 A witness to this failure rules out a universal coarsening. A fooling set in its usual rectangle setting instead gives a lower bound on the number of distinctions. Neither asserts that local knowledge is impossible.
 
+## Compression and the information price
+
+[OD.52–53 and OD.55](../../lean/Ste/Operational/Compressed.lean) implement a two-stage test on occupied edges. The target first has to descend to the pair of messages. After descent its rational class must vanish. Identifying the endpoints of a four-edge path preserves every joint distinction and creates a square with nonzero class. [OD.54](../../lean/Ste/Operational/CompressedCost.lean) proves attainment of the least joint entropy over any feasible family of message pairs on finite support. The same module treats a single unrestricted decoder, whose additional cost is the minimum conditional entropy of a valid action given the retained statistic. See [the two triangles and the local optimum theorem](Reading43.md).
+
 ## Next experiments
 
 | Cards | Lead | Falsifiable question |
 |---|---|---|
 | OD.45–48 | Sol | When do James’s two predictive statistics preserve actions? Start with independent inputs and the first target above. |
 | OD.49–51 | Terra | Does an invariant cover give a sufficient finite partition for one step? |
-| OD.52–55 | Luna, then Sol | Can merging readings create a cycle with nonzero class even though the target is constant on every merged cell? Test a path whose ends are identified. |
 | OD.56–60 | Terra | Characterize incomparable maximal pairs and support changes. Verify the triadic and Chu translations explicitly. |
 | OD.61–63 | Sol and Luna | Compare perfect expected success, local constancy and finite cover extraction. |
-| OD.64–65 | Luna | Classify the recodings that respect the fixed action law on all rational two-by-two tables. |
 
 [Discussion](Discussion.md) · [Proof files and audit](AuditOperators.lean) · [Signatures and axioms](declarations-Operators.txt). These are research notes. Source comparisons and review remain open.

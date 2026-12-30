@@ -20,7 +20,7 @@ The [Lean audit](declarations-R39.txt) checks ratio recovery, the identity for a
 
 **What this says about local knowledge.** In Shannon's refinement order, the two projections are incomparable. In one task a whole ratio cell is usable. In the other the same cell contains a conflict. Thus the choice of operator and admissible answers matters even when the laws and information budget have already been fixed.
 
-**A local obstruction to try next.** Put three equiprobable worlds in one ratio fiber, with safe menus $\{a,b\}$, $\{b,c\}$ and $\{c,a\}$. Any two worlds admit a common action. The three together admit none. The complex of jointly manageable subsets is the boundary of a triangle. Its three edges carry different forced actions, so their choices disagree on the overlaps. A pair and a singleton suffice as a partition. The predicted minimum extra cost in this fiber is the binary entropy of $1/3$, about $0.918$ bits. This is a hand calculation to formalize. It shows why a pairwise conflict graph alone misses information that a task requires.
+**A local obstruction to try next.** Put three equiprobable worlds in one ratio fiber, with safe menus $\{a,b\}$, $\{b,c\}$ and $\{c,a\}$. Any two worlds admit a common action. The three together admit none. The complex of jointly manageable subsets is the boundary of a triangle. Its three edges carry different forced actions, so their choices disagree on the overlaps. A pair and a singleton suffice as a partition. The predicted minimum extra cost in this fiber is the binary entropy of $1/3$, about $0.918$ bits. The stricter-than-zero and cheaper-than-full inequalities are now checked in [ActionCost](../../lean/Ste/Operational/Literature/R43/ActionCost.lean). The numerical value is a hand calculation. It shows why a pairwise conflict graph alone misses information that a task requires.
 
 ## 2. How much extra information does the task require?
 
@@ -33,7 +33,7 @@ Choose one safe action per observed cell. Two worlds in the same cell have the s
 
 **Local consequence.** Take $s=P/Q$ for two positive laws. First test whether $\bigcap_{w\in C} A(w)$ is nonempty on every occupied ratio fiber $C$. Wherever it is, no extra distinction is needed. Where it fails, refine within the fiber. For a unique answer $a(w)$ the pair $(s,a)$ is the coarsest joint solution. Multiple safe answers can give competing policies.
 
-**Next Shannon target, pending Lean.** In a finite model with a law on worlds, the chain rule suggests the incremental cost
+**Shannon target, now checked.** See [the minimum theorem](../../lean/Ste/Operational/CompressedCost.lean) and [local optimization](../../lean/Ste/Operational/Literature/R43/Local.lean). In a finite model with a law on worlds, the chain rule suggests the incremental cost
 
 $$\min_{f\ \mathrm{valid}} H(s,f)-H(s)
   =\min_{f\ \mathrm{valid}} H(f\mid s).$$

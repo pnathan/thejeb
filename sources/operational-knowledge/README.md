@@ -1,6 +1,6 @@
 # Primary sources for STE and information
 
-The register now holds 38 verified PDF copies across 37 records. Eight attribution-licensed copies are stored here unchanged. Three were already available in the project. Twenty-seven, including the R38 preprint, are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
+The register now holds 42 verified PDF copies across 41 records. Eight attribution-licensed copies are stored here unchanged. Three were already available in the project. Thirty-one, including the R38 preprint and R43–46, are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
 
 [Working annotations](../../papers/notes/operational-bibliography/first-wave.tex) · [Source claims](../../plans/operational-knowledge/source-claims.tsv) · [Full acquisition queue](../../plans/operational-knowledge/Sources.md)
 
@@ -13,11 +13,11 @@ The [R39 reference register](../../plans/operational-knowledge/Lazarev-reference
 | [R03 Delsol et al.](delsol2024/source.json) | [Journal PDF](delsol2024/original.pdf) | Support graph and propositions 13–14 |
 | [R08 Robinson](robinson2022cosheaf/source.json) | [Journal PDF](robinson2022cosheaf/original.pdf) | Section 3 on recovery |
 | [R09 Hansen and Ghrist](hansen2019cellular/source.json) | Private, arXiv v2 | Signed incidence formula |
-| [R10 Abramsky et al.](abramsky2012cohomology/source.json) | Existing proceedings PDF | Title and edition |
+| [R10 Abramsky et al.](abramsky2012cohomology/source.json) | Existing proceedings PDF | Triangle example, pp. 8–9, and discussion of false positives. |
 | [R11a Carù](caru2017cohomology/source.json) | [Proceedings PDF](caru2017cohomology/original.pdf) | Title and edition |
 | [R11b Carù](caru2018complete/source.json) | Private, arXiv v1 | Title and edition |
 | [R13 Chowdhury and Mémoli](chowdhury2018dowker/source.json) | Private, arXiv v3 | Title and edition |
-| [R16 Abramsky and Brandenburger](abramsky2011sheaf/source.json) | Existing arXiv v7 | Title and edition |
+| [R16 Abramsky and Brandenburger](abramsky2011sheaf/source.json) | Existing arXiv v7 | Theorem 8.1, pp. 23–24. |
 | [R18a Shannon July 1948](shannon1948july/source.json) | Private, original scan | pp. 393–395, conditional entropy |
 | [R18b Shannon October 1948](shannon1948october/source.json) | Private, original scan | p. 623, start of Part III |
 | [R19 Gács and Körner](gacs1973common/source.json) | Private, author-hosted journal scan | p. 151, communicating classes |
@@ -45,6 +45,10 @@ The [R39 reference register](../../plans/operational-knowledge/Lazarev-reference
 | [R40 Rényi 1961](renyi1961measures/source.json) | Private scan | Incomplete distributions and postulates, pp. 547–552. Question below (2.12), p. 552. Theorem 3, p. 555. |
 | [R41 Daróczy 1963](daroczy1963gemeinsame/source.json) | Private scan | Hauptsatz and reference to Rényi p. 552 on p. 382. Equations (27)–(32), p. 387. |
 | [R42 Daróczy 1964](daroczy1964mittelwerte/source.json) | Private scan | Generator and endpoint assumption, p. 204. Satz 2, pp. 208–209. |
+| [R43 Saraiva, Haeusler & Lima 2026](saraiva2026semanticentropy/source.json) | Private, arXiv v2 | Definitions 1–2, Lemma 1, Proposition 1, Theorems 1–3, PDF pp. 4–11. |
+| [R44 Constantin 2015](constantin2015sheaf/source.json) | Private, arXiv v1 DPhil thesis | §§2.2.1–3, printed pp. 22–28 (PDF pp. 36–42); §7.2, Definition 7.2.3, printed pp. 128–129 (PDF pp. 142–143). |
+| [R45 Edward Hermann Haeusler et al.](haeusler2025horizontal/source.json) | Private, arXiv v5 | Definitions 12 and 23, PDF pp. 31–32 and 49. Theorem 21, p. 58. |
+| [R46 Constantin and Döring](constantin2012contextual/source.json) | Private, arXiv v1 | Abstract, p. 1. Reconstruction of quantum states, pp. 2–4. |
 
 Scans were checked visually for the key passages. OCR is a discovery aid. The corrected reprint of Shannon 1948 was excluded from the scan counts. The R02 reprint and journal record have different dates and page numbers. Cite the reprint page for every passage checked here. The journal layout is still unavailable.
 

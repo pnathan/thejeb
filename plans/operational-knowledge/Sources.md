@@ -8,7 +8,7 @@ Begin with the feasibility and information-lattice sections of `papers/papers/st
 
 ## Primary source register
 
-R01–21 belong to the original 23 work orders. R22–42 add 22 work orders. See the [prior work comparison](PriorArt.md) and [Vigneaux proof plan](Vigneaux.md).
+R01–21 belong to the original 23 work orders. R22–46 add 26 work orders. See the [prior work comparison](PriorArt.md) and [Vigneaux proof plan](Vigneaux.md).
 
 | ID | Owner | Work and retrieval starting point | Specific comparison to record |
 |---|---|---|---|
@@ -55,6 +55,10 @@ R01–21 belong to the original 23 work orders. R22–42 add 22 work orders. See
 | R40 | Sol | Rényi, [*On Measures of Entropy and Information*](https://digicoll.lib.berkeley.edu/record/112906) (1961). | Translate incomplete distributions into reference measures on finite sets. |
 | R41 | Terra | Daróczy, [*Über die gemeinsame Charakterisierung der zu den nicht vollständigen Verteilungen gehörigen Entropien von Shannon und von Rényi*](https://doi.org/10.1007/BF00533413) (1963). | Compare the dilation equation with homogeneity of the generalized mean. |
 | R42 | Terra | Daróczy, [*Über Mittelwerte und Entropien vollständiger Wahrscheinlichkeitsverteilungen*](https://doi.org/10.1007/BF01897038) (1964). | Test the complete-law endpoint condition on transformed surprisals. |
+| R43 | Luna | Saraiva, Haeusler & Lima, [*Semantic Entropy of Compressed Proofs: Sheaf Geometry and Quantum Verification of DLDS Certificates*](https://arxiv.org/abs/2611.37336v2) (2026, v2). | Definition 1 and Proposition 1 on pp. 4 and 8. Compare the [count of extensions](Reading43.md) with the price of an action. |
+| R44 | Luna | Constantin, [*Sheaf-Theoretic Methods in Quantum Mechanics and Quantum Information Theory*](https://arxiv.org/abs/1510.02561v1) (2015, v1 DPhil thesis). | Chapter 2 §§2.2.1–3, printed pp. 22–28 (PDF pp. 36–42). Chapter 7 §7.2, printed pp. 125–129 (PDF pp. 139–143). See R16 and R46 for the primary results. |
+| R45 | Luna | [*On the horizontal compression of dag-derivations in minimal purely implicational logic*](https://arxiv.org/abs/2206.02300v5), 2206.02300v5. | Separate the data of a DLDS from its validity constraints. Test whether independent selectors preserve validity before using a product of counts. |
+| R46 | Luna | [*Contextual Entropy and Reconstruction of Quantum States*](https://arxiv.org/abs/1208.2046v1), 1208.2046v1. | Trace reconstruction from the full context profile, including the binary projection tests. Compare the dimension assumption and the available contexts with a sparse classical cover. |
 
 ## One work packet per source
 

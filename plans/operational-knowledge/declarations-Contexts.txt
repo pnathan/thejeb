@@ -1,0 +1,510 @@
+STE.Operational.R21.Law.ext_weights.{u_1} {X : Type u_1} [Fintype X] {p q : STE.Operational.R21.Law X}
+  (h : ∀ (x : X), p.w x = q.w x) : p = q
+'STE.Operational.R21.Law.ext_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.push_id.{u_1} {X : Type u_1} [Fintype X] [DecidableEq X] (p : STE.Operational.R21.Law X) :
+  p.push id = p
+'STE.Operational.R21.Law.push_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.push_comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [Fintype X] [Fintype Y]
+  [Fintype Z] [DecidableEq Y] [DecidableEq Z] (p : STE.Operational.R21.Law X) (f : X → Y) (g : Y → Z) :
+  (p.push f).push g = p.push (g ∘ f)
+'STE.Operational.R21.Law.push_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.condition_push.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [Fintype X]
+  [Fintype Y] [Fintype Z] [DecidableEq Y] [DecidableEq Z] (p : STE.Operational.R21.Law X) (f : X → Y) (g : Y → Z)
+  (z : Z) (h : 0 < (p.push (g ∘ f)).w z) : (p.given (g ∘ f) z h).push f = (p.push f).given g z ⋯
+'STE.Operational.R21.Law.condition_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.IsProduct.{u} {O : Type u} [PartialOrder O] (m a b : O) : Prop
+'STE.Operational.R21.IsProduct' does not depend on any axioms
+STE.Operational.R21.FiniteStructure.{u, v} (O : Type u) [PartialOrder O] : Type (max u (v + 1))
+'STE.Operational.R21.FiniteStructure' does not depend on any axioms
+STE.Operational.R21.product_iff_common_lower.{u, u_1} {O : Type u} [PartialOrder O]
+  (I : STE.Operational.R21.FiniteStructure O) (a b : O) : (∃ m, STE.Operational.R21.IsProduct m a b) ↔ ∃ z ≤ a, z ≤ b
+'STE.Operational.R21.product_iff_common_lower' does not depend on any axioms
+STE.Operational.R21.shannonStructure.{u} (X : Type u) [Fintype X] [Nonempty X] :
+  STE.Operational.R21.FiniteStructure (Setoid X)
+'STE.Operational.R21.shannonStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.{u, v} {O : Type u} [PartialOrder O] (I : STE.Operational.R21.FiniteStructure O) :
+  Type (max u v)
+'STE.Operational.R21.Adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.fullSimplex.{u, v} {O : Type u} [PartialOrder O] (I : STE.Operational.R21.FiniteStructure O) :
+  STE.Operational.R21.Adapted I
+'STE.Operational.R21.fullSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.marginal_identity.{u, v} {O : Type u} [PartialOrder O] (I : STE.Operational.R21.FiniteStructure O)
+  (a : O) (p : STE.Operational.R21.Law (I.Outcome a)) : p.push (I.project ⋯) = p
+'STE.Operational.R21.marginal_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.marginal_composition.{u, v} {O : Type u} [PartialOrder O]
+  (I : STE.Operational.R21.FiniteStructure O) {a b c : O} (hab : a ≤ b) (hbc : b ≤ c)
+  (p : STE.Operational.R21.Law (I.Outcome a)) : (p.push (I.project hab)).push (I.project hbc) = p.push (I.project ⋯)
+'STE.Operational.R21.marginal_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.push_surjective.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (f : X → Y) (hf : Function.Surjective f) : Function.Surjective fun p => p.push f
+'STE.Operational.R21.push_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.full_marginal_onto.{u, v} {O : Type u} [PartialOrder O] (I : STE.Operational.R21.FiniteStructure O)
+  {a b : O} (h : a ≤ b) : Function.Surjective fun p => p.push (I.project h)
+'STE.Operational.R21.full_marginal_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Adapted.MarginalsOnto.{u, v} {O : Type u} [PartialOrder O]
+  (I : STE.Operational.R21.FiniteStructure O) (Q : STE.Operational.R21.Adapted I) : Prop
+'STE.Operational.R21.Adapted.MarginalsOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.full_marginals_onto.{u, v} {O : Type u} [PartialOrder O]
+  (I : STE.Operational.R21.FiniteStructure O) :
+  STE.Operational.R21.Adapted.MarginalsOnto I (STE.Operational.R21.fullSimplex I)
+'STE.Operational.R21.full_marginals_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.entropyTerm (r : ℝ) : ℝ
+'STE.Operational.R21.Law.entropyTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.entropyTerm_zero : STE.Operational.R21.Law.entropyTerm 0 = 0
+'STE.Operational.R21.Law.entropyTerm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.entropyTerm_eq (r : ℝ) : STE.Operational.R21.Law.entropyTerm r = -(r * Real.log r)
+'STE.Operational.R21.Law.entropyTerm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.entropy.{u_1} {X : Type u_1} [Fintype X] (p : STE.Operational.R21.Law X) : ℝ
+'STE.Operational.R21.Law.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.entropy_eq.{u_1} {X : Type u_1} [Fintype X] (p : STE.Operational.R21.Law X) :
+  p.entropy = -∑ x, p.w x * Real.log (p.w x)
+'STE.Operational.R21.Law.entropy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.ofShannon.{u_1} {X : Type u_1} [Fintype X] (p : STE.Operational.Shannon.Law X) :
+  STE.Operational.R21.Law X
+'STE.Operational.R21.Law.ofShannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.push_expectation.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y]
+  [DecidableEq Y] (p : STE.Operational.R21.Law X) (f : X → Y) (g : Y → ℝ) :
+  ∑ y, (p.push f).w y * g y = ∑ x, p.w x * g (f x)
+'STE.Operational.R21.Law.push_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.push_entropy_eq.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (p : STE.Operational.R21.Law X) (f : X → Y) : (p.push f).entropy = -∑ x, p.w x * Real.log ((p.push f).w (f x))
+'STE.Operational.R21.Law.push_entropy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.push_mass_ofShannon.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y]
+  [DecidableEq Y] (p : STE.Operational.Shannon.Law X) (f : X → Y) (x : X) :
+  ((STE.Operational.R21.Law.ofShannon p).push f).w (f x) = p.mass (Setoid.ker f) x
+'STE.Operational.R21.Law.push_mass_ofShannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.entropy_push_ofShannon.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y]
+  [DecidableEq Y] (p : STE.Operational.Shannon.Law X) (f : X → Y) :
+  ((STE.Operational.R21.Law.ofShannon p).push f).entropy = p.H (Setoid.ker f)
+'STE.Operational.R21.Law.entropy_push_ofShannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.supportLaw.{u_1} {X : Type u_1} [Fintype X] (p : STE.Operational.R21.Law X) :
+  STE.Operational.Shannon.Law { x // 0 < p.w x }
+'STE.Operational.R21.Law.supportLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.push_supportLaw.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (p : STE.Operational.R21.Law X) (f : X → Y) :
+  (STE.Operational.R21.Law.ofShannon p.supportLaw).push (f ∘ Subtype.val) = p.push f
+'STE.Operational.R21.Law.push_supportLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.entropy_on_support.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y]
+  [DecidableEq Y] (p : STE.Operational.R21.Law X) (f : X → Y) :
+  (p.push f).entropy = p.supportLaw.H (Setoid.ker (f ∘ Subtype.val))
+'STE.Operational.R21.Law.entropy_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.finite_chain.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] [DecidableEq Y]
+  (p : STE.Operational.R21.Law X) (f : X → Y) :
+  p.entropy = (p.push f).entropy + STE.Operational.R21.Law.act f STE.Operational.R21.Law.entropy p
+'STE.Operational.R21.Law.finite_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R21.Law.finite_reading_chain.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [Fintype X]
+  [Fintype Y] [Fintype Z] [DecidableEq Y] [DecidableEq Z] (p : STE.Operational.R21.Law X) (f : X → Y) (g : X → Z) :
+  (p.push fun x => (f x, g x)).entropy =
+    (p.push f).entropy + STE.Operational.R21.Law.act f (fun q => (q.push g).entropy) p
+'STE.Operational.R21.Law.finite_reading_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Word.{u_1} (A : Type u_1) (n : ℕ) : Type u_1
+'STE.Operational.Shannon.Word' does not depend on any axioms
+STE.Operational.Shannon.wordPrefix.{u_1} {A : Type u_1} {m n : ℕ} (h : m ≤ n) (w : STE.Operational.Shannon.Word A n) :
+  STE.Operational.Shannon.Word A m
+'STE.Operational.Shannon.wordPrefix' does not depend on any axioms
+STE.Operational.Shannon.wordPrefix_self.{u_1} {A : Type u_1} (n : ℕ) : STE.Operational.Shannon.wordPrefix ⋯ = id
+'STE.Operational.Shannon.wordPrefix_self' does not depend on any axioms
+STE.Operational.Shannon.wordPrefix_comp.{u_1} {A : Type u_1} {k m n : ℕ} (hkm : k ≤ m) (hmn : m ≤ n) :
+  STE.Operational.Shannon.wordPrefix hkm ∘ STE.Operational.Shannon.wordPrefix hmn = STE.Operational.Shannon.wordPrefix ⋯
+'STE.Operational.Shannon.wordPrefix_comp' does not depend on any axioms
+STE.Operational.Shannon.wordPrefix_succ.{u_1} {A : Type u_1} {n : ℕ} (w : STE.Operational.Shannon.Word A (n + 1)) :
+  STE.Operational.Shannon.wordPrefix ⋯ w = Fin.init w
+'STE.Operational.Shannon.wordPrefix_succ' does not depend on any axioms
+STE.Operational.Shannon.PrefixLaw.{u_2} (A : Type u_2) [Fintype A] [DecidableEq A] : Type u_2
+'STE.Operational.Shannon.PrefixLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.PrefixLaw.support.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (p : STE.Operational.Shannon.PrefixLaw A) (n : ℕ) : Set (STE.Operational.Shannon.Word A n)
+'STE.Operational.Shannon.PrefixLaw.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.PrefixLaw.push_prefix.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (p : STE.Operational.Shannon.PrefixLaw A) {m n : ℕ} (h : m ≤ n) :
+  (p.law n).push (STE.Operational.Shannon.wordPrefix h) = p.law m
+'STE.Operational.Shannon.PrefixLaw.push_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.PrefixLaw.prefix_mass.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (p : STE.Operational.Shannon.PrefixLaw A) {m n : ℕ} (h : m ≤ n) (u : STE.Operational.Shannon.Word A m) :
+  (p.law m).w u = ∑ w, if STE.Operational.Shannon.wordPrefix h w = u then (p.law n).w w else 0
+'STE.Operational.Shannon.PrefixLaw.prefix_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.PrefixLaw.step_mass.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (p : STE.Operational.Shannon.PrefixLaw A) {n : ℕ} (u : STE.Operational.Shannon.Word A n) :
+  (p.law n).w u = ∑ a, (p.law (n + 1)).w (Fin.snoc u a)
+'STE.Operational.Shannon.PrefixLaw.step_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.PrefixLaw.mem_support_iff_extension.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (p : STE.Operational.Shannon.PrefixLaw A) {m n : ℕ} (h : m ≤ n) (u : STE.Operational.Shannon.Word A m) :
+  u ∈ p.support m ↔ ∃ w ∈ p.support n, STE.Operational.Shannon.wordPrefix h w = u
+'STE.Operational.Shannon.PrefixLaw.mem_support_iff_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.PrefixLaw.prefix_support.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (p : STE.Operational.Shannon.PrefixLaw A) {m n : ℕ} (h : m ≤ n) :
+  STE.Operational.Shannon.wordPrefix h '' p.support n = p.support m
+'STE.Operational.Shannon.PrefixLaw.prefix_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.PrefixLaw.mem_support_iff_snoc.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (p : STE.Operational.Shannon.PrefixLaw A) {n : ℕ} (u : STE.Operational.Shannon.Word A n) :
+  u ∈ p.support n ↔ ∃ a, Fin.snoc u a ∈ p.support (n + 1)
+'STE.Operational.Shannon.PrefixLaw.mem_support_iff_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.PrefixLaw.step_mass_zero_iff.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (p : STE.Operational.Shannon.PrefixLaw A) {n : ℕ} (u : STE.Operational.Shannon.Word A n) :
+  (p.law n).w u = 0 ↔ ∀ (a : A), (p.law (n + 1)).w (Fin.snoc u a) = 0
+'STE.Operational.Shannon.PrefixLaw.step_mass_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Transducer.{u, v, s} (A : Type u) (B : Type v) : Type (max (max (s + 1) u) v)
+'STE.Operational.Shannon.Transducer' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.runFrom.{u, v, s} {A : Type u} {B : Type v}
+  (M : STE.Operational.Shannon.Transducer A B) : M.State → List A → M.State × List B
+'STE.Operational.Shannon.Transducer.runFrom' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.run.{u, v, s} {A : Type u} {B : Type v} (M : STE.Operational.Shannon.Transducer A B)
+  (xs : List A) : M.State × List B
+'STE.Operational.Shannon.Transducer.run' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.output.{u, v, s} {A : Type u} {B : Type v}
+  (M : STE.Operational.Shannon.Transducer A B) (xs : List A) : List B
+'STE.Operational.Shannon.Transducer.output' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.runFrom_append.{u, v, s} {A : Type u} {B : Type v}
+  (M : STE.Operational.Shannon.Transducer A B) (q : M.State) (xs ys : List A) :
+  M.runFrom q (xs ++ ys) =
+    have r := M.runFrom q xs;
+    have s := M.runFrom r.1 ys;
+    (s.1, r.2 ++ s.2)
+'STE.Operational.Shannon.Transducer.runFrom_append' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.output_length_from.{u, v, s} {A : Type u} {B : Type v}
+  (M : STE.Operational.Shannon.Transducer A B) (q : M.State) (xs : List A) : (M.runFrom q xs).2.length = xs.length
+'STE.Operational.Shannon.Transducer.output_length_from' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.output_length.{u, v, s} {A : Type u} {B : Type v}
+  (M : STE.Operational.Shannon.Transducer A B) (xs : List A) : (M.output xs).length = xs.length
+'STE.Operational.Shannon.Transducer.output_length' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.prefix_output.{u, v, s} {A : Type u} {B : Type v}
+  (M : STE.Operational.Shannon.Transducer A B) (xs ys : List A) : M.output xs <+: M.output (xs ++ ys)
+'STE.Operational.Shannon.Transducer.prefix_output' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.ofFn_wordPrefix.{u} {A : Type u} {m n : ℕ} (h : m ≤ n)
+  (x : STE.Operational.Shannon.Word A n) :
+  List.ofFn (STE.Operational.Shannon.wordPrefix h x) = List.take m (List.ofFn x)
+'STE.Operational.Shannon.Transducer.ofFn_wordPrefix' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.word_prefix_output.{u, v, s} {A : Type u} {B : Type v}
+  (M : STE.Operational.Shannon.Transducer A B) {m n : ℕ} (h : m ≤ n) (x : STE.Operational.Shannon.Word A n) :
+  M.output (List.ofFn (STE.Operational.Shannon.wordPrefix h x)) <+: M.output (List.ofFn x)
+'STE.Operational.Shannon.Transducer.word_prefix_output' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.wordOutput.{u, v, s} {A : Type u} {B : Type v}
+  (M : STE.Operational.Shannon.Transducer A B) {n : ℕ} (x : STE.Operational.Shannon.Word A n) :
+  STE.Operational.Shannon.Word B n
+'STE.Operational.Shannon.Transducer.wordOutput' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.ofFn_wordOutput.{u, v, s} {A : Type u} {B : Type v}
+  (M : STE.Operational.Shannon.Transducer A B) {n : ℕ} (x : STE.Operational.Shannon.Word A n) :
+  List.ofFn (M.wordOutput x) = M.output (List.ofFn x)
+'STE.Operational.Shannon.Transducer.ofFn_wordOutput' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.wordOutput_prefix.{u, v, s} {A : Type u} {B : Type v}
+  (M : STE.Operational.Shannon.Transducer A B) {m n : ℕ} (h : m ≤ n) (x : STE.Operational.Shannon.Word A n) :
+  M.wordOutput (STE.Operational.Shannon.wordPrefix h x) = STE.Operational.Shannon.wordPrefix h (M.wordOutput x)
+'STE.Operational.Shannon.Transducer.wordOutput_prefix' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.comp.{u, v, w, s, t} {A : Type u} {B : Type v} {C : Type w}
+  (M : STE.Operational.Shannon.Transducer A B) (N : STE.Operational.Shannon.Transducer B C) :
+  STE.Operational.Shannon.Transducer A C
+'STE.Operational.Shannon.Transducer.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Transducer.comp_runFrom.{u, v, w, s, t} {A : Type u} {B : Type v} {C : Type w}
+  (M : STE.Operational.Shannon.Transducer A B) (N : STE.Operational.Shannon.Transducer B C) (q : M.State) (r : N.State)
+  (xs : List A) :
+  (M.comp N).runFrom (q, r) xs =
+    have first := M.runFrom q xs;
+    have second := N.runFrom r first.2;
+    ((first.1, second.1), second.2)
+'STE.Operational.Shannon.Transducer.comp_runFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Transducer.comp_output.{u, v, w, s, t} {A : Type u} {B : Type v} {C : Type w}
+  (M : STE.Operational.Shannon.Transducer A B) (N : STE.Operational.Shannon.Transducer B C) (xs : List A) :
+  (M.comp N).output xs = N.output (M.output xs)
+'STE.Operational.Shannon.Transducer.comp_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Transducer.comp_wordOutput.{u, v, w, s, t} {A : Type u} {B : Type v} {C : Type w}
+  (M : STE.Operational.Shannon.Transducer A B) (N : STE.Operational.Shannon.Transducer B C) {n : ℕ}
+  (x : STE.Operational.Shannon.Word A n) : (M.comp N).wordOutput x = N.wordOutput (M.wordOutput x)
+'STE.Operational.Shannon.Transducer.comp_wordOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Shannon.Transducer.identity.{u} (A : Type u) : STE.Operational.Shannon.Transducer A A
+'STE.Operational.Shannon.Transducer.identity' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.identity_runFrom.{u} {A : Type u}
+  (q : (STE.Operational.Shannon.Transducer.identity A).State) (xs : List A) :
+  (STE.Operational.Shannon.Transducer.identity A).runFrom q xs = ((), xs)
+'STE.Operational.Shannon.Transducer.identity_runFrom' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.identity_output.{u} {A : Type u} (xs : List A) :
+  (STE.Operational.Shannon.Transducer.identity A).output xs = xs
+'STE.Operational.Shannon.Transducer.identity_output' depends on axioms: [propext, Quot.sound]
+STE.Operational.Shannon.Transducer.identity_wordOutput.{u} {A : Type u} {n : ℕ} (x : STE.Operational.Shannon.Word A n) :
+  (STE.Operational.Shannon.Transducer.identity A).wordOutput x = x
+'STE.Operational.Shannon.Transducer.identity_wordOutput' depends on axioms: [propext, Quot.sound]
+STE.Operational.Compressed.descend_target.{u_1, u_2} {W : Type u_1} {A : Type u_2} (P Q : Setoid W) (c : W → A) :
+  P ⊓ Q ≤ Setoid.ker c ↔ ∃! z, ∀ (w : W), z ⟦w⟧ = c w
+'STE.Operational.Compressed.descend_target' depends on axioms: [Quot.sound]
+STE.Operational.Compressed.desc.{u_1} {W : Type u_1} (P Q : Setoid W) (c : W → ℚ) (h : P ⊓ Q ≤ Setoid.ker c) :
+  STE.Operational.Incidence.Edge P Q → ℚ
+'STE.Operational.Compressed.desc' does not depend on any axioms
+STE.Operational.Compressed.Implements.{u_1} {W : Type u_1} (P Q : Setoid W) (c : W → ℚ) : Prop
+'STE.Operational.Compressed.Implements' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Compressed.obstruction.{u_1} {W : Type u_1} (P Q : Setoid W) (c : W → ℚ) (h : P ⊓ Q ≤ Setoid.ker c) :
+  STE.Operational.Incidence.H1 P Q
+'STE.Operational.Compressed.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Compressed.quotient_actions.{u_1} {W : Type u_1} (P Q : Setoid W) (c : W → ℚ)
+  (h : P ⊓ Q ≤ Setoid.ker c) :
+  STE.Operational.Compressed.Implements P Q c ↔ STE.Operational.Compressed.obstruction P Q c h = 0
+'STE.Operational.Compressed.quotient_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Compressed.implementation_test.{u_1} {W : Type u_1} (P Q : Setoid W) (c : W → ℚ) :
+  STE.Operational.Compressed.Implements P Q c ↔
+    ∃ (h : P ⊓ Q ≤ Setoid.ker c), STE.Operational.Compressed.obstruction P Q c h = 0
+'STE.Operational.Compressed.implementation_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Compressed.supported_test.{u_3, u_4} {T : Type u_3} {X : Type u_4} (C : Set (T × X)) (U : Setoid T)
+  (V : Setoid X) (c : ↑C → ℚ) :
+  let L := Setoid.comap (fun p => (↑p).1) U;
+  let R := Setoid.comap (fun p => (↑p).2) V;
+  STE.Operational.Compressed.Implements L R c ↔
+    ∃ (h : STE.Operational.TaskData.supported C U V ≤ Setoid.ker c), STE.Operational.Compressed.obstruction L R c h = 0
+'STE.Operational.Compressed.supported_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Compressed.finite_optimum.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  (allowed : Setoid W → Setoid W → Prop) (c : W → ℚ) :
+  (∃ P Q, allowed P Q ∧ STE.Operational.Compressed.Implements P Q c) ↔
+    ∃ P Q,
+      allowed P Q ∧
+        STE.Operational.Compressed.Implements P Q c ∧
+          ∀ (P' Q' : Setoid W),
+            allowed P' Q' → STE.Operational.Compressed.Implements P' Q' c → μ.H (P ⊓ Q) ≤ μ.H (P' ⊓ Q')
+'STE.Operational.Compressed.finite_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Compressed.Path.splitRow : Setoid (Bool × Bool)
+'STE.Operational.Compressed.Path.splitRow' does not depend on any axioms
+STE.Operational.Compressed.Path.row : Setoid (Bool × Bool)
+'STE.Operational.Compressed.Path.row' does not depend on any axioms
+STE.Operational.Compressed.Path.col : Setoid (Bool × Bool)
+'STE.Operational.Compressed.Path.col' does not depend on any axioms
+STE.Operational.Compressed.Path.price (w : Bool × Bool) : ℚ
+'STE.Operational.Compressed.Path.price' depends on axioms: [propext, Quot.sound]
+STE.Operational.Compressed.Path.merge : STE.Operational.Compressed.Path.splitRow < STE.Operational.Compressed.Path.row
+'STE.Operational.Compressed.Path.merge' depends on axioms: [propext, Quot.sound]
+STE.Operational.Compressed.Path.joint_full :
+  STE.Operational.Compressed.Path.row ⊓ STE.Operational.Compressed.Path.col = ⊥
+'STE.Operational.Compressed.Path.joint_full' depends on axioms: [propext, Quot.sound]
+STE.Operational.Compressed.Path.same_joint :
+  STE.Operational.Compressed.Path.splitRow ⊓ STE.Operational.Compressed.Path.col =
+    STE.Operational.Compressed.Path.row ⊓ STE.Operational.Compressed.Path.col
+'STE.Operational.Compressed.Path.same_joint' depends on axioms: [propext, Quot.sound]
+STE.Operational.Compressed.Path.path_solution :
+  STE.Operational.Compressed.Implements STE.Operational.Compressed.Path.splitRow STE.Operational.Compressed.Path.col
+    STE.Operational.Compressed.Path.price
+'STE.Operational.Compressed.Path.path_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Compressed.Path.square_failure :
+  ¬STE.Operational.Compressed.Implements STE.Operational.Compressed.Path.row STE.Operational.Compressed.Path.col
+      STE.Operational.Compressed.Path.price
+'STE.Operational.Compressed.Path.square_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Compressed.Path.cycle_control :
+  STE.Operational.Compressed.Path.splitRow < STE.Operational.Compressed.Path.row ∧
+    STE.Operational.Compressed.Path.splitRow ⊓ STE.Operational.Compressed.Path.col =
+        STE.Operational.Compressed.Path.row ⊓ STE.Operational.Compressed.Path.col ∧
+      (∃ (h :
+          STE.Operational.Compressed.Path.splitRow ⊓ STE.Operational.Compressed.Path.col ≤
+            Setoid.ker STE.Operational.Compressed.Path.price),
+          STE.Operational.Compressed.obstruction STE.Operational.Compressed.Path.splitRow
+              STE.Operational.Compressed.Path.col STE.Operational.Compressed.Path.price h =
+            0) ∧
+        ∃ (h :
+          STE.Operational.Compressed.Path.row ⊓ STE.Operational.Compressed.Path.col ≤
+            Setoid.ker STE.Operational.Compressed.Path.price),
+          STE.Operational.Compressed.obstruction STE.Operational.Compressed.Path.row STE.Operational.Compressed.Path.col
+              STE.Operational.Compressed.Path.price h ≠
+            0
+'STE.Operational.Compressed.Path.cycle_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.affineRecode.{u_1, u_2} {T : Type u_1} {X : Type u_2} (a b : ℚ) (c : T → X → ℚ) (t : T)
+  (x : X) : ℚ
+'STE.Operational.TaskData.affineRecode' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.affine_recode_forward.{u_1, u_2} {T : Type u_1} {X : Type u_2} (c : T → X → ℚ) (P : Setoid T)
+  (Q : Setoid X) (a b : ℚ) (h : STE.Operational.TaskData.LocalSum c P Q) :
+  STE.Operational.TaskData.LocalSum (STE.Operational.TaskData.affineRecode a b c) P Q
+'STE.Operational.TaskData.affine_recode_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.affine_recode.{u_1, u_2} {T : Type u_1} {X : Type u_2} (c : T → X → ℚ) (P : Setoid T)
+  (Q : Setoid X) (a b : ℚ) (ha : a ≠ 0) :
+  STE.Operational.TaskData.LocalSum (STE.Operational.TaskData.affineRecode a b c) P Q ↔
+    STE.Operational.TaskData.LocalSum c P Q
+'STE.Operational.TaskData.affine_recode' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.PreservesAdditive2 (r : ℚ → ℚ) : Prop
+'STE.Operational.TaskData.PreservesAdditive2' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.recode_cauchy (r : ℚ → ℚ) (h : STE.Operational.TaskData.PreservesAdditive2 r) (x y : ℚ) :
+  r (x + y) + r 0 = r x + r y
+'STE.Operational.TaskData.recode_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.affine_necessary (r : ℚ → ℚ) (h : STE.Operational.TaskData.PreservesAdditive2 r) :
+  ∃ a b, ∀ (x : ℚ), r x = a * x + b
+'STE.Operational.TaskData.affine_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.TaskData.preserves_additive2_iff (r : ℚ → ℚ) :
+  STE.Operational.TaskData.PreservesAdditive2 r ↔ ∃ a b, ∀ (x : ℚ), r x = a * x + b
+'STE.Operational.TaskData.preserves_additive2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Compressed.Path.same_entropy (p : STE.Operational.Shannon.Law (Bool × Bool)) :
+  p.H (STE.Operational.Compressed.Path.splitRow ⊓ STE.Operational.Compressed.Path.col) =
+    p.H (STE.Operational.Compressed.Path.row ⊓ STE.Operational.Compressed.Path.col)
+'STE.Operational.Compressed.Path.same_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.policy_gap.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  {A : Type u_2} {B : Type u_3} (s : W → B) (f : W → A) :
+  μ.H (Setoid.ker fun w => (s w, f w)) - μ.H (Setoid.ker s) = μ.cond (Setoid.ker s) (Setoid.ker f)
+'STE.Operational.R39.policy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.incremental_budget.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  {A : Type u_2} {B : Type u_3} (R : W → A → Prop) (s : W → B) (b : ℝ) :
+  (∃ P ≤ Setoid.ker s, STE.Operational.Sufficient R P ∧ μ.H P - μ.H (Setoid.ker s) ≤ b) ↔
+    ∃ f, (∀ (w : W), R w (f w)) ∧ μ.cond (Setoid.ker s) (Setoid.ker f) ≤ b
+'STE.Operational.R39.incremental_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.incremental_minimum.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  {A : Type u_2} {B : Type u_3} (R : W → A → Prop) (s : W → B) (h : ∀ (w : W), ∃ a, R w a) :
+  ∃ f,
+    (∀ (w : W), R w (f w)) ∧
+      IsLeast {d | ∃ P ≤ Setoid.ker s, STE.Operational.Sufficient R P ∧ d = μ.H P - μ.H (Setoid.ker s)}
+        (μ.cond (Setoid.ker s) (Setoid.ker f))
+'STE.Operational.R39.incremental_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.R39.zero_extra_iff.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  {A : Type u_2} {B : Type u_3} (R : W → A → Prop) (s : W → B) :
+  (∃ f, (∀ (w : W), R w (f w)) ∧ μ.cond (Setoid.ker s) (Setoid.ker f) = 0) ↔ STE.Operational.Sufficient R (Setoid.ker s)
+'STE.Operational.R39.zero_extra_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.count.{u_1} {W : Type u_1} [Fintype W] (P : Setoid W) (x : W) : ℝ
+'STE.Operational.Extensions.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.count_pos.{u_1} {W : Type u_1} [Fintype W] (P : Setoid W) (x : W) :
+  0 < STE.Operational.Extensions.count P x
+'STE.Operational.Extensions.count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.count_const.{u_1} {W : Type u_1} [Fintype W] (P : Setoid W) {x y : W} (h : P x y) :
+  STE.Operational.Extensions.count P x = STE.Operational.Extensions.count P y
+'STE.Operational.Extensions.count_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.logExtensions.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  (P : Setoid W) : ℝ
+'STE.Operational.Extensions.logExtensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.flat.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W) (P : Setoid W)
+  (x : W) : ℝ
+'STE.Operational.Extensions.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.flat_pos.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W) (P : Setoid W)
+  (x : W) : 0 < STE.Operational.Extensions.flat μ P x
+'STE.Operational.Extensions.flat_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.flat_total.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  (P : Setoid W) : ∑ x, STE.Operational.Extensions.flat μ P x = 1
+'STE.Operational.Extensions.flat_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.mass_point.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W) (x : W) :
+  μ.mass ⊥ x = μ.w x
+'STE.Operational.Extensions.mass_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.term.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W) (P : Setoid W)
+  (x : W) : ℝ
+'STE.Operational.Extensions.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.gap.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W) (P : Setoid W) :
+  μ.cond P ⊥ - STE.Operational.Extensions.logExtensions μ P = ∑ x, STE.Operational.Extensions.term μ P x
+'STE.Operational.Extensions.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.term_le.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W) (P : Setoid W)
+  (x : W) : STE.Operational.Extensions.term μ P x ≤ STE.Operational.Extensions.flat μ P x - μ.w x
+'STE.Operational.Extensions.term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.term_lt.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W) (P : Setoid W)
+  (x : W) (hne : STE.Operational.Extensions.flat μ P x ≠ μ.w x) :
+  STE.Operational.Extensions.term μ P x < STE.Operational.Extensions.flat μ P x - μ.w x
+'STE.Operational.Extensions.term_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.remaining_le.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  (P : Setoid W) : μ.cond P ⊥ ≤ STE.Operational.Extensions.logExtensions μ P
+'STE.Operational.Extensions.remaining_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.equality_iff.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  (P : Setoid W) :
+  μ.cond P ⊥ = STE.Operational.Extensions.logExtensions μ P ↔
+    ∀ (x : W), μ.w x = μ.mass P x / STE.Operational.Extensions.count P x
+'STE.Operational.Extensions.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.block_uniform_iff.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  (P : Setoid W) : μ.cond P ⊥ = STE.Operational.Extensions.logExtensions μ P ↔ ∀ (x y : W), P x y → μ.w x = μ.w y
+'STE.Operational.Extensions.block_uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.scope_orders.{u_2, u_3} {V : Type u_2} {A : V → Type u_3} (T : Set ((v : V) → A v))
+  [Fintype ↑T] (p : STE.Operational.Shannon.Law ↑T) {U U' : Set V} (h : U ⊆ U') :
+  p.H (STE.Observation.obs T U) ≤ p.H (STE.Observation.obs T U') ∧
+    ∀ (x : ↑T),
+      STE.Operational.Extensions.count (STE.Observation.obs T U') x ≤
+        STE.Operational.Extensions.count (STE.Observation.obs T U) x
+'STE.Operational.Extensions.scope_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.scope_balance.{u_2, u_3} {V : Type u_2} {A : V → Type u_3} (T : Set ((v : V) → A v))
+  [Fintype ↑T] (p : STE.Operational.Shannon.Law ↑T) (U : Set V) :
+  p.H ⊥ ≤ p.H (STE.Observation.obs T U) + STE.Operational.Extensions.logExtensions p (STE.Observation.obs T U) ∧
+    (p.H ⊥ = p.H (STE.Observation.obs T U) + STE.Operational.Extensions.logExtensions p (STE.Observation.obs T U) ↔
+      ∀ (x y : ↑T), STE.Operational.sectionMap T U x = STE.Operational.sectionMap T U y → p.w x = p.w y)
+'STE.Operational.Extensions.scope_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.free_choices.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (P : Setoid W) (x : W) {I : Type u_2}
+  [Fintype I] [DecidableEq I] (D : I → Type u_3) [(i : I) → Fintype (D i)] [∀ (i : I), Nonempty (D i)]
+  (e : ↥(STE.Operational.Shannon.Law.block P x) ≃ ((i : I) → D i)) :
+  Real.log (STE.Operational.Extensions.count P x) = ∑ i, Real.log ↑(Fintype.card (D i))
+'STE.Operational.Extensions.free_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.reading_le.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  (P Q : Setoid W) : μ.cond P Q ≤ μ.cond P ⊥
+'STE.Operational.Extensions.reading_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.reading_eq_iff.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  (P Q : Setoid W) : μ.cond P Q = μ.cond P ⊥ ↔ P ⊓ Q = ⊥
+'STE.Operational.Extensions.reading_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.count_tight.{u_1} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  (P Q : Setoid W) :
+  μ.cond P Q = STE.Operational.Extensions.logExtensions μ P ↔ P ⊓ Q = ⊥ ∧ ∀ (x y : W), P x y → μ.w x = μ.w y
+'STE.Operational.Extensions.count_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.Minimum.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  {A : Type u_2} {B : Type u_3} (R : W → A → Prop) (s : W → B) (d : ℝ) : Prop
+'STE.Operational.Extensions.Minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.minimum_exists.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  {A : Type u_2} {B : Type u_3} (R : W → A → Prop) (s : W → B) (h : ∀ (w : W), ∃ a, R w a) :
+  ∃ d, STE.Operational.Extensions.Minimum μ R s d
+'STE.Operational.Extensions.minimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.min_bounds.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  {A : Type u_2} {B : Type u_3} (R : W → A → Prop) (s : W → B) {d : ℝ}
+  (hd : STE.Operational.Extensions.Minimum μ R s d) :
+  0 ≤ d ∧
+    d ≤ μ.cond (Setoid.ker s) ⊥ ∧ μ.cond (Setoid.ker s) ⊥ ≤ STE.Operational.Extensions.logExtensions μ (Setoid.ker s)
+'STE.Operational.Extensions.min_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.min_zero.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  {A : Type u_2} {B : Type u_3} (R : W → A → Prop) (s : W → B) {d : ℝ}
+  (hd : STE.Operational.Extensions.Minimum μ R s d) : d = 0 ↔ STE.Operational.Sufficient R (Setoid.ker s)
+'STE.Operational.Extensions.min_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.min_tight.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  {A : Type u_2} {B : Type u_3} (R : W → A → Prop) (s : W → B) {d : ℝ}
+  (hd : STE.Operational.Extensions.Minimum μ R s d) :
+  d = STE.Operational.Extensions.logExtensions μ (Setoid.ker s) ↔
+    (∀ (x y : W), s x = s y → μ.w x = μ.w y) ∧ ∀ (f : W → A), (∀ (w : W), R w (f w)) → Setoid.ker s ⊓ Setoid.ker f = ⊥
+'STE.Operational.Extensions.min_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.min_full.{u_1, u_2, u_3} {W : Type u_1} [Fintype W] (μ : STE.Operational.Shannon.Law W)
+  {A : Type u_2} {B : Type u_3} (R : W → A → Prop) (s : W → B) {d : ℝ}
+  (hd : STE.Operational.Extensions.Minimum μ R s d) :
+  d = μ.cond (Setoid.ker s) ⊥ ↔ ∀ (x y : W), s x = s y → ∀ (a : A), R x a → R y a → x = y
+'STE.Operational.Extensions.min_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.triangle (p : STE.Operational.Shannon.Law (Fin 3)) :
+  (∀ (i j : Fin 3), ∃ a, a ≠ i ∧ a ≠ j) ∧
+    ∃ d, STE.Operational.Extensions.Minimum p (fun i a => a ≠ i) (fun x => ()) d ∧ 0 < d ∧ d < p.H ⊥
+'STE.Operational.Extensions.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.contribution.{u_1, u_2} {W : Type u_1} {A : Type u_2} [Fintype W]
+  (μ : STE.Operational.Shannon.Law W) (P : Setoid W) (f : W → A) (q : Quotient P) : ℝ
+'STE.Operational.Extensions.contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.sum_contributions.{u_1, u_2} {W : Type u_1} {A : Type u_2} [Fintype W]
+  (μ : STE.Operational.Shannon.Law W) (P : Setoid W) (f : W → A) :
+  ∑ q, STE.Operational.Extensions.contribution μ P f q = μ.cond P (Setoid.ker f)
+'STE.Operational.Extensions.sum_contributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.contribution_local.{u_1, u_2} {W : Type u_1} {A : Type u_2} [Fintype W]
+  (μ : STE.Operational.Shannon.Law W) (P : Setoid W) (f g : W → A) (q : Quotient P)
+  (h : ∀ (x : W), ⟦x⟧ = q → f x = g x) :
+  STE.Operational.Extensions.contribution μ P f q = STE.Operational.Extensions.contribution μ P g q
+'STE.Operational.Extensions.contribution_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Extensions.local_optimum.{u_1, u_2} {W : Type u_1} {A : Type u_2} [Fintype W]
+  (μ : STE.Operational.Shannon.Law W) (P : Setoid W) (R : W → A → Prop) (f : W → A) (hf : ∀ (x : W), R x (f x)) :
+  (∀ (g : W → A), (∀ (x : W), R x (g x)) → μ.cond P (Setoid.ker f) ≤ μ.cond P (Setoid.ker g)) ↔
+    ∀ (q : Quotient P) (g : W → A),
+      (∀ (x : W), ⟦x⟧ = q → R x (g x)) →
+        STE.Operational.Extensions.contribution μ P f q ≤ STE.Operational.Extensions.contribution μ P g q
+'STE.Operational.Extensions.local_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Triangle.fair : STE.Operational.R21.Law Bool
+'STE.Operational.Triangle.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Triangle.pair (b x : Bool) : Bool × Bool
+'STE.Operational.Triangle.pair' does not depend on any axioms
+STE.Operational.Triangle.edge (b : Bool) : STE.Operational.R21.Law (Bool × Bool)
+'STE.Operational.Triangle.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Triangle.flip_fair (a : Bool) :
+  (STE.Operational.Triangle.fair.push fun x => x ^^ a) = STE.Operational.Triangle.fair
+'STE.Operational.Triangle.flip_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Triangle.compatible (b : Bool) :
+  (STE.Operational.Triangle.edge b).push Prod.fst = STE.Operational.Triangle.fair ∧
+    (STE.Operational.Triangle.edge b).push Prod.snd = STE.Operational.Triangle.fair
+'STE.Operational.Triangle.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Triangle.edge_entropy (b : Bool) :
+  (STE.Operational.Triangle.edge b).entropy = STE.Operational.Triangle.fair.entropy
+'STE.Operational.Triangle.edge_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Triangle.World : Type
+'STE.Operational.Triangle.World' does not depend on any axioms
+STE.Operational.Triangle.ab (w : STE.Operational.Triangle.World) : Bool × Bool
+'STE.Operational.Triangle.ab' does not depend on any axioms
+STE.Operational.Triangle.bc (w : STE.Operational.Triangle.World) : Bool × Bool
+'STE.Operational.Triangle.bc' does not depend on any axioms
+STE.Operational.Triangle.ac (w : STE.Operational.Triangle.World) : Bool × Bool
+'STE.Operational.Triangle.ac' does not depend on any axioms
+STE.Operational.Triangle.Extends (a b c : Bool) : Prop
+'STE.Operational.Triangle.Extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Triangle.supported {p : STE.Operational.R21.Law STE.Operational.Triangle.World}
+  {w : STE.Operational.Triangle.World} (hw : 0 < p.w w) (f : STE.Operational.Triangle.World → Bool × Bool) {a : Bool}
+  (hf : p.push f = STE.Operational.Triangle.edge a) : (f w).2 = ((f w).1 ^^ a)
+'STE.Operational.Triangle.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Triangle.parity (a b c : Bool) : STE.Operational.Triangle.Extends a b c ↔ c = (a ^^ b)
+'STE.Operational.Triangle.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+STE.Operational.Triangle.same_entropies :
+  (STE.Operational.Triangle.edge false).entropy = (STE.Operational.Triangle.edge true).entropy ∧
+    STE.Operational.Triangle.Extends false false false ∧ ¬STE.Operational.Triangle.Extends true true true
+'STE.Operational.Triangle.same_entropies' depends on axioms: [propext, Classical.choice, Quot.sound]
