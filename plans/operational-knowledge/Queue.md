@@ -12,7 +12,7 @@
 | Vigneaux | 3 | 39 | 42 |
 | **All** | **304** | **194** | **498** |
 
-The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The latest run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). The 39 source work orders have their own acceptance criteria. Their review remains pending.
+The [first run](Wave1.md) checked 86 original cards. The second run added 151 original cards and 20 Shannon cards. R02.01–20 include the earlier deterministic proofs. Totals count obligations, so one declaration can support several rows. The latest run added 47 checked cards in [operators and data](OperatorData.md) and [Vigneaux](Vigneaux.md). The 40 source work orders have their own acceptance criteria. Their review remains pending.
 
 ## What to read first
 

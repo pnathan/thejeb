@@ -14,6 +14,8 @@
 4. Read [§4.4, p. 35](https://arxiv.org/pdf/1709.07807v4#page=35). Naturality at the terminal object forces degree-zero cochains to be constant. The averaging action fixes constants. Thus degree-one boundaries vanish at α = 1. A nonzero entropy cocycle then gives a nonzero class.
 5. Read [§4.6, pp. 42–43](https://arxiv.org/pdf/1709.07807v4#page=42) for the converse. Trace the local input to Proposition 4.5.7, Definition 4.5.6 and Theorem 4.5.4. The comparison source is Baudot and Bennequin, [p. 3270, equations (29)–(30)](https://mdpi-res.com/d_attachment/entropy/entropy-17-03253/article_deploy/entropy-17-03253.pdf#page=18). Equation (29) makes locality explicit.
 
+**Companion reading for V.22–23.** Vigneaux cites [Csiszár’s 2008 survey](https://www.mdpi.com/1099-4300/10/3/261) on p. 2. Compare [R37, p. 263](../../sources/operational-knowledge/csiszar2008axiomatic/original.pdf#page=3) with R21, equations (60)–(61). Track when the two functions agree and which symmetry is justified before changing arguments. R37 reference 36 identifies [Kannappan and Ng (1973)](https://doi.org/10.1090/S0002-9939-1973-0312110-1). The original analytic proof still needs verification.
+
 ## What the classification would buy us
 
 Under the source hypotheses, the Shannon degree-one cohomology is a real parameter for each connected component of the subcategory of observables with more than one outcome. The theorem concerns families of functionals varying with the law. It would constrain the possible ways to price compatible information, given precisely that conditioning action and regularity. It does not specify what an agent can achieve.

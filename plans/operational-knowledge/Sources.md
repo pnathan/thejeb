@@ -8,7 +8,7 @@ Begin with the feasibility and information-lattice sections of `papers/papers/st
 
 ## Primary source register
 
-R01–21 belong to the original 23 work orders. R22–36 add 16 work orders. See the [prior work comparison](PriorArt.md) and [Vigneaux proof plan](Vigneaux.md).
+R01–21 belong to the original 23 work orders. R22–37 add 17 work orders. See the [prior work comparison](PriorArt.md) and [Vigneaux proof plan](Vigneaux.md).
 
 | ID | Owner | Work and retrieval starting point | Specific comparison to record |
 |---|---|---|---|
@@ -49,6 +49,7 @@ R01–21 belong to the original 23 work orders. R22–36 add 16 work orders. See
 | R34 | Luna | [Geometry of good sets in n-fold Cartesian product](https://arxiv.org/abs/math/0406571v1). | PDF 1–3, Good sets and the loop criterion, citing their reference 7. |
 | R35 | Luna | [Permutation graphs and unique games](https://arxiv.org/abs/1608.06661v1). | PDF 4, 12, Theorems 1 and 12. |
 | R36 | Luna | [Cohomological framework for contextual quantum computations](https://arxiv.org/abs/1602.04155v4). | PDF 19, 25, Theorems 4 and 8. |
+| R37 | Terra | Imre Csiszár, [*Axiomatic Characterizations of Information Measures*](https://doi.org/10.3390/e10030261) (2008). | Compare §2.1 with V.22–23, §3 with entropy assignments and §4 with STE. Trace the survey results to their original sources. |
 
 ## One work packet per source
 

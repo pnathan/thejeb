@@ -1,6 +1,6 @@
 # Primary sources for STE and information
 
-The register now holds 31 verified PDF copies. Five attribution-licensed copies are stored here unchanged. Three were already available in the project. Twenty-three are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
+The register now holds 32 verified PDF copies. Six attribution-licensed copies are stored here unchanged. Three were already available in the project. Twenty-three are kept privately under `/workspace/scratch/operational-knowledge-sources/`, relative to the `private_asset` field. Those copies do not travel with the repository. For downloaded items, use the recorded full-text URLs and compare hashes when restoring them. A changed edition needs a new record.
 
 [Working annotations](../../papers/notes/operational-bibliography/first-wave.tex) · [Source claims](../../plans/operational-knowledge/source-claims.tsv) · [Full acquisition queue](../../plans/operational-knowledge/Sources.md)
 
@@ -37,6 +37,7 @@ The register now holds 31 verified PDF copies. Five attribution-licensed copies 
 | [R34 Kłopotowski](klopotowski2004good/source.json) | Private, arXiv:math/0406571v1 | PDF 1–3, Good sets and the loop criterion, citing their reference 7 |
 | [R35 Rosicka](rosicka2016games/source.json) | Private, arXiv:1608.06661v1 | PDF 4, 12, Theorems 1 and 12 |
 | [R36 Raussendorf](raussendorf2019framework/source.json) | Private, arXiv:1602.04155v4 | PDF 19, 25, Theorems 4 and 8 |
+| [R37 Csiszár](csiszar2008axiomatic/source.json) | [Publisher PDF](csiszar2008axiomatic/original.pdf), CC BY 3.0 | §§2.1, 3–5, binary entropy, entropic set functions and inference on feasible sets |
 
 Scans were checked visually for the key passages. OCR is a discovery aid. The corrected reprint of Shannon 1948 was excluded from the scan counts. The R02 reprint and journal record have different dates and page numbers. Cite the reprint page for every passage checked here. The journal layout is still unavailable.
 
